@@ -14,22 +14,22 @@ const directory = {
 const releasePages = [
   {id:'changes', group:'Releases', title:'Changelog', intro:'What’s in KGN UI '+crateInfo.version+'.',
     html:'<h2 id="current">Current development version</h2>'+
-    '<p>The Cargo package is <code>native-ui</code>. The version at the top of the page identifies the documentation you’re reading.</p>'+
+    '<p>The Cargo package is <code>kgn-ui</code>. Use <code>native_ui</code> in Rust. The version at the top of the page identifies the documentation you’re reading.</p>'+
     '<ul><li>Use native controls, layouts and dialogs through one Rust API on Windows, macOS and Linux. <a href="#components">Browse all 42 components</a>.</li>'+
     '<li>Put one <a href="#api/SplitView">split view</a> inside another. Call <a href="#api/SplitView/remember_tabs">remember_tabs</a> to save a divider position for each tab.</li>'+
     '<li>On Windows, <a href="#api/TreeView/on_activate">TreeView::on_activate</a> tells you which item the user clicked or opened with Enter. Use <a href="#api/TreeView/selection">selection</a> to read the current choice on any desktop.</li>'+
     '<li>GTK windows can shrink and then return controls to their original positions. Try the <a href="#layout">layout demo</a>.</li>'+
     '<li>Try the <a href="#examples">twelve example apps</a> in your browser. Each page includes the Cargo settings and Rust program to run on your desktop.</li></ul>'+
-    '<h2 id="verify">Check your version</h2><p>Find the package version in <code>kgn-ui/Cargo.toml</code> or run the command below from your app folder. If you use a local path, edits in that folder can change how your app works even when the version stays the same.</p>'+
-    block('cargo tree -p native-ui --depth 0','shell')},
-  {id:'migration',group:'Releases',title:'Migration guide',intro:'Update the local copy of KGN UI that your app uses.',
-    html:'<h2 id="baseline">Save a working build</h2><p>Keep a copy of your current path, Git revision, Cargo.lock and feature list. Run your app and note how the main screens work.</p>'+
-    block('cargo tree -e features -i native-ui\ncargo check','shell')+
-    '<h2 id="switch">Change the path</h2><p>In your app’s Cargo.toml, change the path to the new folder. Keep the <a href="#features">features</a> your app uses. This example uses the counter.</p>'+
-    block('native-ui = { path = "../kgn-ui", features = ["button", "label", "horizontal"] }','toml')+
-    '<p>Keep using <code>native_ui</code> in Rust. Check the <a href="#api">API reference</a> for new import paths or differences between platforms.</p>'+
+    '<h2 id="verify">Check your version</h2><p>Run this command in your app folder to see which version of <code>kgn-ui</code> Cargo selected.</p>'+
+    block('cargo tree -p kgn-ui --depth 0','shell')},
+  {id:'migration',group:'Releases',title:'Migration guide',intro:'Update the KGN UI dependency in your app.',
+    html:'<h2 id="baseline">Save a working build</h2><p>Save your working code, <code>Cargo.toml</code> and <code>Cargo.lock</code> together. Run your app and note how the main screens work.</p>'+
+    block('cargo tree -e features -i kgn-ui\ncargo check','shell')+
+    '<h2 id="switch">Set the package version</h2><p>Once the version you need is available in your Cargo registry, update the <code>kgn-ui</code> entry under <code>[dependencies]</code> in <code>Cargo.toml</code>. Keep all the <a href="#features">features</a> your app uses. This example uses the counter.</p>'+
+    block(cargoDependency(['button', 'label', 'horizontal']),'toml')+
+    '<p>Keep a single <code>kgn-ui</code> entry and continue to import <code>native_ui</code> in Rust. Check the <a href="#api">API reference</a> for new import paths or differences between platforms.</p>'+
     '<h2 id="test">Test each supported desktop</h2>'+block('cargo check\ncargo test\ncargo run','shell')+
-    '<p>Check what changed in Cargo.lock. On each platform, try the keyboard, resize and close a window, and cancel a dialog. Check the <a href="#platforms">software your app needs</a> before you share it. To undo the update, restore the earlier code, path and lockfile together.</p>'}
+    '<p>Check what changed in Cargo.lock. On each platform, try the keyboard, resize and close a window, and cancel a dialog. Check the <a href="#platforms">software your app needs</a> before you share it. To undo the update, restore the earlier code, manifest and lockfile together.</p>'}
 ];
 
 const pages = [
@@ -396,7 +396,7 @@ const diagnosticRoutes=[
   [/duplicate key|duplicate dependency/,'duplicate-key'],
   [/\be0432\b|unresolved import/,'imports'],
   [/\be0599\b|no method named/,'methods'],
-  [/failed to load source for dependency|failed to read .*cargo toml/,'path'],
+  [/no matching package|failed to select a version|could not find .*cargo toml|failed to load source for dependency|failed to read .*cargo toml/,'path'],
   [/link exe|linker .*not found/,'linker'],
   [/cannot open display|cannot connect to a display/,'display']
 ];

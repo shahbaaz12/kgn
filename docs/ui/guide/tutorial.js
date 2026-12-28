@@ -100,7 +100,7 @@ function markTutorialLines(code,source,previousSource) {
 function tutorialPages() {
   const lessons = [
     ['tutorial', 'Open a window', 'Start a greeting app with an empty native window.',
-      'Use the <code>hello-native</code> app next to your local <code>kgn-ui</code> folder. If you already made it in Getting started, save a copy of <code>src/main.rs</code> and reuse the folder. Skip the create command below. Replace <code>src/main.rs</code> with the full program on this page. The folder is <code>kgn-ui</code>, the Cargo package is <code>native-ui</code>, and Rust imports use <code>native_ui</code>. Check the <a href="#start/start-prerequisites">platform tools</a> first.',
+      'Check the <a href="#start/start-prerequisites">platform tools</a> first. If you created <code>hello-native</code> in Getting started, save a copy of <code>src/main.rs</code> and skip the project creation commands. Use the full Rust program below for <code>src/main.rs</code>. The Cargo package is <code>kgn-ui</code> and the library you import in Rust is <code>native_ui</code>.',
       'A window titled Greeting opens. Close it to stop the program.'],
     ['tutorial/label', 'Add a label', 'Put the greeting inside the same window.',
       'Import <code>Label</code> and <code>Rect</code>, then create the label before <code>window.run()</code>. Keep the returned control in a variable so it stays alive.',
@@ -141,10 +141,9 @@ function tutorialPages() {
         return '<div class="tutorial-page"><p class="tutorial-progress">Greeting app · Step ' + step + ' of 10</p>' +
           previewStage() + '<p class="tutorial-simulation">Browser simulation of this step. Run the Rust program to test native behavior.</p>' +
           '<h2 id="change">' + (step === 10 ? 'Build the release' : 'Make this change') + '</h2><p>' + instruction + '</p>' +
-          (step === 1 ? '<p>If you have no app yet, open a terminal in the folder containing <code>kgn-ui</code> and run these commands.</p>' + block('cargo new hello-native --edition 2024\ncd hello-native', 'shell') +
-            block('parent/\n  kgn-ui/\n  hello-native/\n    Cargo.toml\n    src/main.rs', 'shell') : '') +
-          '<h2 id="dependency">Cargo.toml</h2><p>' + (step === 1 ? 'Add this under <code>[dependencies]</code>. If the entry already exists, merge its features into that entry.' : 'Keep one <code>native-ui</code> dependency. Merge these features into its existing list. Keep any others you use and your actual path.') + '</p>' +
-          block('native-ui = { path = "../kgn-ui", features = [' + tutorialFeatures(step).map(f => '"' + f + '"').join(', ') + '] }', 'toml') +
+          (step === 1 ? '<p>To create a new app, run these commands in your terminal.</p>' + block('cargo new hello-native --edition 2024\ncd hello-native', 'shell') : '') +
+          '<h2 id="dependency">Cargo.toml</h2><p>' + (step === 1 ? 'Add this under <code>[dependencies]</code>. If the entry already exists, merge its features into that entry.' : 'Keep one <code>kgn-ui</code> dependency. Merge these features into its existing list. Keep any others you use.') + '</p>' +
+          block(cargoDependency(tutorialFeatures(step)), 'toml') +
           (step === 10 ? block('cargo build --release', 'shell') +
             '<p>With Cargo’s default output folder, Windows writes <code>target/release/hello-native.exe</code>. macOS and Linux write <code>target/release/hello-native</code>. A custom output folder or <code>--target</code> changes this path. You can package this file in an installer or a macOS app bundle later.</p><p>Check <a href="#platforms">Platform support</a> and <a href="#platforms/platforms-release">release requirements</a> for native runtimes and platform testing.</p>' : step === 1 ? '' :
             '<h2 id="changed-code">Change these parts</h2><p>The nearby lines show where each change goes in the previous program. Lines marked with … are left out here. The full program below has all the code, with new or changed lines highlighted.</p>' + block(diff.excerpt)) +

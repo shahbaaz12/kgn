@@ -9,10 +9,10 @@ edition = "2024"
 publish = false
 
 [dependencies]
-native-ui = { path = "../kgn-ui", features = ["window", "label", "checkbox", "progress-bar", "button"] }
+kgn-ui = { version = "0.1.0", features = ["window", "label", "checkbox", "progress-bar", "button"] }
 
 [build-dependencies]
-html-to-native = { path = "../kgn-forge-html" }`,
+kgn-forge-html = "0.1.0"`,
   'build.rs': `fn main() -> Result<(), html_to_native::CompileError> {
     html_to_native::compile("ui/index.html")?;
     Ok(())

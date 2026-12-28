@@ -317,7 +317,7 @@ function apiPages() {
   return [{id:'api',group:'API reference',title:'API reference',
     intro:'Choose a component or type to find its import, methods and supported platforms.',
     html:'<p>Each page lists the <a href="#features/feature-list">Cargo feature</a> you need. A method with no platform label works on all three desktops. For <a href="#events/events-list">event handlers</a>, start with the action you want to handle. The signatures come from the library’s <a href="#platforms">Windows, macOS and Linux</a> builds.</p>'+html+
-      '<h2 id="rustdoc">Generate local rustdoc</h2><p>For the full documentation of the current target, run this command from the crate directory.</p>'+block('cargo doc --all-features --no-deps --open','shell')},
+      '<h2 id="rustdoc">Generate local rustdoc</h2><p>To open the API documentation for the features your app enables, run this command from your app folder.</p>'+block('cargo doc -p kgn-ui --no-deps --open','shell')},
     ...apiTypes.map(type=>({id:'api/'+type.name,title:type.name,intro:apiTitle(type),group:'API reference',
       keywords:type.path+' '+type.kind+' '+featureFor(type),render:()=>typePage(type)}))];
 }

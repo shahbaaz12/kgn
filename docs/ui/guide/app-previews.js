@@ -120,7 +120,7 @@
       add(row(label,button('Count up',()=>label.textContent=`Count ${++count}`)));
     } else if(name === 'simple_form') {
       heading('A personal welcome'); const f=field('Your name'), s=status('Enter a name, then choose Greet me.');
-      add(f.wrap,button('Greet me',()=>{const value=f.input.value.trim();s.textContent=!value?'Please enter your name.':[...value].length>60?'Please keep your name to 60 characters.':`Hello, ${value}! Welcome to native-ui.`;}),s);
+      add(f.wrap,button('Greet me',()=>{const value=f.input.value.trim();s.textContent=!value?'Please enter your name.':[...value].length>60?'Please keep your name to 60 characters.':`Hello, ${value}! Welcome to KGN UI.`;}),s);
     } else if(name === 'login_form') {
       heading('Sample sign-in'); hint('Demo only: username demo, password practice123.');
       const user=field('Username','demo'), pass=field('Dummy password (masked)','','password'), s=status('Use the dummy credentials above. Nothing is stored or sent.');
@@ -179,7 +179,7 @@
         else {rows.children[selected].children[1].textContent=String(Number(value));s.textContent=`Updated row ${selected+1} to quantity ${Number(value)}.`;}
       }),s);
     } else if(name === 'text_editor') {
-      const files=new Map([['welcome.txt','Welcome to native-ui.\n\nThis is a sample UTF-8 text file.'],['notes.txt','Project notes\n\nNext action: try the local editor.']]);
+      const files=new Map([['welcome.txt','Welcome to KGN UI.\n\nThis is a sample UTF-8 text file.'],['notes.txt','Project notes\n\nNext action: try the local editor.']]);
       const editor=textArea('','Plain text editor'), s=status('Untitled — save before closing the window'); let path='', saved='';
       const refresh=()=>s.textContent=`${path||'Untitled'}${editor.value!==saved?' *':''} — save before closing`;
       const discard=action=>editor.value===saved?action():confirm('Discard unsaved edits?',action);

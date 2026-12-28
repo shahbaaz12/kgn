@@ -4,8 +4,8 @@ const chapters = [
     id: 'start', group: 'Getting started', title: 'Getting started',
     intro: 'Build native desktop apps in Rust with KGN UI. Try your first window here, then run it on your computer.',
     html: `<h2 id="start-prerequisites">What you need</h2>
-<p>Install stable Rust and the tools for your system. Clone or download the KGN UI source repository into a folder named <code>kgn-ui</code>. Check that it contains <code>Cargo.toml</code> and <code>src/lib.rs</code>.</p>
-<p><code>kgn-ui</code> is the local folder, <code>native-ui</code> is the Cargo package name and <code>native_ui</code> is the Rust import name.</p>
+<p>Install stable Rust and the tools for your system. These examples target <code>kgn-ui</code> version <code>0.1.0</code> and require a compatible release in your Cargo registry. You can try the browser previews without installing Rust.</p>
+<p>Use <code>kgn-ui</code> as the package name in <code>Cargo.toml</code>. In Rust, import the library as <code>native_ui</code>.</p>
 <ul>
 <li><a href="#platforms/platforms-windows">Windows</a> needs the MSVC C++ build tools and the Windows SDK.</li>
 <li><a href="#platforms/platforms-macos">macOS</a> needs the Xcode command line tools.</li>
@@ -19,19 +19,13 @@ cargo --version</code></pre>
 <h2 id="start-bundled">Try the counter first</h2>
 <p>Open the <a href="#examples/counter">counter preview</a> and click Count up. To run it on your desktop, follow the <a href="#examples/counter/run">counter setup steps</a>. For a smaller program, start with the window below.</p>
 <h2 id="start-project">1. Create your app</h2>
-<p>Open a terminal in the parent folder of <code>kgn-ui</code>. These commands put your new app next to the library.</p>
+<p>Open a terminal where you want to create the project.</p>
 <pre><code data-lang="shell">cargo new hello-native --edition 2024
 cd hello-native</code></pre>
-<pre><code data-lang="text">parent-folder/
-  kgn-ui/
-    Cargo.toml       (package name: native-ui)
-  hello-native/
-    Cargo.toml       (your app)
-    src/main.rs</code></pre>
-<p>The dependency path below is relative to your app’s <code>Cargo.toml</code>. Keep the library folder available when building. In <code>Cargo.toml</code>, add this line under the existing <code>[dependencies]</code>. The <code>label</code> feature gives you both a window and a text label.</p>
-<pre><code data-lang="toml">native-ui = { path = "../kgn-ui", features = ["label"] }</code></pre>
+<p>In the new project, open <code>Cargo.toml</code> and add this line under the existing <code>[dependencies]</code> heading. The <code>label</code> feature gives you both a window and a text label.</p>
+<pre><code data-lang="toml">kgn-ui = { version = "0.1.0", features = ["label"] }</code></pre>
 <h2 id="start-program">2. Add your window</h2>
-<p>Replace the contents of <code>src/main.rs</code> with this code. Cargo uses <code>native-ui</code> with a hyphen. Rust imports use <code>native_ui</code> with an underscore.</p>
+<p>Replace the contents of <code>src/main.rs</code> with this code.</p>
 <pre><code data-lang="rust" id="first-program">use native_ui::components::label::Label;
 use native_ui::{AbstractFactory, FactoryProvider, Rect};
 
@@ -49,8 +43,8 @@ fn main() -&gt; native_ui::Result&lt;()&gt; {
 <pre><code data-lang="shell">cargo run</code></pre>
 <p>A window shows your message. Close it to end the app. See <a href="#api/Label">Label</a> for more text options.</p>
 <h2 id="start-button">4. Add a button to this app</h2>
-<p>Keep your greeting and edit the existing dependency entry. Merge <code>button</code> into its feature list and keep any other features and your chosen path. Keep a single <code>native-ui</code> entry.</p>
-<pre><code data-lang="toml">native-ui = { path = "../kgn-ui", features = ["label", "button"] }</code></pre>
+<p>Add <code>button</code> to the existing <code>kgn-ui</code> feature list. Keep <code>label</code> and any other features you use.</p>
+<pre><code data-lang="toml">kgn-ui = { version = "0.1.0", features = ["label", "button"] }</code></pre>
 <p>Add this import to <code>src/main.rs</code>.</p>
 <pre><code data-lang="rust">use native_ui::components::button::Button;</code></pre>
 <p>Insert these lines immediately before <code>window.run()</code>.</p>
@@ -65,8 +59,8 @@ button.on_click(|| println!("Hello from the button!"))?;</code></pre>
     intro: 'Choose the controls your app needs, then build a button that updates a count.',
     html: `<h2 id="features-select">Choose Cargo features</h2>
 <p>Enable the controls you use in <code>Cargo.toml</code>. Each one also enables the window. The <a href="#features/feature-list">feature list</a> shows which names to use and what each group includes.</p>
-<p>For the counter, add <code>button</code> and <code>horizontal</code> to the <code>native-ui</code> line from <a href="#start">Getting started</a>. Keep <code>label</code>, your path and any other features you already use.</p>
-<pre><code data-lang="toml">native-ui = { path = "../kgn-ui", features = ["button", "label", "horizontal"] }</code></pre>
+<p>For the counter, add <code>button</code> and <code>horizontal</code> to the <code>kgn-ui</code> line from <a href="#start">Getting started</a>. Keep <code>label</code> and any other features you already use.</p>
+<pre><code data-lang="toml">kgn-ui = { version = "0.1.0", features = ["button", "label", "horizontal"] }</code></pre>
 <h2 id="features-counter">Build an interactive counter</h2>
 <p>Use this complete program for the state, event, layout, styling and accessibility guide edits. It differs from the <a href="#examples/counter">counter demo</a>, which includes extra styling and uses different variable names.</p>
 <p>Replace <code>src/main.rs</code> with this program, then run <code>cargo run</code>. Click Count up to change the label. Resize the window to see the row fit both controls inside the window content area.</p>
@@ -374,15 +368,15 @@ printenv DISPLAY WAYLAND_DISPLAY</code></pre>
     id: 'troubleshooting', group: 'Platform support', title: 'Troubleshooting',
     intro: 'Find help for build errors, missing controls and windows that stop responding. Use a small example to narrow down the problem.',
     html: `<h2 id="troubleshooting-duplicate-key">Cargo reports duplicate key</h2>
-<p><code>duplicate key</code> for <code>native-ui</code> means the dependency was added twice in the same table. Keep one entry under <code>[dependencies]</code> and merge features. For the greeting plus button, use this entry.</p>
+<p><code>duplicate key</code> for <code>kgn-ui</code> means the dependency was added twice in the same table. Keep one entry under <code>[dependencies]</code> and merge features. For the greeting plus button, use this entry.</p>
 <pre><code data-lang="toml">[dependencies]
-native-ui = { path = "../kgn-ui", features = ["label", "button"] }</code></pre>
-<p>Preserve your existing path and any other enabled features. Do not replace <code>label</code> with <code>button</code>. Follow <a href="#start/start-button">Add a button</a> for the matching imports and insertion.</p>
+kgn-ui = { version = "0.1.0", features = ["label", "button"] }</code></pre>
+<p>Keep <code>label</code> and any other enabled features when you add <code>button</code>. Follow <a href="#start/start-button">Add a button</a> for the matching imports and insertion.</p>
 <h2 id="troubleshooting-imports">E0432: unresolved import</h2>
 <p><code>error[E0432]: unresolved import</code> for <code>native_ui::components::label</code> or <code>button</code> usually means its feature is missing. Use the combined dependency above. In Rust use these imports.</p>
 <pre><code data-lang="rust">use native_ui::components::{button::Button, label::Label};
 use native_ui::{AbstractFactory, FactoryProvider, Rect};</code></pre>
-<p>Controls are off by default. Use <code>native-ui</code> in Cargo and <code>native_ui</code> in Rust. <a href="#features/feature-list">Check the feature list</a>.</p>
+<p>Controls are off by default. Use <code>kgn-ui</code> in Cargo and <code>native_ui</code> in Rust. <a href="#features/feature-list">Check the feature list</a>.</p>
 
 <h2 id="troubleshooting-methods">E0599: no method named</h2>
 <p><code>error[E0599]: no method named</code> <code>set_text</code> or <code>set_bounds</code> can mean the <code>Component</code> trait is not in scope. For <code>apply</code>, import <code>Layout</code>. For factory methods, import <code>AbstractFactory</code>. Add the relevant import to the existing program.</p>
@@ -390,8 +384,9 @@ use native_ui::{AbstractFactory, FactoryProvider, Rect};</code></pre>
 use native_ui::layouts::Layout; // apply
 use native_ui::AbstractFactory; // window, factory</code></pre>
 <p>If the method still fails, check the concrete type and its platform support in <a href="#components">Components</a>. Trait imports cannot enable unsupported setters.</p>
-<h2 id="troubleshooting-path">Cargo cannot find the local dependency</h2>
-<p><code>failed to load source for dependency</code> or <code>failed to read</code> a <code>Cargo.toml</code> means the local path may be wrong. For the <a href="#start/start-project">sibling folder layout</a>, use <code>path = "../kgn-ui"</code>. Start the path at the folder containing your app’s <code>Cargo.toml</code>. Check that the destination contains the library’s manifest with <code>name = "native-ui"</code>. <code>could not find Cargo.toml</code> means you should change into your app folder before running Cargo.</p>
+<h2 id="troubleshooting-path">Cargo cannot find the package or version</h2>
+<p>For <code>no matching package</code> or <code>failed to select a version</code>, compare your dependency with <a href="#start/start-project">the setup example</a>. Check that the registry you use has a compatible version of <code>kgn-ui</code>. If you are working offline, Cargo needs the package and its dependencies in the local cache.</p>
+<p>If you see <code>could not find Cargo.toml</code>, change into the app folder before running Cargo.</p>
 <h2 id="troubleshooting-tools">Rust or Cargo command not found</h2>
 <p><code>cargo: command not found</code>, <code>rustc: command not found</code> or PowerShell’s <code>The term 'cargo' is not recognized</code> means the tool is missing from PATH. Finish the Rust installation, open a new terminal and repeat the <a href="#start/start-checks">version checks</a>. If edition 2024 is rejected, update the stable toolchain with <code>rustup update stable</code>.</p>
 <h2 id="troubleshooting-linker">The linker reports an error</h2>
@@ -401,8 +396,8 @@ use native_ui::AbstractFactory; // window, factory</code></pre>
 <p><code>error while loading shared libraries</code> on Linux points to missing runtime libraries. Install compatible GTK 3 runtimes and any optional WebKitGTK runtime on the target machine. On Windows, a missing DLL or WebView2 initialization error needs the matching runtime for your build. Follow the <a href="#platforms/platforms-release">release output and per-OS shipping checks</a>. A successful Cargo build does not package runtimes or assets.</p>
 <h2 id="troubleshooting-display">GTK cannot connect to a display</h2>
 <p>Run the app in an active graphical session with valid display environment variables. GTK libraries alone cannot provide a display. If GTK cannot start, the system factory reports that it could not connect to a display. Keep GTK calls on the UI thread that initialized it.</p>
-<p>If Xvfb is installed, run this command from <code>kgn-ui</code> to check that a GTK window resizes correctly. A virtual display checks that native controls can be created and used. Check appearance and accessibility separately on a real desktop.</p>
-<pre><code data-lang="shell">xvfb-run -a cargo test --features button,text-box,tab-view,scroll-view,split-view --test gtk_resize -- --ignored --test-threads=1</code></pre>
+<p>If your app has GTK tests and Xvfb is installed, run the tests on a virtual display from the app folder. Check appearance and accessibility separately on a real desktop.</p>
+<pre><code data-lang="shell">xvfb-run -a cargo test -- --test-threads=1</code></pre>
 <p>Some isolated Linux sessions print warnings about missing D-Bus or theme files. Check the app's returned error and test result to find out whether it failed. Interactive file and print dialogs may need extra desktop services.</p>
 <h2 id="troubleshooting-wayland">Window placement fails on Wayland</h2>
 <p>The Wayland compositor chooses top-level window positions. Remove the position request, or use X11 if your app needs an exact position. Handle any positioning error. Layout inside the window still uses coordinates in its content area.</p>
@@ -413,6 +408,6 @@ use native_ui::AbstractFactory; // window, factory</code></pre>
 <p>Adding a click or change handler replaces the old one. Use one resize handler because <a href="#events/events-replace">registration differs by platform</a>. Updating text can trigger change events, so compare values before writing. A handler that owns a strong reference back to its own owner can create a cycle. Use <a href="#state">weak references</a> and release model borrows before native calls.</p>
 <p>A callback panic often comes from an unchecked result, a <code>RefCell</code> borrow conflict or an app panic. Handle results directly instead of using operations that can panic. A dialog returns <code>None</code> when the user cancels.</p>
 <h2 id="troubleshooting-reproduce">Find a small example of the problem</h2>
-<p>Run the <a href="#examples/counter">counter demo</a> from the <code>kgn-ui</code> folder. Compare your app with the <a href="#features/features-counter">complete counter program</a>. Add one control or handler at a time until the problem returns. Record the OS, architecture, display session, Cargo features, full error and smallest failing program. For runtime problems on macOS, test on a Mac.</p>`
+<p>Create a fresh project using the <a href="#examples/counter/run">counter demo instructions</a>. Compare your app with the <a href="#features/features-counter">complete counter program</a>. Add one control or handler at a time until the problem returns. Record the OS, architecture, display session, Cargo features, full error and smallest failing program. For runtime problems on macOS, test on a Mac.</p>`
   }
 ];

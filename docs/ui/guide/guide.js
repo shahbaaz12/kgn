@@ -1,4 +1,10 @@
 const byId = id => document.getElementById(id);
+
+function cargoDependency(features) {
+  const names = features.map(name => JSON.stringify(name)).join(', ');
+  return crateInfo.name + ' = { version = "' + crateInfo.version + '", features = [' + names + '] }';
+}
+
 const textFor = {
   Button:"Save", Label:"Ready", TextBox:"Example", TextArea:"Notes", Checkbox:"Autosave",
   RadioButton:"Light", Toggle:"Sync", ComboBox:"GET", Panel:"Options", RichTextEditor:"Notes for today",
@@ -79,8 +85,7 @@ function describeComponent(entry) {
   byId('outcome').textContent = outcomes[name];
   const features = [entry.feature];
   if (companion[name]) features.push(companion[name].toLowerCase());
-  highlight(byId('feature'), 'native-ui = { path = "../kgn-ui", features = ['+
-    features.map(f=>JSON.stringify(f)).join(', ')+'] }');
+  highlight(byId('feature'), cargoDependency(features));
   renderOptions(entry, platform);
 }
 

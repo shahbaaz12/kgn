@@ -31,9 +31,9 @@ function cargoFeatureList() {
     '<table id="cargo-features"><thead><tr><th>Group</th><th>Individual features</th></tr></thead><tbody>'+rows+'</tbody></table>'+
     '<p>For an embedded browser, add '+componentLink('webview')+'. The <code>all</code> feature includes all four groups and the browser. Check the <a href="#platforms/platforms-browser">browser requirements</a> before you build.</p>'+
     '<p>For example, to add a file picker to a basic app, use <code>basic</code> and <code>open-file</code> together.</p>'+
-    block('native-ui = { path = "../kgn-ui", features = ["basic", "open-file"] }','toml')+
+    block(cargoDependency(['basic', 'open-file']),'toml')+
     '<p>Run this in your app folder to see which features Cargo enabled and which dependencies requested them.</p>'+
-    block('cargo tree -e features -i native-ui','shell');
+    block('cargo tree -e features -i kgn-ui','shell');
 }
 
 function lessonPreview(page) {

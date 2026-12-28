@@ -11,7 +11,7 @@ function compileSource({html,css},strict = $('strict').checked) {
   const input = encode.encode(JSON.stringify({
     html, css, strict, target
   }));
-  if (input.length > 128 * 1024) throw new Error('Use the command line for projects over 128 KiB.');
+  if (input.length > 128 * 1024) throw new Error('Use kgn-forge on the command line for projects over 128 KiB.');
   const offset = compiler.reserve(input.length);
   new Uint8Array(compiler.memory.buffer,offset,input.length).set(input);
   const length = compiler.process();
@@ -30,8 +30,8 @@ function render() {
   const {diagnostics,root,features,rust} = result;
   const count = diagnostics.length;
   StudioDesigner.update(root);
-  $('cargo').textContent = '[dependencies]\nnative-ui = { path = "../kgn-ui", features = ' +
-    JSON.stringify(features || ['window']) + ' }\n\n[build-dependencies]\nhtml-to-native = { path = "../kgn-forge-html" }';
+  $('cargo').textContent = '[dependencies]\nkgn-ui = { version = "0.1.0", features = ' +
+    JSON.stringify(features || ['window']) + ' }\n\n[build-dependencies]\nkgn-forge-html = "0.1.0"';
   $('count').textContent = count;
   $('status').textContent = !root ? 'Build failed' : count ? count + (count===1 ? ' warning' : ' warnings') : 'Compiled';
   $('status').dataset.tone = !root ? 'error' : count ? 'warning' : 'ok';

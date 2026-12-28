@@ -126,7 +126,7 @@ function componentOptions(name, os) {
       option('Replace the local page', 'item.set_html("<h2>Preview</h2><p>Updated locally.</p>")?;', 'Loads replacement HTML directly into the native browser without a remote URL.'),
       option('Navigate to a document', 'item.navigate("about:blank")?;', 'Navigates the browser to an empty document. Supply a valid URL to navigate elsewhere.'),
       option('Evaluate a script', 'let json = item.evaluate_script("JSON.stringify({answer: 6 * 7})")?;\nprintln!("Script result {json}");', 'Runs JavaScript in the current page and returns its JSON encoded result. Wait for the intended document to load before accessing its elements.'),
-      option('Choose an isolated browser profile', 'let profile = std::env::temp_dir().join("native-ui-guide-profile");\nlet item = WebView::with_data_folder(&window, "<h2>Local page</h2>", area, &profile)?;', os === 'macos' ? 'Uses a WebKit profile keyed by the canonical folder path on macOS 14 or later. Older systems return an error.' : 'Creates the browser with a dedicated writable data folder for its profile.', 'replace-create')
+      option('Choose an isolated browser profile', 'let profile = std::env::temp_dir().join("kgn-ui-guide-profile");\nlet item = WebView::with_data_folder(&window, "<h2>Local page</h2>", area, &profile)?;', os === 'macos' ? 'Uses a WebKit profile keyed by the canonical folder path on macOS 14 or later. Older systems return an error.' : 'Creates the browser with a dedicated writable data folder for its profile.', 'replace-create')
     ],
     DatePicker: [
       option('Choose a date', 'item.set_date(Some(SystemTime {\n    wYear: 2026, wMonth: 12, wDay: 21, ..Default::default()\n}))?;', 'Selects 21 December 2026 in the native date control.'),

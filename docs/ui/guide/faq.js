@@ -16,19 +16,19 @@ const topicFaqs = {
     {
       id: 'tools',
       question: 'What do I need before I start?',
-      answer: 'You need stable Rust, a local copy of <code>kgn-ui</code> and the <a href="#platforms">build tools for your operating system</a>.'
+      answer: 'Install stable Rust and the <a href="#platforms">build tools for your operating system</a>. The examples require a compatible version of <code>kgn-ui</code> in your Cargo registry.'
     },
     {
       id: 'app-folder',
       question: 'Where should I create my app folder?',
-      answer: 'Put <code>hello-native</code> and <code>kgn-ui</code> in the same parent folder. That lets Cargo find the library at <code>../kgn-ui</code>. See the <a href="#start/start-project">folder diagram</a>.'
+      answer: 'Create the project anywhere you keep your Rust apps. Run Cargo commands inside the new folder, alongside <code>Cargo.toml</code>. See <a href="#start/start-project">Create your app</a>.'
     }
   ],
   features: [
     {
       id: 'merge-features',
       question: 'Why do I get duplicate key or E0432 after adding a control?',
-      answer: 'Keep one <code>native-ui</code> entry and your current path. A label and a button need <code>features = ["label", "button"]</code>. See <a href="#troubleshooting/troubleshooting-duplicate-key">duplicate key</a> and <a href="#troubleshooting/troubleshooting-imports">E0432: unresolved import</a> for corrected code.'
+      answer: 'Keep one <code>kgn-ui</code> entry under <code>[dependencies]</code>. A label and a button need <code>features = ["label", "button"]</code>. See <a href="#troubleshooting/troubleshooting-duplicate-key">duplicate key</a> and <a href="#troubleshooting/troubleshooting-imports">E0432: unresolved import</a> for corrected code.'
     },
     {
       id: 'missing-import',
@@ -85,12 +85,12 @@ const topicFaqs = {
     {
       id: 'run-example',
       question: 'How do I run an example on my computer?',
-      answer: 'Follow the <a href="#platforms">setup steps</a>. On the example page, follow <strong>Run this app</strong> to create a project beside <code>kgn-ui</code>. Add the dependency to <code>Cargo.toml</code>, copy the program to <code>src/main.rs</code> and run <code>cargo run</code> in the project folder.'
+      answer: 'Follow the <a href="#platforms">setup steps</a>. On the example page, follow <strong>Run this app</strong> to create a project. Add the dependency to <code>Cargo.toml</code>, copy the program to <code>src/main.rs</code> and run <code>cargo run</code> in the project folder.'
     },
     {
       id: 'copy-example',
       question: 'Can I use an example in my own app?',
-      answer: 'Yes. Follow <strong>Use in your app</strong> on the example page and copy the program into <code>src/main.rs</code>. Keep one <code>native-ui</code> dependency in <code>Cargo.toml</code>, merge the required features and keep your local library path.'
+      answer: 'Yes. Follow <strong>Use in your app</strong> on the example page and copy the program into <code>src/main.rs</code>. Keep one <code>kgn-ui</code> dependency in <code>Cargo.toml</code> and merge its features with the ones the example needs.'
     }
   ],
   'examples/hello_world': [

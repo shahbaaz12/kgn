@@ -50,10 +50,9 @@ name = "hello-forge"
 version = "0.1.0"
 edition = "2024"
 
-[dependencies.native-ui]
-path = "../kgn-ui"
-features = ["window", "label", "text-box", "button"]
+[dependencies]
+kgn-ui = { version = "0.1.0", features = ["window", "label", "text-box", "button"] }
 
 [build-dependencies]
-html-to-native = { path = "../kgn-forge-html" }`,
+kgn-forge-html = "0.1.0"`,
 };

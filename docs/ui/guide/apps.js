@@ -45,17 +45,17 @@ function examplePages() {
       : ['login_form','registration'].includes(name)
       ? 'Use made-up details. This demo runs locally and creates no account.' : '';
     const start='cargo new '+name+' --edition 2024\ncd '+name;
-    const dependency='native-ui = { path = "../kgn-ui", features = ["'+features.join('", "')+'"] }';
+    const dependency=cargoDependency(features);
     return {
       id:'examples/'+name, group:'Examples', title, intro, keywords:[name,...features].join(' '),
       render() {
         return previewStage()+
           (note?'<p class="subnote">'+note+'</p>':'')+
           '<h2 id="try">Try it</h2><p>'+esc(tryIt)+'</p><p>'+esc(approach)+'</p>'+
-          '<h2 id="run">Run this app</h2><p>Follow the <a href="#platforms">setup steps for your OS</a>. Open a terminal in the folder that contains <code>kgn-ui</code>. Create a project next to the library. If the example name is taken, choose another name in both commands.</p>'+block(start,'shell')+
+          '<h2 id="run">Run this app</h2><p>Follow the <a href="#platforms">setup steps for your OS</a>. Open a terminal where you want to create the project. If the example name is taken, choose another name in both commands.</p>'+block(start,'shell')+
           componentsInApp(features)+
           '<h2 id="use">Use in your app</h2><p>In the <a href="#start/start-project">new project</a>, add this line under <code>[dependencies]</code> in <code>Cargo.toml</code>.</p>'+block(dependency,'toml')+
-          '<p><strong>Existing app</strong> · Merge the features above into your one <code>native-ui</code> entry. Keep your path and all features you already use. <a href="#start/start-button">See an example</a>.</p>'+
+          '<p><strong>Existing app</strong> · Add these features to the existing <code>kgn-ui</code> entry. Keep the features you already use. <a href="#start/start-button">See an example</a>.</p>'+
           '<p>Replace the new project’s <code>src/main.rs</code> with the <a href="#examples/'+name+'/source">complete Rust program</a> below. Run this command from the new project folder.</p>'+block('cargo run','shell')+
           '<p>For more detail, read the <a href="#'+guide+'">'+esc(chapters.find(c=>c.id===guide).title)+'</a> guide.</p>'+
           '<h2 id="source">Complete Rust program</h2>'+block(source);

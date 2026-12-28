@@ -1,4 +1,4 @@
-// Complete guide edits are assembled from the published baseline and section snippets.
+// Combine each section’s snippet with the matching counter or dialog program.
 function guideSectionCode(root, headingId) {
   const heading = root.querySelector('[id="' + headingId + '"]');
   if (!heading) throw new Error('Missing guide heading: ' + headingId);
@@ -77,8 +77,8 @@ function buildGuidePrograms(page, article) {
     const details = document.createElement('details');
     details.className = 'guide-source';
     details.innerHTML = '<summary>Full program after this change</summary>' +
-      '<p>Replace <code>src/main.rs</code> with this program. These are its minimal features. Merge them into your existing dependency and keep your local path.</p>' +
-      block('native-ui = { path = "../kgn-ui", features = [' + program.features.map(feature => '"' + feature + '"').join(', ') + '] }', 'toml') +
+      '<p>Replace <code>src/main.rs</code> with this program. Add this line under <code>[dependencies]</code> in <code>Cargo.toml</code> or merge these features into the existing <code>kgn-ui</code> entry.</p>' +
+      block(cargoDependency(program.features), 'toml') +
       '<div class="guide-full">' + block(program.source) + '</div>';
     (snippet.closest('.snippet') || snippet.closest('pre')).after(details);
     prepareContent(details);

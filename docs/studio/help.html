@@ -136,7 +136,7 @@
         <li>Use one child widget in a <b>Scroll</b> layout and one named widget per page in <b>Tabs</b>. Edit the <code>title</code> of each tab’s child to change its caption.</li>
         <li>Use <b>Supported CSS</b> to compare properties by platform. Check <b>Diagnostics</b> after switching targets. <b>Strict mode</b> treats unsupported styles as errors.</li>
       </ul>
-      <p>Studio estimates native sizes and displays placeholders for images and Web View. Run the app on each target desktop to check actual controls. Use the Forge command line when the encoded compiler input exceeds 128 KiB.</p>
+      <p>Studio estimates native sizes and displays placeholders for images and Web View. Run the app on each target desktop to check actual controls. Use the <a href="#cli">Forge command line</a> when the encoded compiler input exceeds 128 KiB.</p>
     </section>
     <section id="save">
       <h2>Saving projects</h2>
@@ -148,16 +148,17 @@
       <h2>Building with Rust</h2>
       <p>Use a Rust toolchain that supports the 2024 edition. On Windows, install the MSVC C++ build tools and Windows SDK. On macOS, install the Xcode command line tools. On Linux, install GTK 3 development headers and run the app in a graphical session.</p>
       <h3>Prepare the project</h3>
-      <p>Place the <code>kgn-ui</code> and <code>kgn-forge-html</code> source folders side by side. In their parent folder, run <code>cargo new --bin my-app</code>. Create a <code>ui</code> folder in <code>my-app</code>.</p>
+      <p>Run <code>cargo new --bin my-app</code>. Create a <code>ui</code> folder in <code>my-app</code>.</p>
       <p>Choose <b>File → Export source</b> and save HTML to <code>ui/index.html</code> and CSS to <code>ui/style.css</code>. Add this line before the window in the exported HTML each time you export. Studio reads its CSS pane directly.</p>
       <pre><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></pre>
       <h3>Cargo.toml</h3>
-      <p>Merge these entries into the app manifest. Use <b>Quick start</b> in Studio to refresh the feature list when you change the design.</p>
+      <p>Merge these entries into <code>my-app/Cargo.toml</code>. This example requires both packages on crates.io. Use <b>Quick start</b> in Studio to refresh the feature list when you change the design.</p>
       <pre><code>[dependencies]
-native-ui = { path = "../kgn-ui", features = ["button", "label", "vertical", "window"] }
+kgn-ui = { version = "0.1.0", features = ["button", "label", "vertical", "window"] }
 
 [build-dependencies]
-html-to-native = { path = "../kgn-forge-html" }</code></pre>
+kgn-forge-html = "0.1.0"</code></pre>
+      <p>Cargo uses the package names <code>kgn-ui</code> and <code>kgn-forge-html</code>. The Rust code below uses their library names <code>native_ui</code> and <code>html_to_native</code>.</p>
       <h3>build.rs</h3>
       <p>Create this file beside <code>Cargo.toml</code>. Forge generates bindings when Cargo builds the app.</p>
       <pre><code>fn main() {
@@ -179,13 +180,18 @@ fn main() -&gt; native_ui::Result&lt;()&gt; {
     app.run()
 }</code></pre>
       <p>Run <code>cargo run</code> in <code>my-app</code>. Click <b>Save</b> and check that the label changes to <b>Saved</b>.</p>
+      <h3 id="cli">Check an export from the command line</h3>
+      <p>The optional <code>kgn-forge</code> command checks your HTML and linked CSS without opening a native window. Once the package is available on crates.io, run these commands from <code>my-app</code>.</p>
+      <pre><code>cargo install kgn-forge-html --bin kgn-forge
+kgn-forge ui/index.html --target windows --strict --output view.rs</code></pre>
+      <p>Choose <code>windows</code>, <code>macos</code> or <code>linux</code> for the target. Inspect the generated Rust in <code>view.rs</code>. The Cargo build above uses its own generated file.</p>
     </section>
     <section id="trouble">
       <h2>Troubleshooting</h2>
       <details><summary>Why is the compiler unavailable?</summary><p>Keep <code>index.html</code> beside the entire <code>guide</code> directory, including <code>compiler.js</code>. Use a browser with WebAssembly enabled. If you host Studio, allow same-origin scripts and WebAssembly compilation.</p></details>
       <details><summary>Why is the native app missing styles?</summary><p>Check the link in the exported HTML. The file name must match the sheet on disk, including its case. Confirm the selected control supports those styles on your target OS.</p></details>
       <details><summary>Why does Rust report a missing field or control?</summary><p>Compare the ID with <b>Generated Rust</b>. Avoid pairs such as <code>save-now</code> and <code>save_now</code> that create the same field. Check the enabled Cargo features in <b>Quick start</b>.</p></details>
-      <details><summary>How do I update the bundled compiler?</summary><p>Place the matching Forge source beside Studio. With Node.js, the Rust <code>wasm32-unknown-unknown</code> target and locked Cargo dependencies installed, run <code>node scripts/build-guide.cjs</code> and <code>node scripts/check-guide.cjs</code> in the Studio source folder. To test saving and editing with Chrome and <code>playwright-core</code>, run <code>node scripts/check-project.cjs</code> and <code>node scripts/check-tree.cjs</code>.</p></details>
+      <details><summary>How do I update the bundled compiler?</summary><p>Place the <code>kgn-forge-html-rs</code> and <code>kgn-studio-web</code> source checkouts side by side. The build scripts live in <code>kgn-studio-web</code>. With Node.js, the Rust <code>wasm32-unknown-unknown</code> target and locked Cargo dependencies installed, run <code>node scripts/build-guide.cjs</code> and <code>node scripts/check-guide.cjs</code> in the Studio source folder. To test saving and editing with Chrome and <code>playwright-core</code>, run <code>node scripts/check-project.cjs</code> and <code>node scripts/check-tree.cjs</code>.</p></details>
     </section>
     <footer><a href="#start">Back to top ↑</a><a href="../licenses/index.html">Licenses and notices</a></footer>
   </main>

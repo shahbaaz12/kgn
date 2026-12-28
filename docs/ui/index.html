@@ -137,12 +137,12 @@
     </section>
     <section class="usage" aria-labelledby="usage-title">
       <h2 id="usage-title" data-outline="Usage"></h2>
-      <p><strong>New app</strong> · Add this line under <code data-lang="toml">[dependencies]</code> in Cargo.toml. Adjust the path to your kgn-ui folder.</p>
+      <p><strong>New app</strong> · Add this line under <code data-lang="toml">[dependencies]</code> in Cargo.toml. In Rust, import the library as <code>native_ui</code>.</p>
       <div class="snippet">
         <pre><code id="feature" data-lang="toml"></code></pre>
       </div>
-      <p class="merge-note"><strong>Existing app</strong> · Add <span id="needed-features"></span> to the features on your existing <code>native-ui</code> line.
-        Keep your path and other features. <a href="#start/start-button">See how to add a second control</a>.</p>
+      <p class="merge-note"><strong>Existing app</strong> · Add <span id="needed-features"></span> to the features on your existing <code>kgn-ui</code> line.
+        Keep the other features you use. <a href="#start/start-button">See how to add a second control</a>.</p>
       <div id="used-in"></div>
       <div class="code-head">
         <span>src/main.rs</span>

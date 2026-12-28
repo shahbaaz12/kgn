@@ -141,7 +141,7 @@
     <article id="build">
       <h1>Build a greeting app</h1>
       <p class="lead">Create the window from the preview. You’ll write the form in HTML, size it with CSS and make the button respond in Rust.</p>
-      <p>Already have Rust and both libraries? <a href="#folders">Create the project</a>.</p>
+      <p>Already have Rust and the desktop build tools? <a href="#folders">Create the project</a>.</p>
       <h2 id="setup">1. Check your tools</h2>
       <p>Use a Rust toolchain that supports edition 2024. Cargo is Rust’s build tool. Check that both commands print a version, then follow the KGN UI setup for your desktop.</p>
       <pre data-title="Terminal"><code data-lang="shell">rustc --version
@@ -152,7 +152,7 @@ cargo --version</code></pre>
         <li><a href="../ui/index.html#platforms/platforms-linux">Linux</a> needs GTK 3 development libraries and a graphical session.</li>
       </ul>
       <h2 id="folders">2. Create the project</h2>
-      <p>Keep the <code>kgn-forge-html</code> and <code>kgn-ui</code> folders together. Open a terminal in their <strong>parent folder</strong>. These commands create a new app next to them.</p>
+      <p>Open a terminal where you want to create the app. The <code>ui</code> folder will hold the HTML and CSS.</p>
       <pre data-title="Terminal"><code data-lang="shell">cargo new hello-forge --edition 2024
 cd hello-forge
 mkdir ui</code></pre>
@@ -166,8 +166,9 @@ mkdir ui</code></pre>
     ├── index.html
     └── style.css</pre>
       <h2 id="dependencies">3. Connect the two libraries</h2>
-      <p>Replace the new app’s <code>Cargo.toml</code> with this file. Forge runs during the build. KGN UI supplies the window and controls when the app opens.</p>
+      <p>This example requires both KGN packages on crates.io. Replace the new app’s <code>Cargo.toml</code> with this file. The build script uses <code>kgn-forge-html</code> to convert your template to Rust. The app uses <code>kgn-ui</code> to create the native window and controls.</p>
       <pre data-title="Cargo.toml"><code data-greeting="cargo" data-lang="toml"></code></pre>
+      <p>Use the package names above in Cargo. In Rust, import <code>html_to_native</code> in the build script and <code>native_ui</code> in the app.</p>
       <p>The feature names tell Cargo which controls to include. If you add a control, check the <a href="#controls">catalog</a> for its feature name. The <a href="#convert-file">command-line converter</a> lists all the features a template needs.</p>
       <h2 id="form">4. Write the form</h2>
       <p>Create both files below. The link loads the stylesheet from the same folder. Give each control you’ll use in Rust a unique <code>id</code>.</p>
@@ -192,7 +193,7 @@ mkdir ui</code></pre>
       <h1>Contact example</h1>
       <p class="lead">Create a contact form that checks for a name and displays the result in a label. The form keeps the name in memory until you close the window.</p>
       <h2 id="run-contact">Create the form</h2>
-      <p>Follow the <a href="#setup">desktop setup</a>. From the parent folder of <code>kgn-forge-html</code> and <code>kgn-ui</code>, create a new app.</p>
+      <p>Follow the <a href="#setup">desktop setup</a>, then open a terminal where you want to create the app.</p>
       <pre data-title="Terminal"><code data-lang="shell">cargo new contact --edition 2024
 cd contact
 mkdir ui</code></pre>
@@ -493,19 +494,19 @@ app.greet.on_click(move || {
     <article id="cli">
       <h1>Command line</h1>
       <p class="lead">Check a template and inspect the Rust it produces before building a desktop app. The converter runs independently of KGN UI.</p>
+      <h2 id="install-cli">Install the converter</h2>
+      <p>Once <code>kgn-forge-html</code> is available on crates.io, install the <code>kgn-forge</code> command with Cargo. Apps that use <code>build.rs</code> can build without the command-line tool.</p>
+      <pre data-title="Terminal"><code data-lang="shell">cargo install kgn-forge-html --bin kgn-forge</code></pre>
       <h2 id="convert-file">Convert the contact example</h2>
-      <p>Save the <a href="#run-contact">contact form and stylesheet</a> in <code>contact/ui</code> beside the Forge project. Open a terminal in <code>kgn-forge-html</code>. Everything after <code>--</code> goes to the converter.</p>
-      <pre data-title="Terminal"><code data-lang="shell">cargo run -- ../contact/ui/index.html --target linux --strict --output target/view.rs</code></pre>
-      <p>Open <code>target/view.rs</code> and find <code>pub struct AppUi</code>. Its fields include <code>name</code>, <code>save</code> and <code>status</code>. The terminal also shows the required features.</p>
-      <pre data-title="Expected feature list"><code>native-ui features: button, label, text-box, window</code></pre>
+      <p>Save the <a href="#run-contact">contact form and stylesheet</a> in <code>contact/ui</code>. Run this command from <code>contact</code> after <a href="#install-cli">installing the converter</a>.</p>
+      <pre data-title="Terminal"><code data-lang="shell">kgn-forge ui/index.html --target linux --strict --output view.rs</code></pre>
+      <p>Open <code>view.rs</code> and find <code>pub struct AppUi</code>. Its fields include <code>name</code>, <code>save</code> and <code>status</code>. The terminal also shows the required features.</p>
+      <pre data-title="Expected feature list"><code>kgn-ui features: button, label, text-box, window</code></pre>
       <p><code>--target linux</code> chooses the converter’s platform rules. To build and run a Linux app, you still need the appropriate Rust target and <a href="../ui/index.html#platforms/platforms-linux">native dependencies</a>.</p>
       <h2 id="cargo-features">Update Cargo features</h2>
-      <p>Copy the names after <code>native-ui features</code> into the existing <code>native-ui</code> dependency. Keep any features used by your own Rust code. Run <code>cargo check</code> from the app folder.</p>
-      <pre data-title="Contact app · Cargo.toml"><code data-lang="toml">[dependencies.native-ui]
-path = "../kgn-ui"
-default-features = false
-features = ["button", "label", "text-box", "window"]</code></pre>
-      <p>This path starts in <code>contact</code>. Cargo reads features before running <code>build.rs</code>. Update them whenever you add a control.</p>
+      <p>Copy the names after <code>kgn-ui features</code> into the existing <code>kgn-ui</code> entry under <code>[dependencies]</code>. Keep any features used by your own Rust code.</p>
+      <pre data-title="Contact app · Cargo.toml"><code data-lang="toml">kgn-ui = { version = "0.1.0", features = ["button", "label", "text-box", "window"] }</code></pre>
+      <p>Cargo reads features before running <code>build.rs</code>. Update them whenever you add a control, then run <code>cargo check</code> from the app folder.</p>
       <h2 id="flags">Options</h2>
       <table>
         <thead><tr><th>Argument</th><th>What it does</th></tr></thead>
@@ -543,7 +544,11 @@ fn main() -&gt; Result&lt;(), CompileError&gt; {
 }</code></pre>
       <p><code>compile</code> writes the same filename each time. To build several templates in one crate, call <code>convert_file</code> for each, write each <code>rust</code> string to a different file in <code>OUT_DIR</code> and include each file in its own Rust module. Track inputs with <code>cargo:rerun-if-changed</code>.</p>
       <h2 id="memory">Inspect a string</h2>
-      <p>For a separate command-line tool next to Forge, add <code>html-to-native = { path = "../kgn-forge-html" }</code> under <code>[dependencies]</code> in its manifest. This program prints the feature list and generated code.</p>
+      <p>To inspect templates from a Rust program, add <code>kgn-forge-html = "0.1.0"</code> under <code>[dependencies]</code>. For a new tool, run these commands in a terminal.</p>
+      <pre data-title="Terminal"><code data-lang="shell">cargo new inspect-forge --edition 2024
+cd inspect-forge
+cargo add kgn-forge-html@0.1.0</code></pre>
+      <p>Replace <code>src/main.rs</code> with this program and run <code>cargo run</code> to print the feature list and generated code.</p>
       <pre data-title="src/main.rs"><code data-lang="rust">use html_to_native::{convert, CompileError, Mode, Target};
 
 fn main() -&gt; Result&lt;(), CompileError&gt; {
@@ -611,8 +616,8 @@ for issue in &amp;view.diagnostics {
       <p>The first warning points to line 1 of <code>css</code>. Change to <code>Mode::Strict</code> to see the same issue in <code>CompileError.diagnostics</code>. See <a href="#warnings">how to fix it</a>.</p>
       <p>On failure, <code>eprintln!("{error}")</code> prints all the diagnostics. For individual messages, use <code>issue.level</code> to distinguish <code>Severity::Warning</code> from <code>Severity::Error</code>.</p>
       <h2 id="rustdoc">Open the full Rust reference</h2>
-      <p>Run this command from the Forge folder. It opens the local reference for <code>html_to_native</code>, with function signatures, struct fields and examples.</p>
-      <pre data-title="Terminal"><code data-lang="shell">cargo doc --no-deps --lib --open</code></pre>
+      <p>Run this command from the <a href="#memory">inspect-forge project</a>. It opens the local reference for <code>html_to_native</code>, with function signatures, struct fields and examples.</p>
+      <pre data-title="Terminal"><code data-lang="shell">cargo doc -p kgn-forge-html --no-deps --lib --open</code></pre>
       <p>Start with <a href="#output">Output</a> to explore the Forge data types. The <a href="../ui/index.html#api">KGN UI Rust API</a> covers methods on the generated controls.</p>
     </article>
 
@@ -620,11 +625,11 @@ for issue in &amp;view.diagnostics {
       <h1>WebAssembly</h1>
       <p class="lead">Use Forge in a JavaScript tool to check a template or generate Rust in memory. The result includes the control tree, feature names and diagnostics.</p>
       <h2 id="wasm-build">Build the converter</h2>
-      <p>From the Forge folder, install the Rust target once and build the library. The generated file goes in <code>target/wasm32-unknown-unknown/release/</code>.</p>
+      <p>Set up the <a href="#memory">inspect-forge project</a> with <code>kgn-forge-html</code> under <code>[dependencies]</code>. From that folder, install the Rust target once and build the Forge library. Cargo writes <code>html_to_native.wasm</code> to <code>target/wasm32-unknown-unknown/release/</code>.</p>
       <pre data-title="Terminal"><code data-lang="shell">rustup target add wasm32-unknown-unknown
-cargo build --locked --release --lib --target wasm32-unknown-unknown</code></pre>
+cargo build -p kgn-forge-html --release --lib --target wasm32-unknown-unknown</code></pre>
       <h2 id="wasm-example">Convert a button with Node.js</h2>
-      <p>Create <code>inspect.cjs</code> next to Forge’s <code>Cargo.toml</code>. This example uses Node’s built-in WebAssembly support and the local file you just built.</p>
+      <p>Create <code>inspect.cjs</code> beside <code>inspect-forge/Cargo.toml</code>. This example uses Node’s built-in WebAssembly support and the local file you just built.</p>
       <pre data-title="inspect.cjs"><code data-lang="javascript">const fs = require('node:fs');
 const file = 'target/wasm32-unknown-unknown/release/html_to_native.wasm';
 const wasm = new WebAssembly.Module(fs.readFileSync(file));
@@ -675,7 +680,7 @@ if (result.rust === undefined) {
       <p>Keep HTML within 4 MiB, 50,000 elements, 128 nesting levels and 256 attributes per element. Each stylesheet can hold 1 MiB of CSS. The combined limit is 10,000 CSS rules.</p>
       <h2 id="common-fixes">Common fixes</h2>
       <details><summary>Cargo cannot find native_ui.rs or OUT_DIR</summary>
-        <p>Put <a href="#build-script">build.rs</a> next to your app’s <code>Cargo.toml</code> and add Forge under <code>[build-dependencies]</code>. Check the first build error. A successful build writes <code>native_ui.rs</code> to Cargo’s output folder. Use the <a href="#handler">include! line</a> in the same crate.</p>
+        <p>Put <a href="#build-script">build.rs</a> next to your app’s <code>Cargo.toml</code> and add <code>kgn-forge-html = "0.1.0"</code> under <code>[build-dependencies]</code>. Check the first build error. A successful build writes <code>native_ui.rs</code> to Cargo’s output folder. Use the <a href="#handler">include! line</a> in the same crate.</p>
       </details>
       <details><summary>The compiler reports an invalid date, range or selection</summary>
         <p>Check the calendar date, compare <code>value</code> with the two integer limits and count choices from zero. For a table, skip the header. See <a href="#ranges">starting values</a> and <a href="#selection">selection rules</a>.</p>
@@ -684,7 +689,7 @@ if (result.rust === undefined) {
         <p>Check the matching rules for <code>left</code> and <code>top</code>. Remove both or set <code>position: static</code> for a child that should share the row. See <a href="#sizing">sizing on resize</a>.</p>
       </details>
       <details open><summary>Cargo cannot find a library</summary>
-        <p>Check the paths in the app’s <code>Cargo.toml</code>. Resolve each path from the folder containing that file. In the walkthrough, <code>hello-forge</code>, <code>kgn-ui</code> and <code>kgn-forge-html</code> are siblings.</p>
+        <p>Compare your <a href="#dependencies">Cargo.toml</a> with the greeting app. Use <code>kgn-ui</code> under <code>[dependencies]</code> and <code>kgn-forge-html</code> under <code>[build-dependencies]</code>. Check the requested versions and your registry connection. The Rust library names are <code>native_ui</code> and <code>html_to_native</code>.</p>
       </details>
       <details><summary>Rust cannot find a control or a field</summary>
         <p>Compare the features printed by the <a href="#convert-file">command-line converter</a> with those in <code>Cargo.toml</code>. Add missing features to the existing dependency. Check spelling, case and the change from hyphens to underscores. Remove <code>hidden</code> or <code>display: none</code> if you need the field.</p>

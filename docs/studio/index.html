@@ -247,8 +247,9 @@
   <p>Under <strong>File → Export source</strong>, save <code>ui/index.html</code> and <code>ui/style.css</code>. If the CSS editor contains styles, add this line before the window in the exported HTML. Studio reads the CSS editor directly.</p>
   <pre>&lt;link rel="stylesheet" href="style.css"&gt;</pre>
   <h3>Cargo.toml</h3>
-  <p>Run <code>cargo new --bin my-app</code> beside <code>kgn-ui</code> and <code>kgn-forge-html</code>. Merge these entries into <code>my-app/Cargo.toml</code>. Studio updates the features as you edit.</p>
+  <p>Run <code>cargo new --bin my-app</code> and merge these entries into <code>my-app/Cargo.toml</code>. Studio updates the feature list as you edit. This setup requires both packages on crates.io.</p>
   <pre id="cargo"></pre>
+  <p>In Rust, use <code>native_ui</code> for KGN UI and <code>html_to_native</code> for Forge.</p>
   <h3>build.rs</h3><pre>fn main() {
     html_to_native::compile("ui/index.html").unwrap();
 }</pre>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KGN UI · Crate documentation</title>
+  <link rel="icon" type="image/svg+xml" href="guide/kgn-ui.svg">
+  <link rel="stylesheet" href="guide/style.css">
+  <link rel="stylesheet" href="guide/previews.css">
+  <link rel="stylesheet" href="guide/controls.css">
+  <link rel="stylesheet" href="guide/data.css">
+  <link rel="stylesheet" href="guide/dialogs.css">
+  <link rel="stylesheet" href="guide/inspector.css">
+  <link rel="stylesheet" href="guide/docs.css">
+  <link rel="stylesheet" href="guide/app-previews.css">
+  <link rel="stylesheet" href="guide/book.css">
+  <link rel="stylesheet" href="guide/guide-demos.css">
+  <link rel="stylesheet" href="guide/tutorial.css">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('kgn-doc-theme') || 'light'; } catch {}
+  </script>
+  <script defer src="guide/highlight.js"></script>
+  <script defer src="guide/catalog.js"></script>
+  <script defer src="guide/controls.js"></script>
+  <script defer src="guide/data.js"></script>
+  <script defer src="guide/dialogs.js"></script>
+  <script defer src="guide/previews.js"></script>
+  <script defer src="guide/support.js"></script>
+  <script defer src="guide/inspector.js"></script>
+  <script defer src="guide/options.js"></script>
+  <script defer src="guide/reference.js"></script>
+  <script defer src="guide/guide.js"></script>
+  <script defer src="guide/chapters.js"></script>
+  <script defer src="guide/example-data.js"></script>
+  <script defer src="guide/app-previews.js"></script>
+  <script defer src="guide/guide-demos.js"></script>
+  <script defer src="guide/lessons.js"></script>
+  <script defer src="guide/api-data.js"></script>
+  <script defer src="guide/defaults.js"></script>
+  <script defer src="guide/apps.js"></script>
+  <script defer src="guide/discovery.js"></script>
+  <script defer src="guide/tutorial.js"></script>
+  <script defer src="guide/guide-programs.js"></script>
+  <script defer src="guide/recipes.js"></script>
+  <script defer src="guide/api.js"></script>
+  <script defer src="guide/faq.js"></script>
+  <script defer src="guide/component-faq.js"></script>
+  <script defer src="guide/book.js"></script>
+  <link rel="stylesheet" href="../assets/products.css">
+  <script defer src="../assets/products.js"></script>
+</head>
+<body class="book">
+<a class="skip" href="#article">Skip to content</a>
+<header>
+  <details class="kgn-menu">
+      <summary class="brand" aria-label="KGN UI · Switch products"><img src="guide/kgn-ui.svg" alt="" width="40" height="40">
+    KGN UI<span aria-hidden="true" class="kgn-chevron"></span></summary>
+      <div>
+        <a href="../index.html"><img src="../assets/kgn.svg" alt="" width="30" height="30">KGN home</a>
+        <a href="../ui/index.html" aria-current="page"><img src="../ui/guide/kgn-ui.svg" alt="" width="30" height="30">KGN UI</a>
+        <a href="../forge/index.html"><img src="../forge/guide/kgn-forge.svg" alt="" width="30" height="30">KGN Forge HTML</a>
+        <a href="../studio/index.html"><img src="../studio/guide/kgn-studio.svg" alt="" width="30" height="30">KGN Studio</a>
+        <a href="../licenses/index.html">Licenses</a>
+      </div>
+    </details>
+  <nav id="sections" aria-label="Documentation">
+    <a href="#start">Getting started</a>
+    <a href="#components">Components</a>
+    <a href="#lifecycle">Guides</a>
+    <a href="#examples">Examples</a>
+    <a href="#api">API reference</a>
+    <a href="#platforms">Platforms</a>
+  </nav>
+  <div class="tools">
+    <details id="versions">
+      <summary aria-label="Documentation versions"><span id="version"></span></summary>
+      <div>
+        <strong>Local versions</strong>
+        <nav id="release-list" aria-label="Choose version"></nav>
+        <a href="#changes">Changelog</a>
+        <a href="#migration">Migration guide</a>
+      </div>
+    </details>
+    <button id="theme" type="button" aria-label="Use dark theme">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.5A9 9 0 0 1 9.5 3.3a9 9 0 1 0 11.2 11.2Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="compact" id="open-search" type="button" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 5 5"/></svg></button>
+    <button class="compact" id="menu" type="button" aria-controls="book-rail" aria-expanded="false" aria-label="Browse documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</header>
+<div class="reader">
+  <aside id="book-rail">
+    <button id="find-docs" type="button" aria-keyshortcuts="Control+k Meta+k">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 5 5"/></svg>Search docs<kbd>Ctrl K</kbd>
+    </button>
+    <nav id="contents" aria-label="All topics"></nav>
+  </aside>
+  <main id="article" tabindex="-1">
+    <noscript>Enable JavaScript to read the KGN UI handbook and try the interactive examples.</noscript>
+  </main>
+  <nav id="outline" aria-label="On this page"></nav>
+</div>
+<template id="component-template">
+    <div class="heading">
+      <h1 id="name" data-outline="Preview"></h1>
+      <label class="platform">
+        <span>Platform</span>
+        <select id="platform" aria-label="Target platform">
+          <option value="windows">Windows · Win32</option>
+          <option value="macos">macOS · AppKit</option>
+          <option value="linux">Linux · GTK 3</option>
+        </select>
+      </label>
+      <a id="api-link" href="#api/Button">Button API</a>
+      <a id="source" class="source">Rust example</a>
+    </div>
+    <p id="purpose"></p>
+    <nav class="compact-jumps" aria-label="On this page"></nav>
+    <section class="workbench" aria-label="Style editor">
+      <div class="stage">
+        <div class="sample-bar">
+          <span id="preview-label">HTML preview</span>
+          <button id="reset">Reset</button>
+        </div>
+        <div id="demo"></div>
+        <div class="measure">
+          <output id="dimensions"></output>
+          <label id="guides-label"><input type="checkbox" id="guides"> Show spacing</label>
+        </div>
+      </div>
+      <section class="inspector">
+        <h2><span>Properties</span><button id="toggle-properties" type="button" aria-expanded="true" aria-controls="settings scope">Properties</button></h2>
+        <div id="settings"></div>
+        <p id="scope"></p>
+      </section>
+    </section>
+    <section class="usage" aria-labelledby="usage-title">
+      <h2 id="usage-title" data-outline="Usage"></h2>
+      <p><strong>New app</strong> · Add this line under <code data-lang="toml">[dependencies]</code> in Cargo.toml. Adjust the path to your kgn-ui folder.</p>
+      <div class="snippet">
+        <pre><code id="feature" data-lang="toml"></code></pre>
+      </div>
+      <p class="merge-note"><strong>Existing app</strong> · Add <span id="needed-features"></span> to the features on your existing <code>native-ui</code> line.
+        Keep your path and other features. <a href="#start/start-button">See how to add a second control</a>.</p>
+      <div id="used-in"></div>
+      <div class="code-head">
+        <span>src/main.rs</span>
+        <button class="copy" id="copy">Copy code</button>
+      </div>
+      <pre class="program"><code id="code"></code></pre>
+      <p class="run">Run <code data-lang="shell">cargo run</code> from the app directory. <a href="#platforms">Platform requirements</a></p>
+      <p class="outcome"><strong>Result</strong> <span id="outcome"></span></p>
+    </section>
+    <section class="reference" aria-labelledby="options-title">
+      <h2 id="options-title">Options</h2>
+      <p id="insertion"></p>
+      <div id="options"></div>
+    </section>
+    <footer>
+      <p>These previews show the light theme. Controls and dialogs can look different on your desktop.</p>
+      <a href="#components">All components</a>
+      <a href="#features">Cargo features</a>
+      <a href="#recipes">Recipes</a>
+      <a href="#api">API reference</a>
+      <a href="#start">Getting started</a>
+    </footer>
+</template>
+<dialog id="lookup" aria-label="Search documentation">
+  <div class="query-line">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 5 5"/></svg>
+    <input type="search" autocomplete="off" id="query" aria-label="Search all documentation" placeholder="Search components, methods, guides…">
+    <button type="button" id="close-search" aria-label="Close search">Esc</button>
+  </div>
+  <div id="hits" aria-label="Search results"></div>
+  <p id="matches" role="status"></p>
+</dialog>
+</body>
+</html>

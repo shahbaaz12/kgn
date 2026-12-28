@@ -1,0 +1,145 @@
+/* Native families: Win32 common controls, AppKit, and GTK 3 (Adwaita). */
+#demo .native-button,#demo .native-field,#demo .native-select,#demo .native-date {box-sizing:border-box;color:var(--text);font:inherit;border:1px solid var(--edge);border-radius:var(--radius);margin:0;}
+#demo .native-button {appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:24px;padding:4px 16px;background:var(--face);cursor:default;line-height:1.15;}
+#demo .native-field {appearance:none;background:var(--paper);padding:4px 6px;min-width:0;line-height:1.35;caret-color:var(--text);}
+#demo .native-field::selection,#demo input::selection,#demo textarea::selection {background:var(--selection);color:var(--selected-text);}
+#demo .native-field::placeholder {color:#666;opacity:1;}
+#demo .native-select {appearance:none;background-color:var(--face);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m3 4 3 3 3-3' fill='none' stroke='%23333' stroke-width='1.3'/%3E%3C/svg%3E");background-position:right 7px center;background-repeat:no-repeat;padding:4px 26px 4px 8px;min-height:24px;}
+#demo .native-select option {background:var(--paper);color:var(--text);}
+#demo .native-button:hover,#demo .native-select:hover {filter:brightness(.98);}
+#demo .native-button:active,#demo .native-button[aria-pressed=true] {background:#d1d1d1;}
+#demo :is(.native-button,.native-select,.native-field):focus-visible {outline:2px solid var(--accent);outline-offset:1px;}
+#demo :is(.native-button,.native-select,.native-field):disabled {color:#777;opacity:.65;}
+#demo .native-label {display:flex;align-items:center;box-sizing:border-box;line-height:1.3;}
+#demo .native-feedback {display:block;min-height:1.2em;font-size:12px;line-height:1.3;color:var(--text);text-align:center;font-variant-numeric:tabular-nums;}
+#demo .native-feedback:empty {display:none;}
+#demo .native-helper {display:flex;align-items:center;gap:10px;justify-content:center;}
+#demo .native-helper .native-button {font-size:12px;min-height:24px;padding:3px 10px;}
+#demo .native-textarea {resize:none;overflow-y:scroll;}
+#demo .native-choice {display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;line-height:1.2;cursor:default;white-space:nowrap;}
+#demo input:is([type=checkbox],[type=radio]) {appearance:none;position:relative;flex:none;width:14px;height:14px;min-width:14px;margin:0;vertical-align:middle;padding:0;border:1px solid var(--edge);border-radius:2px;background:var(--paper);color:var(--text);}
+#demo input[type=radio] {border-radius:50%;}
+#demo input[type=checkbox]:checked::after {content:"";position:absolute;left:3px;top:0;width:4px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);}
+#demo input[type=radio]:checked::after {content:"";position:absolute;inset:3px;border-radius:50%;background:currentColor;}
+#demo input:is([type=checkbox],[type=radio]):focus-visible {outline:1px dotted var(--text);outline-offset:2px;}
+#demo .native-choice:has(input:focus-visible) span {outline:1px dotted var(--text);outline-offset:1px;}
+#demo .native-radio-group {display:flex;align-items:center;gap:16px;box-sizing:border-box;}
+#demo .native-slider {display:flex;align-items:center;box-sizing:border-box;position:relative;}
+#demo .native-slider input {appearance:none;width:100%;height:4px;margin:0;background:#d1d1d1;border:1px solid #aaa;border-radius:2px;padding:0;cursor:default;}
+#demo .native-slider input::-webkit-slider-thumb {appearance:none;width:12px;height:21px;background:var(--face);border:1px solid var(--edge);border-radius:2px;}
+#demo .native-slider input::-moz-range-thumb {width:12px;height:21px;background:var(--face);border:1px solid var(--edge);border-radius:2px;}
+#demo .native-slider input:focus-visible {outline:1px dotted var(--text);outline-offset:7px;}
+#demo .native-slider input:active::-webkit-slider-thumb {background:#ccc;}
+#demo .native-progress {appearance:none;display:block;border:1px solid var(--edge);border-radius:0;background:var(--face);padding:2px;box-sizing:border-box;overflow:hidden;}
+#demo .native-progress::-webkit-progress-bar {background:var(--face);}
+#demo .native-progress::-webkit-progress-value {background:#168b25;}
+#demo .native-progress::-moz-progress-bar {background:#168b25;}
+#demo .native-combo {position:relative;display:flex;box-sizing:border-box;}
+#demo .native-combo>.native-field {width:100%;height:100%;padding-right:24px;border-radius:3px;}
+#demo .native-combo-arrow {position:absolute;right:0;top:0;height:100%;width:23px;padding:4px;border:1px solid #999;border-radius:0 3px 3px 0;background:linear-gradient(#fff,#e9e9e9);color:#222;}
+#demo .native-combo-arrow svg,#demo .native-date-step svg,#demo .native-calendar-heading svg {width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.4;}
+#demo .native-options {position:absolute;z-index:5;top:100%;left:0;right:0;border:1px solid #999;background:white;padding:3px 0;box-shadow:0 3px 6px #0002;}
+#demo .native-options button {display:block;width:100%;border:0;background:white;text-align:left;padding:3px 8px;font:inherit;color:var(--text);}
+#demo .native-options button:hover,#demo .native-options button:focus {background:var(--selection);color:var(--selected-text);outline:0;}
+#demo .native-date {display:flex;align-items:center;gap:5px;background:var(--paper);padding:3px 5px;}
+#demo .native-date-field {border:0;background:transparent;color:inherit;font:inherit;min-width:0;width:100%;height:100%;padding:0;}
+#demo .native-date-field:focus {outline:none;}
+#demo .native-date-field[aria-invalid=true] {text-decoration:underline wavy #b3261e;text-underline-offset:3px;}
+#demo .native-date-popup {position:relative;display:flex;align-items:center;justify-content:center;width:17px;height:100%;background:var(--face);border:1px outset #ddd;flex:none;overflow:hidden;}
+#demo .native-date-popup svg {width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.3;}
+#demo .native-date-popup input {position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0;cursor:default;}
+#demo .native-date-popup input::-webkit-calendar-picker-indicator {position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;}
+#demo .native-date-popup:has(input:disabled) {opacity:.5;}
+#demo .native-date:focus-within {outline:2px solid var(--accent);outline-offset:1px;}
+#demo .native-date-step {display:flex;flex-direction:column;width:16px;align-self:stretch;}
+#demo .native-date-step button {display:flex;align-items:center;justify-content:center;padding:0;height:50%;border:1px solid #aaa;background:#f4f4f4;color:var(--text);}
+#demo .native-date-step button:first-child svg {transform:rotate(180deg);}
+#demo .native-color-well {padding:5px;min-width:42px;}
+#demo .native-color-well span {display:block;width:100%;height:100%;min-width:24px;min-height:18px;border:1px solid #777;}
+#demo .native-color-options {display:flex;gap:5px;padding:5px;border:1px solid var(--edge);background:var(--face);}
+#demo .native-color-options label {display:flex;align-items:center;gap:4px;font-size:12px;}
+#demo .native-color-options input {width:26px;height:24px;border:1px solid var(--edge);padding:1px;background:var(--face);}
+#demo .native-color-options button {width:22px;height:22px;border:1px solid #777;padding:0;}
+#demo .native-color-options button:focus-visible {outline:2px solid var(--accent);outline-offset:2px;}
+#demo [hidden] {display:none!important;}
+/* Win32 without a common-controls v6 manifest retains classic raised edges. */
+#demo[data-os=windows] .native-button {border:1px solid;border-color:#fff #696969 #696969 #fff;border-radius:0;box-shadow:inset -1px -1px #a0a0a0,inset 1px 1px #dfdfdf;background:var(--face);}
+#demo[data-os=windows] .native-button:active,#demo[data-os=windows] .native-button[aria-pressed=true] {border-color:#404040 #fff #fff #404040;box-shadow:inset 1px 1px #808080;background:#dfdfdf;}
+#demo[data-os=windows] .native-button[aria-pressed=true] {background:repeating-conic-gradient(#fff 0% 25%,#e4e4e4 0% 50%) 0 0/2px 2px;}
+#demo[data-os=windows] .native-button:focus-visible {outline:1px dotted #222;outline-offset:-5px;}
+#demo[data-os=windows] :is(.native-field,.native-date,.native-select) {
+  border:1px solid;border-color:#808080 #fff #fff #808080;border-radius:0;
+  box-shadow:inset 1px 1px #404040,inset -1px -1px #e3e3e3;background-color:white;
+}
+#demo[data-os=windows] .native-select:not([size]) {
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='25' viewBox='0 0 17 25'%3E%3Cpath fill='%23f0f0f0' stroke='%23999' d='M.5.5h16v24H.5z'/%3E%3Cpath stroke='%23fff' fill='none' d='M1.5 23V1.5H16'/%3E%3Cpath d='M5 11h7l-3.5 4z'/%3E%3C/svg%3E");
+  background-position:right 1px center;background-size:17px 100%;
+}
+#demo[data-os=windows] :is(.native-field,.native-select):focus-visible {outline:1px dotted var(--text);outline-offset:-3px;}
+#demo[data-os=windows] .native-label {background:var(--face);align-items:start;}
+#demo[data-os=windows] .native-slider {padding:0 8px;}
+#demo[data-os=windows] .native-slider input {border:1px inset #ddd;border-radius:0;background:#ccc;}
+#demo[data-os=windows] .native-slider input::-webkit-slider-thumb {
+  width:11px;height:21px;border:1px outset #ddd;border-radius:0;clip-path:polygon(0 0,100% 0,100% 75%,50% 100%,0 75%);
+}
+#demo[data-os=windows] input:is([type=checkbox],[type=radio]) {border-color:#808080 #fff #fff #808080;box-shadow:inset 1px 1px #404040;}
+#demo[data-os=windows] .native-choice,#demo[data-os=windows] .native-radio-group,#demo[data-os=windows] .native-slider {background:var(--face);}
+#demo[data-os=windows] .native-progress {border:0;padding:1px;background:var(--face);}
+#demo[data-os=windows] .native-progress::-webkit-progress-value {background:repeating-linear-gradient(to right,#0078d7 0 8px,transparent 8px 10px);}
+#demo[data-os=windows] .native-progress::-moz-progress-bar {background:repeating-linear-gradient(to right,#0078d7 0 8px,transparent 8px 10px);}
+/* AppKit rounded push button, inset edit fields, blue selected cells. */
+#demo[data-os=macos] .native-button {border-color:#aaa;background:linear-gradient(#fff,#eee);border-radius:5px;box-shadow:0 1px 1px #0002;}
+#demo[data-os=macos] .native-button:active,#demo[data-os=macos] .native-button[aria-pressed=true] {background:linear-gradient(#62a7f6,#2076dc);border-color:#286dc4;color:white;}
+#demo[data-os=macos] .native-field {border-color:#aaa;border-radius:2px;box-shadow:inset 0 1px 2px #0001;}
+#demo[data-os=macos] :is(.native-field,.native-button):focus-visible {outline:3px solid #80b8f1;outline-offset:1px;}
+#demo[data-os=macos] input:is([type=checkbox],[type=radio]):checked {background:linear-gradient(#4e9df5,#1672da);border-color:#2675ce;color:white;box-shadow:0 1px 1px #0001;}
+#demo[data-os=macos] input:is([type=checkbox],[type=radio]):hover {border-color:#777;}
+#demo[data-os=macos] .native-slider input {background:linear-gradient(to right,var(--accent) var(--value),#ccc var(--value));border:0;height:4px;}
+#demo[data-os=macos] .native-slider input::-webkit-slider-thumb {width:19px;height:19px;border-radius:50%;border-color:#bbb;background:white;box-shadow:0 1px 2px #0003;}
+#demo[data-os=macos] .native-slider input::-moz-range-thumb {width:19px;height:19px;border-radius:50%;border-color:#bbb;background:white;box-shadow:0 1px 2px #0003;}
+#demo[data-os=macos] .native-progress {border-radius:7px;border:0;padding:0;background:#d5d5d5;}
+#demo[data-os=macos] .native-progress::-webkit-progress-bar {background:#d5d5d5;border-radius:7px;box-shadow:inset 0 1px 2px #0002;}
+#demo[data-os=macos] .native-progress::-webkit-progress-value {background:linear-gradient(#65b1fa,#2184e9);border-radius:7px;}
+#demo[data-os=macos] .native-progress::-moz-progress-bar {background:linear-gradient(#65b1fa,#2184e9);border-radius:7px;}
+#demo[data-os=macos] .native-date-field::-webkit-calendar-picker-indicator {display:none;}
+#demo[data-os=macos] .native-color-well {border-radius:0;background:#ddd;padding:5px;box-shadow:inset 0 0 0 2px #f5f5f5;}
+/* GTK 3 Adwaita: softly shaded buttons and larger circular scale handles. */
+#demo[data-os=linux] .native-button,#demo[data-os=linux] .native-select {background-color:#f5f4f3;background-image:linear-gradient(#faf9f8,#edebe9);border-color:#b6b3af;border-radius:4px;box-shadow:0 1px 1px #0001;}
+#demo[data-os=linux] .native-select {background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='m3 4 3 3 3-3' fill='none' stroke='%23333' stroke-width='1.5'/%3E%3C/svg%3E"),linear-gradient(#faf9f8,#edebe9);background-repeat:no-repeat;background-position:right 8px center,0 0;}
+#demo[data-os=linux] .native-button:hover {background:#fff;}
+#demo[data-os=linux] .native-button:active,#demo[data-os=linux] .native-button[aria-pressed=true] {background:#d5d2cf;box-shadow:inset 0 1px 2px #0002;}
+#demo[data-os=linux] .native-field {border-color:#b6b3af;border-radius:3px;box-shadow:inset 0 1px 2px #0001;}
+#demo[data-os=linux] :is(.native-field,.native-select):focus-visible {outline:none;border-color:#3584e4;box-shadow:inset 0 0 0 1px #3584e4;}
+#demo[data-os=linux] .native-button:focus-visible {outline:1px dashed #666;outline-offset:-4px;}
+#demo[data-os=linux] input:is([type=checkbox],[type=radio]) {width:16px;height:16px;min-width:16px;border-radius:3px;}
+#demo[data-os=linux] input[type=radio] {border-radius:50%;}
+#demo[data-os=linux] input:is([type=checkbox],[type=radio]):checked {background:#3584e4;border-color:#1b6acb;color:white;}
+#demo[data-os=linux] input:is([type=checkbox],[type=radio]):hover {border-color:#777;filter:brightness(1.04);}
+#demo[data-os=linux] input[type=checkbox]:checked::after {left:4px;top:1px;}
+#demo[data-os=linux] .native-label {justify-content:center;}
+#demo[data-os=linux] .native-slider {padding:18px 12px 0;}
+#demo[data-os=linux] .native-scale-value {position:absolute;top:0;left:calc(22px + (100% - 44px) * var(--fraction));transform:translateX(-50%);font-size:12px;line-height:16px;color:#888;font-variant-numeric:tabular-nums;}
+#demo[data-os=linux] .native-slider input {box-sizing:border-box;background:linear-gradient(to right,#3584e4 calc(10px + (100% - 20px) * var(--fraction)),#e1dedb 0);border-color:#cdc7c2;height:4px;}
+#demo[data-os=linux] .native-slider input::-webkit-slider-thumb {box-sizing:border-box;border-radius:50%;width:20px;height:20px;background:linear-gradient(#fff,#f6f5f4);border-color:#b6b0aa;box-shadow:0 1px 2px #0002;}
+#demo[data-os=linux] .native-slider input::-moz-range-thumb {box-sizing:border-box;border-radius:50%;width:20px;height:20px;background:linear-gradient(#fff,#f6f5f4);border-color:#b6b0aa;box-shadow:0 1px 2px #0002;}
+#demo[data-os=linux] .native-progress {border:0;border-radius:0;padding:0;background:transparent;}
+#demo[data-os=linux] .native-progress::-webkit-progress-bar {box-sizing:border-box;position:relative;top:calc(50% - 2px);height:4px;border:0;border-radius:2px;background:#e1dedb;box-shadow:inset 0 0 0 1px #cdc7c2;}
+#demo[data-os=linux] .native-progress::-webkit-progress-value {height:100%;background:#3584e4;border:1px solid #1b6acb;box-sizing:border-box;border-radius:2px 0 0 2px;}
+#demo[data-os=linux] .native-progress::-moz-progress-bar {height:4px;position:relative;top:calc(50% - 2px);background:#3584e4;border-radius:2px;}
+#demo .native-calendar {box-sizing:border-box;display:flex;flex-direction:column;gap:2px;font-size:15px;min-width:200px;color:var(--text);}
+#demo .native-date-label {text-align:center;line-height:20px;font-variant-numeric:tabular-nums;}
+#demo .native-calendar-frame {border:1px solid #cdc7c2;background:white;flex:1;display:flex;flex-direction:column;min-height:0;}
+#demo .native-calendar-heading {display:flex;align-items:center;background:white;min-height:24px;border-bottom:1px solid #e1dedb;}
+#demo .native-calendar-heading button {background:transparent;border:0;color:#999;padding:0;width:16px;height:24px;display:flex;align-items:center;justify-content:center;flex:none;}
+#demo .native-calendar-heading button[data-month="-1"] svg,#demo .native-calendar-heading button[data-year="-1"] svg {transform:rotate(90deg);}
+#demo .native-calendar-heading button[data-month="1"] svg,#demo .native-calendar-heading button[data-year="1"] svg {transform:rotate(-90deg);}
+#demo .native-calendar-heading button[data-year="-1"] {margin-left:auto;}
+#demo .native-calendar-heading button:hover {color:#333;}
+#demo .native-calendar-week,#demo .native-calendar-days {display:grid;grid-template-columns:repeat(7,1fr);text-align:center;}
+#demo .native-calendar-week {font-size:inherit;line-height:1.2;color:#999;padding:4px 3px 0;}
+#demo .native-calendar-days {grid-template-rows:repeat(6,1.2em);padding:0 3px;}
+#demo .native-calendar-days button {border:0;background:white;font:inherit;line-height:1.2;padding:0;color:var(--text);border-radius:3px;}
+#demo .native-calendar-days button.native-calendar-adjacent {color:#e1dedb;}
+#demo .native-calendar-days button:hover {background:#e8e6e3;}
+#demo .native-calendar-days button[aria-pressed=true] {background:#3584e4;color:white;}
+#demo .native-calendar-days button:focus-visible {outline:1px dashed #222;outline-offset:-2px;}

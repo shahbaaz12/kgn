@@ -1,0 +1,123 @@
+.canvas {
+  min-width:0; display:flex; flex-direction:column; min-height:0; position:relative; isolation:isolate;
+  background:radial-gradient(#c9d6e8 .85px,transparent 1px) center / 16px 16px,#eff4fb;
+}
+#stage { padding:22px; display:flex; overflow:auto; flex:1; min-height:0; min-width:0 }
+#stage>p { margin:auto; color:var(--quiet); text-align:center; font-size:14px }
+#drop-hint { padding:0; font-size:12px; color:#42546e; justify-content:center; text-align:center }
+.touch-hint { display:none }
+#drop-hint svg { width:16px; height:16px }
+.empty-frame { min-height:130px; display:flex; align-items:center; justify-content:center; gap:8px; border:1px dashed #95aac4; border-radius:5px; color:var(--quiet) }
+.design.dragging .canvas,.dragging #html { box-shadow:inset 0 0 0 2px #407ed3 }
+.dragging #drop-hint { color:var(--blue) }
+#drop-mark { pointer-events:none; background:#2167c9; position:fixed; border-radius:3px; z-index:6 }
+#drop-mark::before,#drop-mark::after { content:""; position:absolute; left:-2px; top:-2px; width:7px; height:7px; background:inherit; border-radius:50% }
+#drop-mark::after { left:auto; top:auto; right:-2px; bottom:-2px }
+@media(max-width:1100px){ #stage { padding:14px } #drop-hint { font-size:12px } }
+.frame { width:345px; max-width:100%; margin:auto; flex:none; color:#222; font:14px/1.35 "Segoe UI",sans-serif; border:1px solid #b7bfcb; border-radius:8px; overflow:hidden; box-shadow:0 9px 27px #1b315422,0 2px 4px #27343d0b; background:#f5f5f5 }
+.chrome { height:34px; display:flex; align-items:center; gap:8px; padding:0 13px; font-size:13px; background:#fbfbfb }
+.chrome span:first-child { overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+.chrome span+span { white-space:pre; margin-left:auto; font-size:15px }
+.frame .body,.frame .Vertical,.frame .Horizontal,.frame .Panel,.frame .SplitView { display:flex; flex-direction:column; position:relative }
+.body { padding:18px; min-height:86px; overflow:auto }
+.body * { min-width:0; flex:none; max-width:100%; overflow-wrap:anywhere }
+.body div,.body label { position:relative }
+.frame :is(.Horizontal,.SplitView) { flex-direction:row }
+.frame :is(.Horizontal,.SplitView)>* { flex:1 1 0 }
+.frame .Grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+.frame :is(input,button,select,textarea),.body .deferred,.frame :is(.TreeView,.TableView,.Canvas,.WebView,.Image) { font:inherit; color:inherit; padding:4px 9px; margin:0; background:white; border:1px solid #c3c3c3; border-radius:4px }
+.frame textarea { resize:none; width:100% }
+.frame :is(input[type=text],input[type=password]) { border-bottom:1px solid #7b7b7b }
+.frame button { min-height:24px; padding:3px 10px; box-shadow:0 1px 1px #0001 }
+.frame button:hover { background:#f9fafc; border-color:#8999ac }
+.frame button:active { background:#e3eaf3 }
+.frame input:focus { outline:2px solid #126bc6 }
+.frame label { display:flex; align-items:center; gap:7px }
+.frame .Label { white-space:pre-wrap }
+.frame .Toggle input { width:34px; height:18px; appearance:none; border-radius:10px; background:#ddd; padding:2px }
+.frame .Toggle input:before { display:block; content:""; width:12px; height:12px; background:white; border-radius:50% }
+.frame .Toggle input:checked { background:#1666bc }
+.frame .Toggle input:checked:before { margin-left:15px }
+.frame .Separator { margin:0; border:0; background:#c4c4c4 }
+.frame .SplitView { gap:8px }
+.frame .TabView>div+div { padding:14px; background:white }
+.frame [aria-pressed=true] { color:#1a58a6; border-bottom:2px solid }
+.frame :is(.ScrollView,.TreeView,.Panel) { overflow:auto }
+.frame .ScrollView>* { max-width:none }
+.frame summary { cursor:pointer }
+.frame details>*:not(summary) { padding-left:16px }
+.frame .TableView { border-collapse:collapse; text-align:left }
+.frame :is(th,td) { padding:4px 8px; border:1px solid #ddd }
+.frame .TableView th { background:#e7e9ee }
+.frame :is(.Toolbar,.ContextMenu) { display:flex; gap:6px }
+.frame .ContextMenu { flex-direction:column; width:140px }
+.frame .deferred { font-weight:600; text-align:center; padding:13px }
+.frame .deferred small { display:block; font-weight:400; color:#556170; margin-top:5px }
+.frame :is(.WebView,.Image) { display:grid; place-items:center; color:#576273 }
+.macos { font-family:-apple-system,"Helvetica Neue",Arial,sans-serif; background:#ececec; border-radius:11px }
+.macos .chrome { justify-content:center; background:#e4e4e4; font-weight:600; border-bottom:1px solid #c8c8c8; position:relative; padding-inline:72px }
+.macos .chrome span+span { position:absolute; left:14px; height:11px; width:11px; background:#ff5f57; border-radius:50%; box-shadow:18px 0 #febc2e,36px 0 #28c840 }
+.macos button { border-color:#bababa; border-radius:7px; box-shadow:0 1px 3px #0002 }
+.macos input { border-radius:5px; box-shadow:inset 0 1px 2px #0001 }
+.linux { font-family:Ubuntu,Cantarell,system-ui,sans-serif; background:#fafafa }
+.linux .chrome { justify-content:center; font-weight:bold; background:#39383b; color:#fff; height:39px }
+.linux button { border-radius:6px; background:#e7e7e7; border-color:#ccc; font-weight:600 }
+.linux input { border-radius:6px; border-color:#aaa }
+
+/* Designer chrome belongs to the canvas, never the library or the source. */
+.sheet { position:relative; margin:auto; flex:none; overflow:clip; overflow-clip-margin:6px; background:white; box-shadow:0 6px 18px #1728471f; border-radius:6px }
+#stage .frame { position:absolute; transform-origin:top left; max-width:none; box-sizing:content-box; box-shadow:none }
+#stage .body { min-height:0 }
+#stage.pan { touch-action:none }
+#stage.pan,#stage.pan * { cursor:grab }
+#stage.panning,#stage.panning * { cursor:grabbing }
+.design #stage .frame * { user-select:none; cursor:default }
+.design #stage [data-kind]:hover:not(:has([data-kind]:hover)) { outline:var(--stroke) dashed #3679cb; outline-offset:1px }
+.design #stage .selected-layer { outline:var(--stroke) solid #2467c5; outline-offset:1px }
+.design #stage .frame.selected-layer { outline-offset:0 }
+body:not(.design) #stage .empty-frame { display:none }
+.design #stage .body:has(>.empty-frame) { justify-content:center }
+#stage .empty-frame { pointer-events:none }
+#stage .valid-zone { outline:var(--stroke) dashed var(--blue); background-color:#c6dcff70 }
+
+#stage .Grid { grid-auto-rows:minmax(0,1fr) }
+/* Nested flow layouts share remaining space on their parent's main axis. */
+#stage :is(.body,.Vertical,.Panel) > :is(.Grid,.Vertical,.Panel,.Horizontal,.ScrollView,.SplitView,.TabView):not([data-fixed-height]) { flex:1 1 0; min-height:0 }
+#stage .Horizontal > [data-fixed-width] { flex:none }
+#stage .Panel { min-inline-size:0; margin:0 }
+#stage .Panel > legend { padding-inline:4px }
+#stage .Vertical { min-height:0 }
+body:not(.design) #stage :is(.cell-slot,.empty-layout) { display:none }
+.design #stage .vacant:not([data-fixed-height]) { min-height:44px }
+.design #stage .Grid.vacant:not([data-fixed-height]) { min-height:110px }
+.design #stage :is(.cell-slot,.empty-layout) { color:var(--quiet); border:1px dashed #94aed2; display:grid; place-items:center; font:13px "Segoe UI",system-ui,sans-serif; background:#f4f8ff; min-height:28px; box-shadow:none }
+.design #stage .empty-layout { flex:1; min-width:0; pointer-events:none }
+.design #stage .cell-slot { cursor:pointer; padding:0 }
+.design #stage .cell-slot:is(:hover,[aria-pressed=true]),.design #stage .valid-zone { outline:var(--stroke) dashed var(--blue); background:#d7e7ff; color:var(--blue) }
+.design #stage .selected-layer[data-kind] { outline:var(--stroke) solid var(--blue) }
+#stage.pan .resize-overlay { display:none }
+.canvas { overflow:hidden }
+.alignment-guides { position:absolute; pointer-events:none; color:#4580c9; width:1px; height:1px }
+.alignment-guides::before,.alignment-guides::after { content:""; position:absolute; opacity:.8 }
+.alignment-guides::before { left:-100vw; width:200vw; border-top:1px dashed }
+.alignment-guides::after { top:-100vh; height:200vh; border-left:1px dashed }
+
+/* A split's two parsed children own their content; the divider is view chrome. */
+.frame .SplitView.split-layout { display:grid; grid-template-columns:var(--split-tracks,110px 6px minmax(0,1fr)); grid-template-rows:minmax(0,1fr); gap:0!important; padding:0; min-height:0; overflow:hidden; align-content:start; align-items:stretch }
+.frame .SplitView.split-stacked { grid-template-columns:minmax(0,1fr); grid-template-rows:var(--split-tracks,110px 6px minmax(0,1fr)) }
+.frame .split-layout>.split-pane { width:100%!important; height:100%!important; max-width:100%; max-height:100%; min-width:0; min-height:0; overflow:auto; margin:0 }
+.frame .split-layout>.split-divider { position:relative; display:block; width:100%; height:100%; min-height:0; min-width:0; padding:0; margin:0; border:0; border-radius:0; background:#dbe2ec; color:#2468bc; box-shadow:none; touch-action:none; cursor:col-resize; user-select:none }
+.frame .split-layout>.split-divider::before { content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:3px; height:32px; border-radius:3px; background:currentColor; opacity:.8; pointer-events:none }
+.frame .split-stacked>.split-divider::before { width:32px; height:3px }
+.frame .split-stacked>.split-divider { cursor:row-resize }
+.frame .split-layout>.split-divider:is(:hover,:focus-visible,.split-dragging) { background:#d3e5ff; outline:1px solid #82aee8; outline-offset:-1px }
+.frame .split-layout>.split-divider:is(:hover,:focus-visible,.split-dragging)::before { opacity:1 }
+.frame .split-layout>.split-divider:disabled { cursor:default; opacity:.45 }
+.design #stage .split-layout>.split-divider { cursor:col-resize }
+.design #stage .split-stacked>.split-divider { cursor:row-resize }
+#stage.pan .split-divider { pointer-events:none }
+.frame .TabView { display:flex; flex-direction:column; min-height:0; overflow:hidden }
+.frame .TabView>.tab-bar { display:flex; flex:none; flex-wrap:wrap; min-height:30px }
+.frame .TabView>.tab-page { display:flex; flex-direction:column; flex:1 1 0; min-height:0; padding:0; overflow:auto }
+.frame .TabView>.tab-page>[data-kind] { width:100%!important; height:100%!important; flex:1 1 0; min-height:0; max-height:100%; margin:0 }
+.frame .split-layout :is(.Vertical,.Panel)>[data-kind]:not([data-fixed-height]) { flex:1 1 0; min-height:0 }

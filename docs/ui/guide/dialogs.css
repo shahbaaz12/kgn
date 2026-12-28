@@ -1,0 +1,629 @@
+/* Native-dialog previews: every rule is confined to the preview dialog. */
+#demo .dialog {
+  display: block;
+  container-type: inline-size;
+  width: 450px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0;
+  gap: 0;
+  color: var(--text);
+  background: var(--face);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  box-shadow: 0 7px 20px #0002;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow: visible;
+}
+#demo .dialog * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+#demo .dialog .dialog-content {
+  padding: 14px 14px 8px;
+}
+#demo .dialog p {
+  margin: 0 0 8px;
+}
+#demo .dialog .dialog-form {
+  margin: 0;
+}
+#demo .dialog .dialog-row,
+#demo .dialog .dialog-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+#demo .dialog .dialog-row > span:first-child {
+  flex: 0 0 75px;
+}
+#demo .dialog .dialog-location > span {
+  white-space: nowrap;
+}
+#demo .dialog .dialog-row input,
+#demo .dialog .dialog-row select,
+#demo .dialog .dialog-location select {
+  flex: 1;
+  width: 0;
+}
+#demo .dialog input,
+#demo .dialog select {
+  font-size: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+#demo .dialog input:not([type='radio']):not([type='checkbox']) {
+  width: 100%;
+  height: 25px;
+  padding: 2px 5px;
+}
+#demo .dialog select:not([size]) {
+  height: 26px;
+  padding: 2px 22px 2px 5px;
+}
+#demo .dialog .dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  padding: 10px 14px 14px;
+}
+#demo .dialog .dialog-actions button {
+  min-width: 70px;
+  padding: 3px 12px;
+  min-height: 25px;
+  font-size: 12px;
+}
+#demo .dialog svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+#demo .dialog .file-browser {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  height: 160px;
+  margin-bottom: 10px;
+  border: 1px solid var(--edge);
+  background: var(--paper);
+}
+#demo .dialog .file-places {
+  padding: 5px 3px;
+  background: var(--face);
+  border-right: 1px solid var(--edge);
+}
+#demo .dialog .place {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  font-size: 11px;
+  text-align: left;
+  padding: 5px 3px;
+  width: 100%;
+  border-radius: 0;
+}
+#demo .dialog .file-list {
+  padding: 0 3px;
+  overflow: auto;
+}
+#demo .dialog .file-list-heading {
+  height: 24px;
+  border-bottom: 1px solid var(--edge);
+  padding: 3px 5px;
+  margin-bottom: 3px;
+}
+#demo .dialog .file-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 3px 5px;
+  text-align: left;
+  width: 100%;
+  font-size: 12px;
+}
+#demo .dialog .file-row span {
+  overflow-wrap: anywhere;
+}
+#demo .dialog .file-row.selected,
+#demo .dialog .place.selected {
+  background: var(--selection);
+  color: var(--selected-text);
+}
+#demo .dialog .file-row:not(.selected):hover,
+#demo .dialog .place:not(.selected):hover {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+#demo .dialog .folder-tree {
+  height: 180px;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  padding: 8px;
+  margin-bottom: 12px;
+}
+#demo .dialog .tree-label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px;
+}
+#demo .dialog .tree-branch {
+  margin-left: 15px;
+}
+#demo .dialog .dialog-check {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
+#demo .dialog input[type='checkbox'],
+#demo .dialog input[type='radio'] {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  accent-color: var(--accent);
+}
+#demo .dialog .dialog-message {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 2px;
+  min-height: 65px;
+}
+#demo .dialog .dialog-message > svg {
+  width: 35px;
+  height: 35px;
+}
+#demo .dialog .dialog-message strong {
+  font-weight: 500;
+  font-size: 13px;
+}
+#demo .dialog-Alert,
+#demo .dialog-Confirm {
+  width: 355px;
+}
+#demo .dialog .color-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 12px;
+}
+#demo .dialog .color-swatch {
+  height: 20px;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid #888;
+  background: var(--swatch);
+  border-radius: 0;
+}
+#demo .dialog .color-swatch:hover {
+  background: var(--swatch);
+  outline: 1px solid var(--text);
+  outline-offset: 1px;
+}
+#demo .dialog .color-swatch.chosen {
+  outline: 1px solid var(--text);
+  outline-offset: 2px;
+}
+#demo .dialog .custom-colors {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+  margin-bottom: 12px;
+}
+#demo .dialog .custom-colors button {
+  height: 18px;
+  min-width: 0;
+  padding: 0;
+  border-radius: 0;
+  border: 1px solid #888;
+  background: white;
+}
+#demo .dialog .add-custom-color {
+  width: 100%;
+  font-size: 10px;
+  min-height: 22px;
+  padding: 2px;
+}
+#demo .dialog .color-values > span:first-child {
+  flex-basis: 40px;
+}
+#demo .dialog .chosen-color {
+  height: 25px;
+  width: 45px;
+  border: 1px solid var(--edge);
+}
+#demo .dialog .font-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 52px;
+  gap: 9px;
+}
+#demo .dialog .font-controls label {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+}
+#demo .dialog .font-controls select {
+  width: 100%;
+  padding: 0;
+  height: 92px;
+}
+#demo .dialog .font-controls option {
+  padding: 2px 5px;
+}
+#demo .dialog .font-effects {
+  display: flex;
+  gap: 20px;
+  padding: 12px 0 6px;
+}
+#demo .dialog .font-sample {
+  background: var(--paper);
+  text-align: center;
+  min-height: 62px;
+  padding: 6px 12px;
+  margin: 8px 0 0;
+  border: 1px solid var(--edge);
+  border-radius: 0;
+}
+#demo .dialog .font-sample legend {
+  text-align: left;
+  font-size: 11px;
+}
+#demo .dialog .font-sample span {
+  display: block;
+  line-height: 35px;
+  overflow-wrap: anywhere;
+}
+#demo .dialog fieldset {
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  padding: 9px 10px;
+  margin: 0;
+  background: transparent;
+}
+#demo .dialog fieldset legend {
+  padding: 0 4px;
+}
+#demo .dialog .printer-status {
+  display: flex;
+  gap: 8px;
+  margin: 6px 0;
+}
+#demo .dialog .printer-status > span {
+  width: 75px;
+}
+#demo .dialog .print-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 9px;
+}
+#demo .dialog .print-options fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+#demo .dialog .copies-label {
+  display: block;
+}
+#demo .dialog .copies-label input {
+  margin-top: 5px;
+}
+#demo .dialog .dialog-result {
+  padding: 24px 16px;
+  min-height: 125px;
+  text-align: center;
+}
+#demo .dialog .dialog-result output {
+  display: block;
+  font-size: 12px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  margin-bottom: 14px;
+}
+#demo .dialog .dialog-result button {
+  font-size: 12px;
+}
+#demo[data-os='windows'] .dialog {
+  border-radius: 0;
+  background: #f0f0f0;
+}
+#demo[data-os='windows'] .dialog .dialog-actions .primary {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+#demo[data-os='windows'] .dialog .color-grid {
+  gap: 4px;
+}
+#demo[data-os='windows'] .dialog .color-swatch {
+  height: 18px;
+}
+#demo[data-os='windows'] .dialog .custom-colors {
+  margin-bottom: 6px;
+}
+#demo[data-os='macos'] .dialog {
+  width: 440px;
+  background: #ececec;
+  border-color: #aaa;
+}
+#demo[data-os='macos'] .dialog .file-places {
+  background: #e3e5e8;
+}
+#demo[data-os='macos'] .dialog .place.selected {
+  border-radius: 4px;
+}
+#demo[data-os='macos'] .dialog .dialog-actions {
+  padding-top: 12px;
+}
+#demo[data-os='macos'] .dialog .dialog-actions button {
+  min-width: 65px;
+  min-height: 23px;
+}
+#demo[data-os='macos'] .dialog-accessory {
+  width: 345px;
+}
+#demo[data-os='macos'] .dialog-accessory .dialog-content {
+  padding: 18px 22px 4px;
+}
+#demo[data-os='macos'] .dialog-accessory .dialog-message {
+  flex-direction: column;
+  text-align: center;
+  gap: 12px;
+  min-height: 100px;
+  padding: 0 0 12px;
+}
+#demo[data-os='macos'] .dialog-accessory .dialog-message > svg {
+  height: 52px;
+  width: 52px;
+}
+#demo[data-os='macos'] .dialog-accessory .dialog-message strong {
+  font-weight: 600;
+}
+#demo[data-os='macos'] .dialog-accessory .dialog-actions {
+  padding: 14px 22px 20px;
+}
+#demo[data-os='macos'] .dialog .color-well {
+  display: block;
+  width: 180px;
+  height: 50px;
+  padding: 5px;
+  border: 1px solid #999;
+  background: #ddd;
+  margin: 4px auto 12px;
+  border-radius: 0;
+}
+#demo[data-os='macos'] .dialog .color-well span {
+  display: block;
+  height: 100%;
+  border: 1px solid #777;
+}
+#demo[data-os='macos'] .dialog-ColorDialog .color-grid {
+  gap: 4px;
+  margin-bottom: 8px;
+}
+#demo[data-os='macos'] .dialog-ColorDialog .color-swatch {
+  height: 16px;
+}
+#demo[data-os='macos'] .dialog .font-controls {
+  grid-template-columns: minmax(0, 1fr) 55px;
+}
+#demo[data-os='macos'] .dialog .font-controls select {
+  height: 25px;
+}
+#demo[data-os='linux'] .dialog {
+  background: #f6f5f4;
+  border-color: #b1b1b1;
+}
+#demo[data-os='linux'] .dialog .dialog-actions button {
+  min-height: 32px;
+}
+#demo[data-os='macos'] .dialog .dialog-actions .primary {
+  color: white;
+  background: linear-gradient(#2083f6, #0063d8);
+  border-color: #0966cd;
+}
+#demo[data-os='linux'] .dialog .file-browser {
+  border-color: #cdc7c2;
+}
+#demo[data-os='linux'] .printer-list select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 0;
+  background: white;
+  border-radius: 0;
+}
+#demo[data-os='linux'] .printer-list option {padding: 5px;}
+#demo[data-os='linux'] .print-options fieldset {border: 0;}
+#demo[data-os='linux'] .print-options legend {font-weight: 600;}
+#demo[data-os='macos'] .print-options {grid-template-columns: 1fr;}
+#demo[data-os='macos'] .print-options fieldset {
+  background: #f6f6f6;
+  border-radius: 6px;
+  border-color: #d6d6d6;
+}
+#demo[data-os='macos'] .print-sheet {display: none;}
+@container (min-width: 370px) {
+  #demo[data-os='macos'] .dialog-PrintDialog .dialog-content {
+    display: grid;
+    grid-template-columns: 33% 1fr;
+    column-gap: 16px;
+  }
+  #demo[data-os='macos'] .dialog-PrintDialog .print-sheet {
+    display: block;
+    grid-row: span 2;
+    align-self: center;
+    aspect-ratio: 1 / 1.414;
+    background: white;
+    box-shadow: 0 2px 5px #0003;
+  }
+}
+#demo[data-os='linux'] :is(.dialog-OpenFile, .dialog-SaveFile, .dialog-FolderDialog) .primary {
+  background: linear-gradient(#3584e4, #1c64bc);
+  color: white;
+  border-color: #1a5fb4;
+}
+#demo[data-os='linux'] .dialog .file-browser {
+  height: 170px;
+}
+#demo[data-os='linux'] .dialog .file-places {
+  background: #efeeec;
+}
+#demo[data-os='linux'] .dialog .dialog-message strong {
+  font-weight: 600;
+}
+#demo[data-os='linux'] .dialog .color-swatch {
+  height: 24px;
+  border-radius: 2px;
+}
+#demo .dialog .color-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+#demo .dialog .color-mixer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#demo .dialog .color-spectrum {
+  position: relative;
+  height: 138px;
+  width: 100%;
+  padding: 0;
+  border: 1px solid #888;
+  border-radius: 0;
+  background:
+    linear-gradient(to top, #aaa, transparent),
+    linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}
+#demo .dialog .color-spectrum:hover {
+  background:
+    linear-gradient(to top, #aaa, transparent),
+    linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}
+#demo .dialog .color-spectrum span {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 9px;
+  height: 9px;
+  border: 1px solid black;
+  outline: 1px solid white;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+#demo .dialog .color-lightness {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 10px;
+}
+#demo .dialog .color-lightness input {
+  width: 100%;
+  height: 8px;
+  padding: 0;
+  accent-color: var(--accent);
+}
+#demo .dialog .color-channels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 7px;
+}
+#demo .dialog .color-channels label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  font-size: 10px;
+}
+#demo .dialog .color-channels input {
+  width: 40px !important;
+  height: 22px !important;
+  font-size: 10px;
+  padding: 1px 2px !important;
+  appearance: textfield;
+}
+#demo .dialog .color-channels input::-webkit-inner-spin-button {
+  appearance: none;
+}
+@container (max-width:340px) {
+  #demo .dialog .color-layout {
+    gap: 10px;
+  }
+  #demo .dialog .color-layout .color-grid {
+    gap: 3px;
+  }
+  #demo .dialog .color-layout .color-swatch {
+    height: 19px;
+  }
+  #demo .dialog .color-layout .custom-colors {
+    gap: 3px;
+  }
+  #demo .dialog .color-layout .custom-colors button {
+    height: 16px;
+  }
+  #demo .dialog .color-channels {
+    gap: 4px;
+  }
+  #demo .dialog .color-channels label {
+    font-size: 9px;
+    gap: 2px;
+  }
+  #demo .dialog .color-channels input {
+    width: 26px !important;
+    font-size: 9px;
+  }
+  #demo .dialog .dialog-content {
+    padding: 10px 10px 5px;
+  }
+  #demo .dialog .dialog-row > span:first-child {
+    flex-basis: 65px;
+    font-size: 11px;
+  }
+  #demo .dialog .file-browser {
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+  #demo .dialog .place {
+    flex-direction: column;
+    gap: 1px;
+    font-size: 10px;
+    padding: 5px 0;
+  }
+  #demo .dialog .font-controls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 42px;
+    gap: 5px;
+    font-size: 11px;
+  }
+  #demo .dialog .font-controls select {
+    font-size: 10px;
+  }
+  #demo .dialog .dialog-actions {
+    padding: 10px;
+    gap: 5px;
+  }
+  #demo .dialog .dialog-actions button {
+    min-width: 57px;
+    padding: 3px 8px;
+  }
+  #demo .dialog .dialog-message {
+    gap: 10px;
+  }
+  #demo .dialog .print-options {
+    gap: 6px;
+  }
+  #demo .dialog .print-options fieldset {
+    padding: 5px;
+  }
+  #demo .dialog .color-grid {
+    gap: 4px;
+  }
+}

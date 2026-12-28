@@ -1,0 +1,147 @@
+/* Only the sample adopts the selected toolkit. The surrounding guide stays unchanged. */
+#demo {
+  --paper:#fff; --selected-text:white;
+  display:flex; flex-direction:column; align-items:safe center; justify-content:safe center;
+  padding:22px 12px; gap:12px; overflow:auto; color-scheme:light;
+  color:var(--text); background-color:var(--client); accent-color:var(--accent);
+  font-size:13px; line-height:1.3; border-block:1px solid var(--rule);
+}
+#demo[data-os=windows] {
+  --face:#f0f0f0; --client:#fff; --edge:#a0a0a0; --text:#000; --radius:0px;
+  --accent:#0078d7; --selection:#0078d7;
+  font-family:"Segoe UI",Tahoma,sans-serif;
+}
+#demo[data-os=macos] {
+  --face:#f8f8f8; --client:#ececec; --edge:#bcbcbc; --text:#202020; --radius:6px;
+  --accent:#0676ed; --selection:#0063cf;
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+}
+#demo[data-os=linux] {
+  --face:#f6f5f4; --client:#f6f5f4; --edge:#b6b3af; --text:#2e3436; --radius:5px;
+  --accent:#3584e4; --selection:#2c70c4;
+  font-family:Cantarell,"DejaVu Sans","Segoe UI",sans-serif;
+}
+#demo>* {flex:none;max-width:100%;}
+#demo .subject {min-width:0;min-height:0;max-width:none;}
+#demo :is(input,button,select,textarea) {font:inherit;color:inherit;}
+#demo button:active {transform:none;}
+#demo :focus-visible {outline:2px solid var(--accent);outline-offset:2px;}
+#demo ::selection {background:var(--selection);color:var(--selected-text);}
+@media (max-width:340px) {
+  #demo {padding-inline:8px;}
+}
+
+/* The button glyphs are decorative on a window. Dialog close buttons work locally. */
+#demo .mock-window {
+  background:var(--client); border:1px solid var(--edge);border-radius:8px;
+  box-shadow:0 6px 16px #0002; overflow:hidden;
+}
+#demo .native-titlebar {
+  position:relative; display:flex; align-items:center; min-height:31px; padding:0 0 0 10px;
+  background:white; border-radius:inherit; border-bottom-left-radius:0; border-bottom-right-radius:0;
+  font:13px/1.25 "Segoe UI",sans-serif; overflow:hidden;
+}
+#demo .window-tools {display:flex;margin-left:auto;}
+#demo .window-tools>* {
+  display:grid;place-items:center;width:36px;height:30px;position:relative;
+  padding:0;border:0;border-radius:0;background:transparent;
+}
+#demo .window-tools>*::before,#demo .window-close::after {
+  content:"";position:absolute;width:10px;height:1px;background:currentColor;
+}
+#demo .window-tools .maximize::before {height:8px;width:8px;background:none;border:1px solid;}
+#demo .window-close::before {transform:rotate(45deg);width:13px;}
+#demo .window-close::after {transform:rotate(-45deg);width:13px;}
+#demo button.window-close:hover {background:#c42b1c;color:white;}
+#demo .window-content {padding:16px;}
+#demo[data-os=macos] .native-titlebar,#demo[data-os=linux] .native-titlebar {
+  justify-content:center;padding:0 48px;min-height:36px;border-bottom:1px solid #0002;
+  font-family:inherit;font-weight:600;text-align:center;
+}
+#demo[data-os=macos] .native-titlebar {background:linear-gradient(#f6f6f6,#e2e2e2);}
+#demo[data-os=macos] .window-tools {position:absolute;left:12px;gap:7px;}
+#demo[data-os=macos] .window-tools>* {width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002;}
+#demo[data-os=macos] .window-tools>*::before,#demo[data-os=macos] .window-close::after {display:none;}
+#demo[data-os=macos] .window-close {background:#ff5f57;order:-1;}
+#demo[data-os=macos] .minimize {background:#ffbd2e;}
+#demo[data-os=macos] .maximize {background:#28c840;}
+#demo[data-os=linux] .native-titlebar {background:linear-gradient(#eae9e7,#deddda);min-height:42px;}
+#demo[data-os=linux] .window-tools {position:absolute;right:7px;}
+#demo[data-os=linux] .window-tools>* {display:none;}
+#demo[data-os=linux] .window-tools .window-close {display:grid;border-radius:50%;width:26px;height:26px;}
+#demo[data-os=linux] button.window-close:hover {color:inherit;background:#0001;}
+
+#demo .bitmap {display:grid;place-items:center;grid-template:100% / 100%;overflow:hidden;}
+#demo[data-os=macos] .bitmap svg {max-width:100%;max-height:100%;}
+#demo :is(canvas,iframe) {display:block;border:none;background:white;}
+#demo .native-editor {background:white;overflow:auto;border:none;border-radius:0;white-space:pre-wrap;}
+#demo .native-editor span {color:#113399;}
+#demo[data-os=windows] .native-editor {border:2px inset #ddd;box-shadow:inset -1px -1px #e3e3e3;}
+#demo[data-os=macos] .native-editor {caret-color:var(--accent);}
+
+#demo .cells {display:grid;overflow:hidden;}
+#demo .cells .native-button {min-width:0;min-height:0;padding:0;overflow:hidden;pointer-events:none;}
+#demo .Horizontal {grid-template-columns:repeat(4,minmax(0,1fr));}
+#demo .Vertical {grid-template-rows:repeat(4,minmax(0,1fr));}
+#demo .Grid {grid-template:repeat(2,minmax(0,1fr)) / repeat(2,minmax(0,1fr));}
+#demo .native-panel {
+  margin:0;border:1px solid var(--edge);border-radius:0;background:transparent;
+  padding:12px;overflow:hidden;
+}
+#demo .native-panel legend {padding:0 3px;margin-left:-6px;}
+#demo[data-os=windows] .native-panel legend {background:var(--face);}
+#demo[data-os=macos] .native-panel {border-radius:5px;background:#00000004;}
+#demo[data-os=linux] .native-panel {border:1px solid #cdc7c2;border-radius:3px;}
+#demo .native-separator {display:grid;align-content:space-evenly;overflow:hidden;}
+#demo .native-separator hr {width:100%;margin:0;border:none;border-top:1px solid var(--edge);}
+#demo[data-os=windows] .native-separator hr {border-bottom:1px solid #eee;}
+#demo[data-os=macos] .native-separator hr {border-color:#0003;}
+#demo .scroll {overflow:auto;background:var(--paper);}
+#demo .scroll>div {width:400px;height:600px;}
+#demo .scroll p {padding-inline:8px;line-height:30px;}
+#demo:not([data-os=windows]) .scroll {scrollbar-width:thin;scrollbar-color:#858585 transparent;}
+#demo[data-os=linux] .scroll {background:var(--client);}
+#demo[data-os=windows] :is(.scroll,.native-textarea)::-webkit-scrollbar {
+  background:var(--face);width:16px;height:16px;
+}
+#demo[data-os=windows] :is(.scroll,.native-textarea)::-webkit-scrollbar-thumb {background:#c1c1c1;}
+#demo[data-os=windows] :is(.scroll,.native-textarea)::-webkit-scrollbar-thumb:hover {background:#a4a4a4;}
+#demo[data-os=windows] .scroll::-webkit-scrollbar-corner {background:var(--face);}
+
+#demo .split {
+  --divider:6px;display:grid;grid-template-columns:var(--position,140px) var(--divider) minmax(0,1fr);
+  background:var(--paper);overflow:hidden;user-select:none;
+}
+#demo .split>div {min-width:0;display:grid;align-items:center;justify-content:center;overflow:hidden;}
+#demo .split [role=separator] {
+  position:relative;cursor:col-resize;touch-action:none;background:var(--face);overflow:visible;
+}
+#demo .split [role=separator]::after {content:"";position:absolute;inset:0 -5px;}
+#demo[data-os=macos] .split {--divider:9px;}
+#demo[data-os=macos] .split [role=separator] {background:var(--client);border-inline:1px solid #c7c7c7;}
+#demo[data-os=linux] .split {--divider:1px;}
+#demo[data-os=linux] .split [role=separator] {background:#cdc7c2;}
+#demo .split [role=separator]:is(:hover,:active,:focus-visible)::after {
+  inset-inline:-1px;background:var(--accent);opacity:.65;
+}
+
+#demo .tabs {display:flex;flex-direction:column;overflow:hidden;}
+#demo .tabs [role=tablist] {display:flex;flex:none;}
+#demo .tabs [role=tab] {
+  border-radius:0;white-space:nowrap;padding:3px 8px;border:0;background:transparent;cursor:default;
+}
+#demo .tabs :focus-visible {outline:1px dotted currentColor;outline-offset:-4px;}
+#demo .tabs [role=tabpanel] {flex:1;min-height:0;padding:12px;overflow:auto;}
+#demo[data-os=windows] .tabs {background:var(--face);}
+#demo[data-os=windows] .tabs [role=tab] {border:2px outset #ddd;border-bottom:0;border-radius:3px 3px 0 0;margin-top:2px;}
+#demo[data-os=windows] .tabs [aria-selected=true] {background:var(--face);margin:0 0 -2px;z-index:1;}
+#demo[data-os=windows] .tabs [role=tabpanel] {border:2px outset #ddd;}
+#demo[data-os=macos] .tabs [role=tablist] {align-self:center;z-index:1;border-radius:5px;box-shadow:0 1px 3px #0003;overflow:hidden;}
+#demo[data-os=macos] .tabs [role=tab] {background:white;padding:3px 14px;}
+#demo[data-os=macos] .tabs [aria-selected=true] {background:var(--accent);color:white;}
+#demo[data-os=macos] .tabs [role=tabpanel] {border:1px solid #cacaca;border-radius:5px;margin-top:-12px;padding-top:23px;}
+#demo[data-os=linux] .tabs [role=tablist] {background:#e1dedb;border:1px solid #cdc7c2;padding-left:6px;}
+#demo[data-os=linux] .tabs [role=tabpanel] {background:white;border:1px solid #cdc7c2;border-top:0;text-align:center;}
+#demo[data-os=linux] .tabs [role=tab] {padding:8px 12px;overflow:hidden;text-overflow:ellipsis;}
+#demo[data-os=linux] .tabs [aria-selected=true] {box-shadow:inset 0 -3px var(--accent);}
+#demo .tabs [role=tab]:not([aria-selected=true]):hover {background:#0001;}

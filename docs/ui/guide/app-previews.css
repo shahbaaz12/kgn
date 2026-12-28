@@ -1,0 +1,60 @@
+/* The handbook owns the surrounding page; these rules affect only the demo. */
+#demo.app-preview {max-height:none;min-height:170px;padding:20px 12px;justify-content:center;align-items:center;overflow:hidden;}
+#demo .app-window {position:relative;width:100%;max-width:610px;min-width:0;border-radius:5px;background:var(--client);}
+#demo .app-window * {box-sizing:border-box;}
+#demo .app-window .native-titlebar {min-width:0;}
+#demo .app-window .native-titlebar>span {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#demo .app-window .window-tools {flex-shrink:0;}
+#demo .app-body {display:flex;flex-direction:column;gap:14px;padding:20px;background:var(--face);min-width:0;}
+#demo .app-heading {font-size:17px;font-weight:600;line-height:1.35;margin:0;}
+#demo .app-hint {font:inherit;line-height:1.45;margin:0;color:var(--text);}
+#demo .app-field {display:flex;flex-direction:column;gap:6px;min-width:0;font:inherit;}
+#demo .app-field .native-field,#demo .app-field .native-select {width:100%;min-width:0;min-height:32px;font:inherit;}
+#demo .app-actions {display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0;}
+#demo .app-actions>.native-button {flex:1 1 auto;min-width:0;white-space:normal;}
+#demo .app-body>.native-button {min-height:32px;}
+#demo .app-body .native-choice {white-space:normal;line-height:1.4;}
+#demo .app-status {font-size:12px;line-height:1.5;min-height:32px;overflow-wrap:anywhere;white-space:pre-wrap;}
+#demo .app-counter-value {font-size:16px;flex:1;padding:6px;}
+#demo .app-counter .app-body {padding:14px;}
+#demo .app-table {width:100%;border:1px solid var(--edge);border-collapse:collapse;font:inherit;table-layout:fixed;background:var(--paper);}
+#demo .app-table :is(th,td) {padding:8px 7px;text-align:left;font:inherit;border-bottom:1px solid var(--edge);overflow-wrap:anywhere;}
+#demo .app-table th {background:var(--face);font-weight:600;}
+#demo .app-table tbody tr {cursor:default;}
+#demo .app-table tr[aria-selected=true],#demo .app-list-item[aria-selected=true] {background:var(--selection);color:var(--selected-text);}
+#demo .app-table tr:focus-visible {outline:2px solid var(--accent);outline-offset:-2px;}
+#demo .app-text {display:block;min-width:0;width:100%;height:100%;resize:none;font:inherit;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow:auto;}
+#demo .app-text_editor>.app-body>.app-text {height:260px;}
+#demo .app-split {display:flex;min-width:0;min-height:0;width:100%;height:300px;overflow:hidden;}
+#demo .app-split.stacked {flex-direction:column;}
+#demo .app-pane {flex:1 1 0;min-width:0;min-height:0;overflow:hidden;}
+#demo .app-pane>.app-split {height:100%;}
+#demo .app-divider {flex:0 0 6px;min-width:6px;min-height:6px;border:1px solid var(--edge);background:var(--face);cursor:col-resize;touch-action:none;}
+#demo .app-split.stacked>.app-divider {cursor:row-resize;}
+#demo .app-divider:hover {background:color-mix(in srgb,var(--accent) 30%,var(--face));}
+#demo .app-divider:focus-visible {outline:2px solid var(--accent);outline-offset:-2px;}
+#demo .app-list {height:100%;overflow:auto;min-width:0;background:var(--paper);border:1px solid var(--edge);padding:2px;}
+#demo .app-list-item {display:block;width:100%;border:0;border-radius:0;background:transparent;color:var(--text);text-align:left;font:inherit;line-height:1.4;padding:7px;white-space:normal;overflow-wrap:anywhere;}
+#demo .app-list-item:focus-visible {outline:1px dotted currentColor;outline-offset:-2px;}
+#demo .app-dialog-overlay {position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:12px;background:#0004;}
+#demo .app-dialog {width:100%;max-width:370px;padding:18px;display:flex;flex-direction:column;gap:16px;background:var(--face);color:var(--text);box-shadow:0 8px 25px #0004;border-radius:var(--radius);}
+#demo .app-dialog .native-select {max-width:100%;width:100%;}
+#demo .app-html-page {background:#f3f1e9;color:#22382e;padding:26px 22px;max-height:340px;overflow:auto;font:15px/1.5 system-ui,sans-serif;}
+#demo .app-html-page h2 {font-size:27px;line-height:1.2;margin:0 0 12px;letter-spacing:0;}
+#demo .app-html-page h3 {font-size:18px;line-height:1.3;margin:18px 0 4px;letter-spacing:0;}
+#demo .app-html-page p {font:inherit;margin:12px 0;}
+#demo .app-html-count {display:block;font-size:46px;line-height:1.25;margin:10px 0;}
+#demo .app-html-page .native-button {background:#235c40;color:white;border:0;border-radius:6px;padding:10px 18px;box-shadow:none;}
+#demo .app-html-page .app-field {margin-top:18px;}
+#demo .app-html-page textarea {min-height:80px;background:#fff;color:#22382e;border:1px solid #84988b;font:inherit;}
+@media(max-width:480px) {
+  #demo.app-preview {padding:12px 6px;}
+  #demo .app-body {padding:12px;gap:12px;}
+  #demo .app-actions {gap:6px;}
+  #demo .app-actions>.native-button {font-size:12px;padding:6px 8px;}
+  #demo[data-os=windows] .app-window .window-tools>* {width:24px;}
+  #demo .app-split {height:280px;}
+  #demo .app-list-item {font-size:11px;padding:6px 4px;}
+  #demo .app-pane>.app-text {font-size:11px;padding:5px;}
+  #demo .app-html-page {padding:18px 12px;}
+}

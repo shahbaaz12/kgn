@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
+  <title>Studio guide · KGN Studio</title>
+  <link rel="icon" type="image/svg+xml" href="guide/kgn-studio.svg">
+  <link rel="stylesheet" href="guide/help.css">
+  <link rel="stylesheet" href="../assets/products.css">
+  <script defer src="../assets/products.js"></script>
+</head>
+<body>
+<header>
+  <details class="kgn-menu">
+      <summary class="brand" aria-label="Studio guide · Switch products"><img src="guide/kgn-studio.svg" width="40" height="40" alt="">KGN Studio<span aria-hidden="true" class="kgn-chevron"></span></summary>
+      <div>
+        <a href="../index.html"><img src="../assets/kgn.svg" alt="" width="30" height="30">KGN home</a>
+        <a href="../ui/index.html"><img src="../ui/guide/kgn-ui.svg" alt="" width="30" height="30">KGN UI</a>
+        <a href="../forge/index.html"><img src="../forge/guide/kgn-forge.svg" alt="" width="30" height="30">KGN Forge HTML</a>
+        <a href="../studio/index.html"><img src="../studio/guide/kgn-studio.svg" alt="" width="30" height="30">KGN Studio</a>
+        <a href="../licenses/index.html">Licenses</a>
+      </div>
+    </details>
+  <a class="open" href="index.html">Open Studio <span aria-hidden="true">↗</span></a>
+</header>
+<div class="page">
+  <nav aria-label="On this page">
+    <strong>Studio guide</strong>
+    <a href="#start">Your first window</a>
+    <a href="#components">Component library</a>
+    <a href="#syntax">Layout and CSS</a>
+    <a href="#save">Saving projects</a>
+    <a href="#build">Building with Rust</a>
+    <a href="#trouble">Troubleshooting</a>
+  </nav>
+  <main>
+    <section id="start">
+      <h1>Your first window</h1>
+      <p class="lead">Design a small window in Studio, then connect a button to a label in Rust. The browser preview runs locally, so you can start before installing Rust.</p>
+      <div class="sample">
+        <div>
+          <strong>Save a note</strong>
+          <p>The finished app starts with a label that reads “Ready”. Clicking <b>Save</b> changes it to “Saved”.</p>
+        </div>
+        <div class="window" aria-hidden="true">
+          <div><span>Notes</span><span>−　□　×</span></div>
+          <span>Ready</span><span class="button">Save</span>
+        </div>
+      </div>
+      <ol>
+        <li>Open <a href="index.html">Studio</a>. If you see an existing draft, choose <b>Save project</b> before starting a <b>New blank app</b>.</li>
+        <li>In <b>Layers</b>, select <b>Window</b>. Change its title to <b>Notes</b> in <b>Properties</b>. Choose <b>Layouts → Column → Insert Column</b>.</li>
+        <li>Select the column in <b>Layers</b>. Search for <b>Label</b> under <b>Components</b>, choose its tile and insert it. Set its <b>Layer ID</b> to <code>status</code> and press Enter.</li>
+        <li>Reselect the column, insert a <b>Button</b> and set its ID to <code>save</code>. Choose <b>View HTML</b> to edit the text inside the tags.</li>
+      </ol>
+      <p>To use the exact sample, replace both editor panes with the following source.</p>
+      <h3>HTML</h3>
+      <pre><code>&lt;native-window title="Notes"&gt;
+  &lt;div id="column"&gt;
+    &lt;label id="status"&gt;Ready&lt;/label&gt;
+    &lt;button id="save"&gt;Save&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/native-window&gt;</code></pre>
+      <h3>CSS</h3>
+      <pre><code>native-window { width: 340px; height: 200px; padding: 20px; }
+#column { display: flex; flex-direction: column; gap: 12px; }
+#status { height: 24px; }
+#save { width: 100px; height: 36px; }</code></pre>
+      <p>Select <b>Preview</b> to try the layout, then switch between Windows, macOS and Linux. The <a href="#build">Rust handler</a> makes the button work in the native app.</p>
+    </section>
+    <section id="components">
+      <h2>Component library</h2>
+      <p>Open a component to see its markup, styles and Rust binding in Studio. Your design changes only when you insert or edit a control. Press <kbd>/</kbd> outside a text field to search the library.</p>
+      <h3>Controls</h3>
+      <ul class="components">
+        <li><a href="index.html#window">Window</a></li>
+        <li><a href="index.html#label">Label</a></li>
+        <li><a href="index.html#button">Button</a></li>
+        <li><a href="index.html#text-box">Text Box</a></li>
+        <li><a href="index.html#text-area">Text Area</a></li>
+        <li><a href="index.html#password-box">Password Box</a></li>
+        <li><a href="index.html#checkbox">Checkbox</a></li>
+        <li><a href="index.html#radio-button">Radio Button</a></li>
+        <li><a href="index.html#combo-box">Combo Box</a></li>
+        <li><a href="index.html#slider">Slider</a></li>
+        <li><a href="index.html#toggle">Toggle</a></li>
+        <li><a href="index.html#progress-bar">Progress Bar</a></li>
+        <li><a href="index.html#image">Image</a></li>
+      </ul>
+      <h3>Layout</h3>
+      <ul class="components">
+        <li><a href="index.html#horizontal">Horizontal</a></li>
+        <li><a href="index.html#vertical">Vertical</a></li>
+        <li><a href="index.html#grid">Grid</a></li>
+        <li><a href="index.html#panel">Panel</a></li>
+        <li><a href="index.html#scroll-view">Scroll View</a></li>
+        <li><a href="index.html#split-view">Split View</a></li>
+        <li><a href="index.html#tab-view">Tab View</a></li>
+        <li><a href="index.html#separator">Separator</a></li>
+      </ul>
+      <h3>Data and tools</h3>
+      <ul class="components">
+        <li><a href="index.html#list-view">List View</a></li>
+        <li><a href="index.html#tree-view">Tree View</a></li>
+        <li><a href="index.html#table-view">Table View</a></li>
+        <li><a href="index.html#menu-bar">Menu Bar</a></li>
+        <li><a href="index.html#context-menu">Context Menu</a></li>
+        <li><a href="index.html#toolbar">Toolbar</a></li>
+        <li><a href="index.html#status-bar">Status Bar</a></li>
+        <li><a href="index.html#tooltip">Tooltip</a></li>
+        <li><a href="index.html#rich-text-editor">Rich Text Editor</a></li>
+        <li><a href="index.html#canvas">Canvas</a></li>
+        <li><a href="index.html#date-picker">Date Picker</a></li>
+        <li><a href="index.html#color-picker">Color Picker</a></li>
+        <li><a href="index.html#webview">Web View</a></li>
+      </ul>
+      <h3>Dialogs</h3>
+      <ul class="components">
+        <li><a href="index.html#open-file">Open File</a></li>
+        <li><a href="index.html#save-file">Save File</a></li>
+        <li><a href="index.html#folder-dialog">Folder Dialog</a></li>
+        <li><a href="index.html#alert">Alert</a></li>
+        <li><a href="index.html#confirm">Confirm</a></li>
+        <li><a href="index.html#print-dialog">Print Dialog</a></li>
+        <li><a href="index.html#color-dialog">Color Dialog</a></li>
+        <li><a href="index.html#font-dialog">Font Dialog</a></li>
+      </ul>
+    </section>
+    <section id="syntax">
+      <h2>Layout and CSS</h2>
+      <p>KGN Forge HTML translates a subset of HTML and CSS into native Rust controls. Give each control a unique ID. In <b>Generated Rust</b>, look for the corresponding field on <code>AppUi</code>. For example, <code>save-note</code> becomes <code>app.save_note</code>.</p>
+      <ul>
+        <li>Use <b>Row</b> and <b>Column</b> for linear layouts. Set <code>gap</code> between children and <code>padding</code> inside a container.</li>
+        <li>Choose <b>Grid</b> for equal columns, <b>Panel</b> for a frame or <b>Split</b> for two resizable panes. Drag the divider in Design to set its initial position.</li>
+        <li>Use one child widget in a <b>Scroll</b> layout and one named widget per page in <b>Tabs</b>. Edit the <code>title</code> of each tab’s child to change its caption.</li>
+        <li>Use <b>Supported CSS</b> to compare properties by platform. Check <b>Diagnostics</b> after switching targets. <b>Strict mode</b> treats unsupported styles as errors.</li>
+      </ul>
+      <p>Studio estimates native sizes and displays placeholders for images and Web View. Run the app on each target desktop to check actual controls. Use the Forge command line when the encoded compiler input exceeds 128 KiB.</p>
+    </section>
+    <section id="save">
+      <h2>Saving projects</h2>
+      <p>Studio keeps one draft in browser storage. Download a copy with <b>Save project</b> or <kbd>Ctrl</kbd> + <kbd>S</kbd> (<kbd>⌘</kbd> + <kbd>S</kbd> on Mac) before switching designs, browsers, sites or devices.</p>
+      <p>Choose <b>File → Open project</b> and select <code>kgn-studio-project.json</code> to restore the HTML and CSS. Keep images, Cargo files and Rust handlers separately. Undo history lasts until you reload or close the editor.</p>
+      <p>If you see <b>Session only</b> or <b>Another tab saved</b>, download the current design before closing it. You can save even when the compiler reports errors.</p>
+    </section>
+    <section id="build">
+      <h2>Building with Rust</h2>
+      <p>Use a Rust toolchain that supports the 2024 edition. On Windows, install the MSVC C++ build tools and Windows SDK. On macOS, install the Xcode command line tools. On Linux, install GTK 3 development headers and run the app in a graphical session.</p>
+      <h3>Prepare the project</h3>
+      <p>Place the <code>kgn-ui</code> and <code>kgn-forge-html</code> source folders side by side. In their parent folder, run <code>cargo new --bin my-app</code>. Create a <code>ui</code> folder in <code>my-app</code>.</p>
+      <p>Choose <b>File → Export source</b> and save HTML to <code>ui/index.html</code> and CSS to <code>ui/style.css</code>. Add this line before the window in the exported HTML each time you export. Studio reads its CSS pane directly.</p>
+      <pre><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></pre>
+      <h3>Cargo.toml</h3>
+      <p>Merge these entries into the app manifest. Use <b>Quick start</b> in Studio to refresh the feature list when you change the design.</p>
+      <pre><code>[dependencies]
+native-ui = { path = "../kgn-ui", features = ["button", "label", "vertical", "window"] }
+
+[build-dependencies]
+html-to-native = { path = "../kgn-forge-html" }</code></pre>
+      <h3>build.rs</h3>
+      <p>Create this file beside <code>Cargo.toml</code>. Forge generates bindings when Cargo builds the app.</p>
+      <pre><code>fn main() {
+    html_to_native::compile("ui/index.html").unwrap();
+}</code></pre>
+      <h3>src/main.rs</h3>
+      <p>Replace the entry point with this handler for the <a href="#start">Notes example</a>. Keep the handler in your own file so it survives the next export.</p>
+      <pre><code>use native_ui::Component as _;
+include!(concat!(env!("OUT_DIR"), "/native_ui.rs"));
+
+fn main() -&gt; native_ui::Result&lt;()&gt; {
+    let app = AppUi::new()?;
+    let status = app.status.clone();
+    app.save.on_click(move || {
+        if let Err(error) = status.set_text("Saved") {
+            eprintln!("{error}");
+        }
+    })?;
+    app.run()
+}</code></pre>
+      <p>Run <code>cargo run</code> in <code>my-app</code>. Click <b>Save</b> and check that the label changes to <b>Saved</b>.</p>
+    </section>
+    <section id="trouble">
+      <h2>Troubleshooting</h2>
+      <details><summary>Why is the compiler unavailable?</summary><p>Keep <code>index.html</code> beside the entire <code>guide</code> directory, including <code>compiler.js</code>. Use a browser with WebAssembly enabled. If you host Studio, allow same-origin scripts and WebAssembly compilation.</p></details>
+      <details><summary>Why is the native app missing styles?</summary><p>Check the link in the exported HTML. The file name must match the sheet on disk, including its case. Confirm the selected control supports those styles on your target OS.</p></details>
+      <details><summary>Why does Rust report a missing field or control?</summary><p>Compare the ID with <b>Generated Rust</b>. Avoid pairs such as <code>save-now</code> and <code>save_now</code> that create the same field. Check the enabled Cargo features in <b>Quick start</b>.</p></details>
+      <details><summary>How do I update the bundled compiler?</summary><p>Place the matching Forge source beside Studio. With Node.js, the Rust <code>wasm32-unknown-unknown</code> target and locked Cargo dependencies installed, run <code>node scripts/build-guide.cjs</code> and <code>node scripts/check-guide.cjs</code> in the Studio source folder. To test saving and editing with Chrome and <code>playwright-core</code>, run <code>node scripts/check-project.cjs</code> and <code>node scripts/check-tree.cjs</code>.</p></details>
+    </section>
+    <footer><a href="#start">Back to top ↑</a><a href="../licenses/index.html">Licenses and notices</a></footer>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+/* Local guide illustrations share the native controls used by app previews. */
+#demo.guide-preview .app-window {max-width:min(100%,460px);}
+#demo.guide-preview .app-body {min-height:140px;}
+#demo.guide-preview .app-counter {max-width:400px;}
+#demo.guide-preview .app-counter .app-body {min-height:120px;padding:16px;justify-content:center;}
+#demo.guide-preview .app-counter .app-actions {gap:12px;}
+#demo.guide-preview .app-counter .app-actions>* {flex:1 1 0;}
+#demo .guide-counter-row {display:flex;align-items:center;gap:12px;min-width:0;}
+#demo .guide-counter-row .app-counter-value {min-width:0;flex:1 1 0;min-height:0;padding:0;white-space:normal;}
+#demo .guide-counter-row>.native-button {flex:0 1 152px;min-width:0;min-height:32px;white-space:normal;overflow-wrap:anywhere;}
+#demo .guide-layout .app-body {padding:16px;}
+#demo .guide-counter-split {display:flex;width:100%;min-width:0;min-height:72px;overflow:hidden;}
+#demo .guide-split-pane {display:flex;align-items:center;justify-content:center;flex:1 1 0;min-width:0;overflow:hidden;padding:4px;}
+#demo .guide-split-pane:first-child {flex-grow:0;flex-shrink:0;}
+#demo .guide-split-pane .native-button {width:100%;min-width:0;min-height:32px;white-space:normal;overflow-wrap:anywhere;}
+#demo .guide-split-pane .app-counter-value {min-width:0;padding:0;min-height:0;text-align:center;white-space:normal;}
+#demo .guide-counter-split>.app-divider {flex-basis:8px;min-width:8px;}
+#demo .guide-width-control {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;width:100%;max-width:400px;margin-bottom:14px;}
+#demo .guide-width-control input {flex:1 1 100px;min-width:0;max-width:220px;cursor:ew-resize;}
+#demo .guide-counter-row>.guide-styled-button {width:152px;height:44px;margin:4px;padding:6px;font-size:15px;font-weight:700;}
+#demo .guide-styling .guide-counter-row {min-height:60px;}
+#demo .guide-closed {display:flex;flex-direction:column;gap:12px;width:100%;max-width:400px;padding:20px;color:var(--text);background:var(--face);border:1px solid var(--edge);}
+#demo .guide-closed .native-button {align-self:flex-start;}
+#demo .guide-dialogs .app-body {min-height:210px;}
+#demo.guide-preview button:disabled {opacity:.55;cursor:default;}
+#demo.guide-preview :is(input,select,button):focus-visible {outline:2px solid var(--accent);outline-offset:3px;}
+@media(max-width:480px) {
+  #demo.guide-preview .app-body {padding:14px;}
+  #demo .guide-layout .app-body {padding:16px;}
+  #demo .guide-counter-row>.native-button {flex-basis:112px;}
+  #demo .guide-counter-row>.guide-styled-button {flex-basis:152px;}
+  #demo .guide-dialogs .app-body {min-height:210px;}
+  #demo .guide-dialogs .app-dialog {padding:14px;}
+}

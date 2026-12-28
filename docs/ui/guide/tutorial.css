@@ -1,0 +1,24 @@
+/* Tutorial-only additions; existing component and first-window previews stay intact. */
+.tutorial-page .tutorial-progress { font-size: .82rem; color: var(--muted); }
+.tutorial-page .tutorial-simulation { font-size: .8rem; color: var(--muted); margin-top: .6rem; }
+.tutorial-source { margin: 1.5rem 0; }
+.tutorial-source > summary { cursor: pointer; font-weight: 600; }
+.tutorial-line { display: inline-block; width: 100%; white-space:pre-wrap; overflow-wrap:anywhere; }
+.tutorial-added { background:#4b94591c; box-shadow:-3px 0 #58976a; }
+.tutorial-preview { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.tutorial-preview .tutorial-window-scroll { width: 100%; padding: 4px 0 12px; }
+#demo .tutorial-window { margin: 0 auto; max-width: var(--fit,100%); flex: none; }
+.tutorial-preview .tutorial-body > * {max-width:calc(100% - 40px);}
+.tutorial-preview .tutorial-column > * {max-width:100%;}
+.tutorial-preview .tutorial-body { height: 200px; position: relative; padding: 0; }
+.tutorial-preview .tutorial-label { position: absolute; top: 20px; left: 20px; width: 340px; height: 36px; display: flex; align-items: center; overflow: hidden; white-space: nowrap; }
+.tutorial-preview .tutorial-hello { position: absolute; top: 76px; left: 20px; width: 140px; height: 36px; }
+.tutorial-preview .tutorial-name { position: absolute; top: 64px; left: 20px; width: 340px; height: 32px; box-sizing: border-box; }
+.tutorial-preview .tutorial-name + .tutorial-hello { top: 108px; }
+.tutorial-preview .tutorial-column { display: flex; flex-direction: column; gap: 12px; padding: 20px; box-sizing: border-box; }
+.tutorial-preview .tutorial-column > * { position: static; width: 100%; min-height: 0; height: auto; flex: 1 1 0; box-sizing: border-box; }
+.tutorial-preview .tutorial-width { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: .85rem; }
+.tutorial-preview .tutorial-width input { width: 150px; }
+.tutorial-preview .tutorial-terminal { font: .8rem ui-monospace, monospace; align-self: stretch; margin: 0; padding: 8px; background: #192229; color: #e5efdf; }
+.tutorial-preview [hidden] { display: none !important; }
+.tutorial-preview .tutorial-closed { padding: 16px; }

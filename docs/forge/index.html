@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KGN Forge HTML · Developer guide</title>
+  <link rel="icon" type="image/svg+xml" href="guide/kgn-forge.svg">
+  <link rel="stylesheet" href="guide/style.css">
+  <link rel="stylesheet" href="guide/examples.css">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem("kgn-doc-theme") || "light"; } catch {}
+  </script>
+  <script defer src="guide/greeting.js"></script>
+  <script defer src="guide/controls.js"></script>
+  <script defer src="guide/css-support.js"></script>
+  <script defer src="guide/highlight.js"></script>
+  <script defer src="guide/examples.js"></script>
+  <script defer src="guide/guide.js"></script>
+  <link rel="stylesheet" href="../assets/products.css">
+  <script defer src="../assets/products.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9c0 1 .8 2 2 2"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4.4 10a8 8 0 1 1 2 8"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 5h6"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.2m3 0h.2"/></symbol>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <div class="top">
+    <button id="open-menu" aria-controls="sidebar" aria-expanded="false" aria-label="Browse guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+    <details class="kgn-menu">
+      <summary class="brand" aria-label="KGN Forge HTML · Switch products"><img src="guide/kgn-forge.svg" alt="" width="38" height="38">
+      KGN Forge HTML<span aria-hidden="true" class="kgn-chevron"></span></summary>
+      <div>
+        <a href="../index.html"><img src="../assets/kgn.svg" alt="" width="30" height="30">KGN home</a>
+        <a href="../ui/index.html"><img src="../ui/guide/kgn-ui.svg" alt="" width="30" height="30">KGN UI</a>
+        <a href="../forge/index.html" aria-current="page"><img src="../forge/guide/kgn-forge.svg" alt="" width="30" height="30">KGN Forge HTML</a>
+        <a href="../studio/index.html"><img src="../studio/guide/kgn-studio.svg" alt="" width="30" height="30">KGN Studio</a>
+        <a href="../licenses/index.html">Licenses</a>
+      </div>
+    </details>
+    <nav class="sections" aria-label="Main sections">
+      <a href="#start">Guide</a><a href="#controls">Controls</a><a href="#api">Rust API</a>
+    </nav>
+    <div class="tools">
+      <a class="sibling" href="../ui/index.html">
+        <img src="guide/kgn-ui.svg" alt="" width="26" height="26">
+        KGN UI docs <svg aria-hidden="true"><use href="#i-link"/></svg>
+      </a>
+      <button id="mobile-search" aria-label="Search guide"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
+      <button id="theme" aria-label="Use dark theme">
+        <svg viewBox="0 0 24 24" class="moon" aria-hidden="true"><path d="M20.8 14a9 9 0 0 1-10.9-10.8A9 9 0 1 0 20.8 14Z"/></svg>
+        <svg viewBox="0 0 24 24" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="book">
+  <aside id="sidebar">
+    <button id="find" aria-keyshortcuts="Control+k Meta+k"><svg aria-hidden="true"><use href="#i-search"/></svg>Search docs<kbd>Ctrl K</kbd></button>
+    <nav aria-label="Chapters">
+      <h2>Getting started</h2>
+      <a href="#start">Your first window</a>
+      <a href="#build">Build a greeting app</a>
+      <a href="#contact">Contact example</a>
+      <h2>Working with templates</h2>
+      <a href="#html">HTML and IDs</a>
+      <a href="#controls">Control catalog</a>
+      <a href="#attributes">Control attributes</a>
+      <a href="#css">CSS and layout</a>
+      <a href="#split">Split panes and tabs</a>
+      <a href="#events">Events and dialogs</a>
+      <h2>Compiler reference</h2>
+      <a href="#cli">Command line</a>
+      <a href="#api">Rust API</a>
+      <a href="#wasm">WebAssembly</a>
+      <a href="#help">Troubleshooting</a>
+    </nav>
+    <a class="sidebar-ref" href="../ui/index.html#components">
+      <img src="guide/kgn-ui.svg" alt="" width="24" height="24">
+      KGN UI components <svg aria-hidden="true"><use href="#i-link"/></svg>
+    </a>
+  </aside>
+  <main id="content" tabindex="-1">
+    <noscript>Enable JavaScript to load the code examples, browse the controls and search this guide.</noscript>
+    <article id="start">
+      <h1>Your first native window</h1>
+      <p class="lead">KGN Forge HTML turns HTML and CSS into Rust code. KGN UI uses that code to create native controls on Windows, macOS and Linux.</p>
+      <figure class="demo">
+        <section class="source" aria-label="Greeting app source">
+          <div class="bar">
+            <div class="switches" role="group" aria-label="Example source">
+              <button data-source="html" aria-pressed="true">HTML</button>
+              <button data-source="css" aria-pressed="false">CSS</button>
+              <button data-source="main" aria-pressed="false">Rust</button>
+            </div>
+            <button class="copy" data-copy="demo-code" aria-label="Copy displayed code"></button>
+          </div>
+          <pre tabindex="0"><code id="demo-code" data-lang="html"></code></pre>
+        </section>
+        <section class="stage" aria-label="Try the greeting">
+          <div class="bar"><span>Interactive preview</span>
+            <button id="reset-demo"><svg aria-hidden="true"><use href="#i-reset"/></svg>Reset</button>
+          </div>
+          <div class="desk">
+            <form id="greeting">
+              <div class="titlebar"><svg aria-hidden="true"><use href="#i-window"/></svg>Greeting
+                <svg viewBox="0 0 80 14" class="chrome" aria-hidden="true"><path d="M1 7h10M36 2h10v10H36zM69 2l10 10M79 2 69 12"/></svg>
+              </div>
+              <div class="fields">
+                <label for="your-name">Your name</label>
+                <input id="your-name" value="Ada" autocomplete="off">
+                <button type="submit">Say hello</button>
+                <output id="reply" for="your-name">Ready</output>
+              </div>
+            </form>
+          </div>
+        </section>
+        <figcaption>Change the name and click <strong>Say hello</strong>. The browser simulates the app. The native window follows your desktop theme.</figcaption>
+      </figure>
+      <div class="actions">
+        <a class="primary" href="#build">Build this app <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="#controls">Browse all 42 controls</a>
+      </div>
+      <p>Try a second form in the <a href="#contact">contact example</a>. To inspect generated Rust, use the <a href="#cli">command line</a>.</p>
+      <h2 id="pipeline">How it works</h2>
+      <ol class="flow">
+        <li><svg aria-hidden="true"><use href="#i-code"/></svg><div><strong>HTML and CSS</strong>Describe the controls and how they fit together.</div></li>
+        <li><svg aria-hidden="true"><use href="#i-file"/></svg><div><strong>Forge at build time</strong>Cargo runs the compiler and writes <code>native_ui.rs</code>.</div></li>
+        <li><svg aria-hidden="true"><use href="#i-window"/></svg><div><strong>KGN UI at runtime</strong>Your Rust code handles events in a native window.</div></li>
+      </ol>
+      <p>Forge accepts a <a href="#html">subset of HTML</a> and <a href="#css">CSS</a>. A button becomes a system button, and a Rust function runs when you click it. Only the optional <a href="../ui/index.html#components/webview">WebView</a> needs a browser runtime.</p>
+    </article>
+
+    <article id="build">
+      <h1>Build a greeting app</h1>
+      <p class="lead">Create the window from the preview. You’ll write the form in HTML, size it with CSS and make the button respond in Rust.</p>
+      <p>Already have Rust and both libraries? <a href="#folders">Create the project</a>.</p>
+      <h2 id="setup">1. Check your tools</h2>
+      <p>Use a Rust toolchain that supports edition 2024. Cargo is Rust’s build tool. Check that both commands print a version, then follow the KGN UI setup for your desktop.</p>
+      <pre data-title="Terminal"><code data-lang="shell">rustc --version
+cargo --version</code></pre>
+      <ul>
+        <li><a href="../ui/index.html#platforms/platforms-windows">Windows</a> uses Win32. Install the MSVC C++ build tools and Windows SDK.</li>
+        <li><a href="../ui/index.html#platforms/platforms-macos">macOS</a> uses AppKit. Install the Xcode command line tools.</li>
+        <li><a href="../ui/index.html#platforms/platforms-linux">Linux</a> needs GTK 3 development libraries and a graphical session.</li>
+      </ul>
+      <h2 id="folders">2. Create the project</h2>
+      <p>Keep the <code>kgn-forge-html</code> and <code>kgn-ui</code> folders together. Open a terminal in their <strong>parent folder</strong>. These commands create a new app next to them.</p>
+      <pre data-title="Terminal"><code data-lang="shell">cargo new hello-forge --edition 2024
+cd hello-forge
+mkdir ui</code></pre>
+      <p>When you finish, these are the files you’ll have in the new folder.</p>
+      <pre class="tree" aria-label="Application folder structure">hello-forge/
+├── Cargo.toml
+├── build.rs
+├── src/
+│   └── main.rs
+└── ui/
+    ├── index.html
+    └── style.css</pre>
+      <h2 id="dependencies">3. Connect the two libraries</h2>
+      <p>Replace the new app’s <code>Cargo.toml</code> with this file. Forge runs during the build. KGN UI supplies the window and controls when the app opens.</p>
+      <pre data-title="Cargo.toml"><code data-greeting="cargo" data-lang="toml"></code></pre>
+      <p>The feature names tell Cargo which controls to include. If you add a control, check the <a href="#controls">catalog</a> for its feature name. The <a href="#convert-file">command-line converter</a> lists all the features a template needs.</p>
+      <h2 id="form">4. Write the form</h2>
+      <p>Create both files below. The link loads the stylesheet from the same folder. Give each control you’ll use in Rust a unique <code>id</code>.</p>
+      <pre data-title="ui/index.html"><code data-greeting="html" data-lang="html"></code></pre>
+      <pre data-title="ui/style.css"><code data-greeting="css" data-lang="css"></code></pre>
+      <p>The window stacks the controls from top to bottom. The outer padding leaves space around the form. The gap separates each pair of controls.</p>
+      <h2 id="build-script">5. Generate the Rust code</h2>
+      <p>Create <code>build.rs</code> beside <code>Cargo.toml</code>. Cargo runs it before it compiles your app. Forge reads the template and writes <code>native_ui.rs</code> into Cargo’s output folder.</p>
+      <pre data-title="build.rs"><code data-greeting="build" data-lang="rust"></code></pre>
+      <h2 id="handler">6. Make the button work</h2>
+      <p>Replace <code>src/main.rs</code>. The first line brings the generated code into your program. <code>AppUi::new()</code> creates the window. The click handler reads the name and updates the reply.</p>
+      <pre data-title="src/main.rs"><code data-greeting="main" data-lang="rust"></code></pre>
+      <p>The two calls to <code>clone()</code> give the handler a way to reach the same controls later. <code>app.run()</code> shows the window and waits for events. Learn more about <a href="../ui/index.html#state">sharing a control with a handler</a>.</p>
+      <h2 id="run-app">7. Run and check</h2>
+      <p>From <code>hello-forge</code>, run the app. The first build may need to download Rust dependencies.</p>
+      <pre data-title="Terminal"><code data-lang="shell">cargo run</code></pre>
+      <p>Click <strong>Say hello</strong>. You should see <strong>Hello, Ada!</strong> Clear the field and click again to see <strong>Enter your name.</strong> Close the window to return to your terminal.</p>
+      <p>Try changing <code>gap: 10px</code> to <code>gap: 14px</code> and run again. Cargo watches the HTML and linked CSS, so you can edit those files directly. If the build stops, see <a href="#help">Troubleshooting</a>.</p>
+    </article>
+
+    <article id="contact">
+      <h1>Contact example</h1>
+      <p class="lead">Create a contact form that checks for a name and displays the result in a label. The form keeps the name in memory until you close the window.</p>
+      <h2 id="run-contact">Create the form</h2>
+      <p>Follow the <a href="#setup">desktop setup</a>. From the parent folder of <code>kgn-forge-html</code> and <code>kgn-ui</code>, create a new app.</p>
+      <pre data-title="Terminal"><code data-lang="shell">cargo new contact --edition 2024
+cd contact
+mkdir ui</code></pre>
+      <p>Use the <a href="#dependencies">greeting app’s Cargo.toml</a> with <code>name = "contact"</code> and the same <a href="#build-script">build.rs</a>. Add these files in the <code>ui</code> folder.</p>
+      <pre data-title="ui/index.html"><code data-lang="html">&lt;link rel="stylesheet" href="style.css"&gt;
+&lt;native-window title="Contact notebook" width="420" height="252"&gt;
+  &lt;label&gt;Contact name&lt;/label&gt;
+  &lt;input id="name" value="Ada Lovelace"&gt;
+  &lt;button id="save"&gt;Save contact&lt;/button&gt;
+  &lt;label id="status"&gt;Ready&lt;/label&gt;
+&lt;/native-window&gt;</code></pre>
+      <pre data-title="ui/style.css"><code data-lang="css">native-window { padding: 20px; gap: 12px; }
+label { height: 24px; }
+#name { height: 32px; }
+#save { height: 34px; width: 150px; }</code></pre>
+      <h2 id="follow-contact">Handle a click</h2>
+      <p>Replace <code>src/main.rs</code> with this handler. It trims whitespace and asks for a name when the field is empty.</p>
+      <pre data-title="src/main.rs"><code data-lang="rust">include!(concat!(env!("OUT_DIR"), "/native_ui.rs"));
+
+fn main() -&gt; native_ui::Result&lt;()&gt; {
+    let app = AppUi::new()?;
+    let name = app.name.clone();
+    let status = app.status.clone();
+    app.save.on_click(move || {
+        let result = name.text().and_then(|value| {
+            let value = value.trim();
+            if value.is_empty() {
+                status.set_text("Enter a name first.")
+            } else {
+                status.set_text(&amp;format!("Saved contact: {value}"))
+            }
+        });
+        if let Err(error) = result {
+            eprintln!("Could not update the contact: {error}");
+        }
+    })?;
+    app.run()
+}</code></pre>
+      <p>Run the app from the <code>contact</code> folder. Click <strong>Save contact</strong>, then clear the field and try again.</p>
+      <pre data-title="Terminal"><code data-lang="shell">cargo run</code></pre>
+      <h2 id="edit-contact">Change the layout</h2>
+      <p>In <code>ui/style.css</code>, change the button width to <code>200px</code>, save and run the app again. Resize the window and watch the input grow while the button keeps its width. For more examples, browse <a href="#controls">all 42 controls</a>.</p>
+    </article>
+
+    <article id="html">
+      <h1>HTML and IDs</h1>
+      <p class="lead">A template describes one desktop window. Use familiar HTML tags for everyday controls and <code>native-</code> tags for desktop features such as menus and dialogs.</p>
+      <h2 id="window">Start with a window</h2>
+      <p>You can supply a whole document or a fragment. Forge adds a window if you leave it out. To set the title and size or apply a CSS rule to the window, write the root explicitly.</p>
+      <pre data-title="A window with two controls"><code data-lang="html">&lt;native-window title="Notes" width="480" height="320"&gt;
+  &lt;textarea id="draft"&gt;First idea&lt;/textarea&gt;
+  &lt;button id="save-note" height="36"&gt;Save&lt;/button&gt;
+&lt;/native-window&gt;</code></pre>
+      <p>Without a size, the window starts at 800 by 560 pixels. Its title comes from the window’s <code>title</code> attribute, then the document’s <code>&lt;title&gt;</code>, then <code>Native UI</code>.</p>
+      <h2 id="fields">Reach a control from Rust</h2>
+      <p>Forge changes hyphens in IDs to underscores and preserves case. The compiler generates a Rust struct called <code>AppUi</code>. Each field gives your code access to a control.</p>
+      <table>
+        <thead><tr><th>Template</th><th>Field</th><th>KGN UI type</th></tr></thead>
+        <tbody>
+          <tr><td><code>&lt;native-window&gt;</code></td><td><code>app.window</code></td><td><a href="../ui/index.html#components/window">Window</a></td></tr>
+          <tr><td><code>id="draft"</code></td><td><code>app.draft</code></td><td><a href="../ui/index.html#components/text-area">TextArea</a></td></tr>
+          <tr><td><code>id="save-note"</code></td><td><code>app.save_note</code></td><td><a href="../ui/index.html#components/button">Button</a></td></tr>
+        </tbody>
+      </table>
+      <p>Use ASCII letters, digits, underscores and hyphens. Begin with a letter or an underscore followed by a name. Choose one spelling for <code>save-note</code> and <code>save_note</code> because both create the same field.</p>
+      <p>Reserve <code>window</code> for the root. If you name it <code>id="main-view"</code>, both <code>app.window</code> and <code>app.main_view</code> refer to it. Avoid Rust keywords, names beginning with <code>__</code> and reserved names such as <code>ui</code>, <code>app</code> and <code>AppUi</code>.</p>
+      <p>Options, rows and tree items belong to their parent control. Use the parent’s ID to work with them. Named <a href="#commands">menu and toolbar commands</a> get their own Rust fields.</p>
+      <p>Forge skips children with <code>hidden</code> or <code>display: none</code> and their descendants. Use <code>disabled</code> when Rust still needs the field.</p>
+      <p>Keep the hyphen in CSS (<code>#save-note</code>) and use the underscore in Rust (<code>app.save_note</code>).</p>
+      <h2 id="mapping">Choose the right tag</h2>
+      <p>Use a form to group controls. Handle validation, submission and resetting fields in <a href="#events">Rust</a>.</p>
+      <p>Find a control’s feature in the <a href="#controls">catalog</a>. Add <code>native-</code> to the feature name, so <code>tree-view</code> becomes <code>&lt;native-tree-view&gt;</code>. Forge also accepts the following HTML tags.</p>
+      <table>
+        <thead><tr><th>HTML</th><th>Native control</th></tr></thead>
+        <tbody>
+          <tr><td><code>label</code>, <code>p</code>, <code>span</code>, <code>h1</code> to <code>h6</code>, <code>output</code>, <code>small</code></td><td><a href="#control-label">Label</a></td></tr>
+          <tr><td><code>button</code> or an input with type <code>button</code>, <code>submit</code> or <code>reset</code></td><td><a href="#control-button">Button</a>. Register clicks in <a href="#events">Rust</a>.</td></tr>
+          <tr><td><code>input</code> with no type, <code>text</code>, <code>email</code>, <code>url</code>, <code>search</code> or <code>tel</code></td><td><a href="#control-text-box">TextBox</a>. Validate the text in Rust.</td></tr>
+          <tr><td><code>input</code> with <code>password</code>, <code>radio</code> or <code>checkbox</code></td><td><a href="#control-password-box">PasswordBox</a>, <a href="#control-radio-button">RadioButton</a> or <a href="#control-checkbox">Checkbox</a>. Add <code>role="switch"</code> to a checkbox for a <a href="#control-toggle">Toggle</a>.</td></tr>
+          <tr><td><code>input</code> with <code>range</code>, <code>date</code> or <code>color</code></td><td><a href="#control-slider">Slider</a>, <a href="#control-date-picker">DatePicker</a> or <a href="#control-color-picker">ColorPicker</a></td></tr>
+          <tr><td><code>textarea</code>, <code>select</code>, <code>progress</code></td><td><a href="#control-text-area">TextArea</a>, <a href="#control-combo-box">ComboBox</a>, <a href="#control-progress-bar">ProgressBar</a></td></tr>
+          <tr><td><code>img</code>, <code>canvas</code>, <code>hr</code>, <code>fieldset</code></td><td><a href="#control-image">Image</a>, <a href="#control-canvas">Canvas</a>, <a href="#control-separator">Separator</a>, <a href="#control-panel">Panel</a></td></tr>
+          <tr><td><code>ul</code> or <code>ol</code>, <code>table</code>, <code>div contenteditable</code></td><td><a href="#control-list-view">ListView</a>, <a href="#control-table-view">TableView</a>, <a href="#control-rich-text-editor">RichTextEditor</a></td></tr>
+          <tr><td><code>div</code>, <code>section</code>, <code>article</code>, <code>main</code>, <code>header</code>, <code>footer</code>, <code>form</code>, <code>nav</code>, <code>aside</code> or a styled <code>body</code></td><td>A <a href="#layout">column, row or grid</a> according to the group’s CSS.</td></tr>
+        </tbody>
+      </table>
+      <p>Place all controls in a single window. Close custom tags in pairs or use <code>/&gt;</code> for empty ones. Forge warns about scripts and event attributes such as <code>onclick</code>. Use <a href="#attributes">attributes</a> for initial values and <a href="#events">Rust</a> for actions.</p>
+      <p>Forge also accepts <code>native-open-file-dialog</code>, <code>native-save-file-dialog</code> and <code>native-web-view</code> as aliases for <code>native-open-file</code>, <code>native-save-file</code> and <code>native-webview</code>.</p>
+
+      <h2 id="assets">Use local files</h2>
+      <p>Use a path relative to the HTML file. Put <code>style.css</code> beside the file and <code>logo.bmp</code> inside an <code>images</code> subfolder.</p>
+      <pre data-title="ui/index.html"><code data-lang="html">&lt;link rel="stylesheet" href="style.css"&gt;
+&lt;img id="logo" src="images/logo.bmp" width="96" height="64"&gt;</code></pre>
+      <p>Save HTML and CSS as UTF-8. Forge checks that assets stay inside the template folder, including through symbolic links. A BMP path such as <code>../logo.bmp</code> stops conversion. If a local file is missing, permissive mode warns and strict mode stops.</p>
+      <p>Forge stores the full image path in generated Rust. At startup, the app needs access to that path. To ship an app to other computers, you can also load the image in Rust. Keep secrets out of templates because generated code can contain template values.</p>
+
+    </article>
+
+    <article id="controls">
+      <h1>Control catalog</h1>
+      <p class="lead">See each control beside its HTML. Native styles vary by platform.</p>
+      <div class="filters">
+        <input id="filter" type="search" placeholder="Search by tag, type or feature" aria-label="Filter controls">
+        <select id="category" aria-label="Choose control category"><option value="">All categories</option></select>
+        <output id="count" for="filter category"></output>
+      </div>
+      <p class="note">Enable <code>window</code> and the features beside each name in <a href="#dependencies">Cargo.toml</a>. The <a href="#cargo-features">converter</a> lists everything your template needs. Check <a href="#attributes">control attributes</a> for starting values and selection.</p>
+      <div id="catalog"></div>
+      <p id="no-results" hidden>No matching controls. <button id="clear-filter">Clear filters</button></p>
+      <p>For native appearance, keyboard behavior and Rust examples, see the <a href="../ui/index.html#components">KGN UI component handbook</a>.</p>
+    </article>
+
+    <article id="attributes">
+      <h1>Control attributes</h1>
+      <p class="lead">Set the starting state in HTML. Read or change the current state in Rust after <code>AppUi::new()</code> creates the window.</p>
+      <h2 id="initial-values">Set a field’s starting value</h2>
+      <pre data-title="A read-only field and a switch"><code data-lang="html">&lt;label&gt;Account&lt;/label&gt;
+&lt;input id="account" value="Ada" readonly&gt;
+&lt;input id="sync" type="checkbox" role="switch" checked&gt;
+&lt;button id="send" disabled&gt;Send&lt;/button&gt;</code></pre>
+      <p>The account name is read-only. The switch starts on. Inside <a href="#handler">main</a>, use <code>app.send.set_enabled(true)?</code> when the form is ready to send.</p>
+      <table>
+        <thead><tr><th>Attribute</th><th>Where to use it</th></tr></thead>
+        <tbody>
+          <tr><td><code>value</code></td><td>Prefill a text box or set a button caption. You can also put text between the tags of a button or text area. A supplied value takes priority.</td></tr>
+          <tr><td><code>readonly</code></td><td>Prevent edits to text boxes, password boxes, text areas and rich text editors.</td></tr>
+          <tr><td><code>checked</code></td><td>Start a checkbox, toggle or radio button in its on state.</td></tr>
+          <tr><td><code>disabled</code></td><td>Block input on a widget or lock a split divider. Use <code>hidden</code> to leave a child out of the generated app entirely.</td></tr>
+          <tr><td><code>for</code></td><td>Attach a <a href="#control-tooltip">tooltip</a> to a widget by its HTML ID. A tooltip can refer to a widget that appears later in the file.</td></tr>
+        </tbody>
+      </table>
+      <p>For <code>checked</code>, <code>readonly</code> and <code>disabled</code> on widgets, omit the attribute or use <code>"false"</code> or <code>"0"</code> to turn it off. Forge checks <code>hidden</code> by presence, so remove it to restore a child.</p>
+      <p>Set <code>class</code> on controls that share a style. Use <code>style</code> for one control. See <a href="#cascade">how CSS rules combine</a>.</p>
+      <h2 id="ranges">Set a range or date</h2>
+      <pre data-title="Initial values"><code data-lang="html">&lt;input type="range" min="10" max="50" value="15"&gt;
+&lt;progress max="8" value="3"&gt;&lt;/progress&gt;
+&lt;input type="date" value="2028-02-29"&gt;</code></pre>
+      <p>Sliders and progress bars use whole numbers. The defaults are <code>min="0"</code>, <code>max="100"</code> and a starting value equal to the minimum. Keep the maximum above the minimum and the value within both limits.</p>
+      <p>Enter a real date in <code>YYYY-MM-DD</code> form. Use <code>format</code> to change how the date appears. Check the <a href="../ui/index.html#components/date-picker">DatePicker reference</a> for platform details.</p>
+      <h2 id="selection">Select an item, row or tab</h2>
+      <pre data-title="Choose the second item"><code data-lang="html">&lt;select id="priority" selected="1"&gt;
+  &lt;option&gt;Low&lt;/option&gt;
+  &lt;option&gt;Normal&lt;/option&gt;
+  &lt;option&gt;High&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+      <p>Count from zero. This example opens with <strong>Normal</strong> selected. An index of <code>3</code> would stop conversion because the last index is <code>2</code>.</p>
+      <ul>
+        <li><a href="#control-combo-box">ComboBox</a> and <a href="#control-list-view">ListView</a> accept <code>option</code>, <code>li</code> or <code>item</code> children. You can also mark one item <code>selected</code>. An index on the parent takes priority.</li>
+        <li><a href="#control-table-view">TableView</a> counts data rows. A row containing <code>th</code> supplies headings and is skipped when counting.</li>
+        <li><a href="#control-tree-view">TreeView</a> uses nested <code>item</code> or <code>li</code> elements. Put <code>expanded</code> on a branch and <code>selected</code> on the item to highlight.</li>
+        <li><a href="#tabs">TabView</a> takes a <code>title</code> on each child and a <code>selected</code> index on the parent.</li>
+      </ul>
+      <h2 id="scrolling">Scroll a larger surface</h2>
+      <pre data-title="Show part of a drawing"><code data-lang="html">&lt;native-scroll-view height="180" content-width="800"
+  content-height="900" scroll-x="0" scroll-y="120"&gt;
+  &lt;canvas id="drawing"&gt;&lt;/canvas&gt;
+&lt;/native-scroll-view&gt;</code></pre>
+      <p>The view starts 120 pixels down the canvas and shows 180 pixels of its 900-pixel height. Give the scroll view one widget. The content defaults to 800 by 600 pixels and both offsets start at zero. The four content and scroll attributes accept integers from 0 to 32,767.</p>
+      <h2 id="images-and-pages">Load images and web content</h2>
+      <p>An <a href="#control-image">Image</a> accepts a local BMP through <code>src</code>. Give a blank image a width and height to reserve space until Rust loads a picture. The <a href="#assets">local file rules</a> explain where to store the image.</p>
+      <p>Load trusted content into a <a href="#control-webview">WebView</a> from Rust. Forge clears <code>src</code>, <code>srcdoc</code> and inline text on this element and reports a warning.</p>
+      <h2 id="commands-and-items">Define menu and toolbar commands</h2>
+      <p>Give a command an <code>id</code> to <a href="#commands">register a click handler</a>. Use <code>label</code> for the caption or put the caption inside the tag.</p>
+      <ul>
+        <li><a href="#commands">Menu bars</a> take <code>menu</code> groups. Name each menu with <code>label</code>. Inside it, use <code>item</code>, <code>menuitem</code> or <code>button</code> for commands and <code>hr</code> for a separator.</li>
+        <li><a href="#control-toolbar">Toolbars</a> take <code>button</code> or <code>item</code> children. Add <code>disabled</code> to start a command in a disabled state. Remove that attribute to enable it.</li>
+        <li><a href="#control-context-menu">Context menus</a> give each item a number starting at one. Separators count too. <code>show</code> returns <code>None</code> when the user cancels.</li>
+      </ul>
+      <p>See <a href="#split">Split panes and tabs</a> for divider limits and <a href="#layout">CSS and layout</a> for rows, columns and grids.</p>
+    </article>
+
+    <article id="css">
+      <h1>CSS and layout</h1>
+      <p class="lead">Use CSS to size and arrange the controls. Your operating system draws them, so a button can look different on each desktop.</p>
+      <h2 id="layout">Try a layout</h2>
+      <p>Choose a layout for four buttons. Change the gap to see how spacing affects the available room. The CSS below updates with the diagram.</p>
+      <div class="layout-tools">
+        <label>Layout <select id="direction"><option value="row">Row</option><option value="column">Column</option><option value="grid">Grid</option></select></label>
+        <label>Gap <input id="gap" type="range" min="0" max="24" step="2" value="10"><output id="gap-value" for="gap">10px</output></label>
+      </div>
+      <div class="layout-example" aria-label="Layout diagram"><div id="layout-items" data-layout="row"><span>New</span><span>Open</span><span>Save</span><span>Close</span></div></div>
+      <pre data-title="ui/style.css"><code id="layout-code" data-lang="css"></code></pre>
+      <pre data-title="ui/index.html"><code data-lang="html">&lt;link rel="stylesheet" href="style.css"&gt;
+&lt;div id="actions"&gt;
+  &lt;button&gt;New&lt;/button&gt;
+  &lt;button&gt;Open&lt;/button&gt;
+  &lt;button&gt;Save&lt;/button&gt;
+  &lt;button&gt;Close&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+      <p>Save both files under <code>ui</code>. Enable <code>window</code> and <code>button</code> in Cargo, plus <code>horizontal</code> for a row, <code>vertical</code> for a column or <code>grid</code> for a grid.</p>
+      <p>Use <code>display: flex</code> for a row. Add <code>flex-direction: column</code> to stack children. For a grid, set <code>display: grid</code> with <code>columns="2"</code> or <code>grid-template-columns: repeat(2, 1fr)</code>.</p>
+      <h2 id="sizing">What happens on resize?</h2>
+      <table>
+        <thead><tr><th>Rule</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td><code>width: 120px</code></td><td>Requests 120 pixels, limited by available space. Use positive whole pixels for window dimensions.</td></tr>
+          <tr><td><code>width: 50%</code></td><td>Uses half the available width for a child. Percentages range from 0 to 100.</td></tr>
+          <tr><td><code>height: auto</code></td><td>In a column, children without a fixed or percentage height share the remaining height. Rows share width instead.</td></tr>
+          <tr><td><code>padding</code>, <code>gap</code>, <code>margin</code></td><td>Padding leaves space inside a container. Gap separates children. Margin shrinks a child inside its assigned space. Use one nonnegative pixel value per rule.</td></tr>
+          <tr><td><code>grid-template-columns</code></td><td>Use equal tracks such as <code>1fr 1fr</code> or <code>repeat(3, 1fr)</code>. A grid accepts 1 to 256 columns.</td></tr>
+          <tr><td><code>position: absolute</code></td><td>Take a child out of the row or column. Set <code>left</code> and <code>top</code> from the parent’s origin. Missing offsets default to zero.</td></tr>
+          <tr><td><code>position: static</code></td><td>Return a child to normal flow and clear both offsets. If you omit <code>position</code>, setting either <code>left</code> or <code>top</code> takes the child out of flow.</td></tr>
+          <tr><td><code>display: none</code></td><td>Omits the child during conversion. There is no generated field for it.</td></tr>
+        </tbody>
+      </table>
+      <p>In a 500-pixel row, an 8-pixel gap and a 120-pixel button leave 372 pixels for the other control. It gets any extra width as the row grows. If fixed widths exceed the available space, Forge shrinks them proportionally.</p>
+      <p>Pixel sizes accept whole numbers up to 32,767, with an optional <code>px</code> suffix. Offsets can also be negative. CSS overrides the matching <code>width</code>, <code>height</code>, <code>gap</code> and <code>columns</code> attributes.</p>
+      <h2 id="cascade">Apply a style</h2>
+      <p>Match any tag with <code>*</code> or narrow the rule by tag, <code>.class</code> or <code>#id</code>. A space matches descendants, <code>&gt;</code> matches direct children and a comma joins alternatives. Match the tag as written. For example, <code>input</code> and <code>native-text-box</code> need separate selectors.</p>
+      <pre data-title="Example selectors"><code data-lang="css">label, input { font-family: Segoe UI; font-size: 14px; }
+.form &gt; label { font-weight: bold; }
+#save { width: 120px; }</code></pre>
+      <p>Forge reads linked stylesheets and <code>&lt;style&gt;</code> blocks in document order. With the <a href="#memory">string API</a>, the separate CSS string comes last. A declaration marked <code>!important</code> wins over an ordinary rule. Ties go to inline styles, then the most specific selector, then the later rule.</p>
+      <p>Children inherit <code>font-family</code>, <code>font-size</code> and <code>font-weight</code>. Forge uses the first font name, a positive pixel size and a weight of <code>normal</code> (400) or <code>bold</code> (700). The rich text editor accepts hex colors such as <code>#369</code> or <code>#336699</code>.</p>
+      <p>Use Rust for appearance changes while the app runs. Browser animations, pseudo-classes such as <code>:hover</code> and media queries fall outside the supported CSS subset.</p>
+      <h2 id="support">Check CSS support by platform</h2>
+      <p>Select a control to see supported values for each platform. A dash means the rule has no direct effect on that control. Try <strong>Checkbox</strong> and compare padding.</p>
+      <label class="picker">Control <select id="css-control"></select></label>
+      <table class="capabilities">
+        <thead><tr><th>Property</th><th>Windows</th><th>macOS</th><th>Linux</th></tr></thead>
+        <tbody id="css-properties"></tbody>
+      </table>
+      <p>For the Rust methods behind these settings, see <a href="../ui/index.html#styling">KGN UI sizes, spacing and fonts</a>.</p>
+    </article>
+
+    <article id="split">
+      <h1>Split panes and tabs</h1>
+      <p class="lead">Use a split view when two areas need to stay visible and the user should be able to change how much space each gets.</p>
+      <h2 id="two-panes">Put a list beside an editor</h2>
+      <p>Move the divider in this diagram with the slider. The example shows how a 600-pixel area is divided before allowing for the handle.</p>
+      <div class="pane-demo">
+        <div class="panes">
+          <div><strong>Files</strong><span>Notes</span><span>Ideas</span></div>
+          <div><strong>Editor</strong><span>Meeting notes</span></div>
+        </div>
+        <label>Divider <input type="range" id="divider" min="120" max="320" step="10" value="180"><output id="divider-value" for="divider">180px</output></label>
+      </div>
+      <pre data-title="Two resizable panes"><code id="split-code" data-lang="html">&lt;native-split-view id="workspace" divider="180"
+  min-first="120" max-first="320" min-second="200"&gt;
+  &lt;ul id="files" selected="0"&gt;&lt;li&gt;Notes&lt;/li&gt;&lt;li&gt;Ideas&lt;/li&gt;&lt;/ul&gt;
+  &lt;textarea id="editor"&gt;Meeting notes&lt;/textarea&gt;
+&lt;/native-split-view&gt;</code></pre>
+      <p>Give the split two children. Each pane can hold a widget, a row, a column, a grid or another split. Each child fills its pane. Set sizes on the controls inside each group. You can also leave the split empty to configure it in Rust.</p>
+      <h2 id="limits">Set direction and limits</h2>
+      <ul>
+        <li><code>divider</code> is a whole number of pixels from the start of the split. It defaults to 110. Add <code>vertical</code> to stack the panes top to bottom.</li>
+        <li><code>min-first</code>, <code>max-first</code>, <code>min-second</code> and <code>max-second</code> limit pane sizes. Explicit values range from 0 to 32,767. Limits allow a <code>px</code> suffix. The divider itself needs a plain integer.</li>
+        <li>Minima default to zero. Maxima are unrestricted unless you set them. The minimum for each pane must be at most its maximum.</li>
+        <li>Use <code>disabled</code> to lock the divider. Users can still interact with controls in both panes.</li>
+      </ul>
+      <h2 id="tabs">Remember a position for each tab</h2>
+      <pre data-title="Tabs in the first pane"><code data-lang="html">&lt;native-split-view divider="240" remember&gt;
+  &lt;native-tab-view id="pages"&gt;
+    &lt;textarea title="Draft"&gt;&lt;/textarea&gt;
+    &lt;textarea title="History" readonly&gt;No edits&lt;/textarea&gt;
+  &lt;/native-tab-view&gt;
+  &lt;textarea id="preview" readonly&gt;Preview&lt;/textarea&gt;
+&lt;/native-split-view&gt;</code></pre>
+      <p>With a tab view as the <strong>first pane</strong>, <code>remember</code> keeps each tab’s divider position until the window closes. Moving the tabs to the second pane removes this behavior.</p>
+      <p>Give each tab one widget with a <code>title</code>. Use <code>selected="0"</code> on the tab view to start on the first page. A <a href="#scrolling">scroll view</a> also takes one content widget. See <a href="../ui/index.html#layout">KGN UI layout</a>, <a href="../ui/index.html#components/tab-view">TabView</a> and <a href="../ui/index.html#api/SplitView">the SplitView API</a>.</p>
+    </article>
+
+    <article id="events">
+      <h1>Events and dialogs</h1>
+      <p class="lead">HTML defines which controls exist. Your Rust code decides what happens when someone uses them.</p>
+      <h2 id="click">Listen for a click</h2>
+      <p>Register a handler between <code>AppUi::new()?</code> and <code>app.run()</code>. To try this shorter version in the <a href="#handler">greeting app</a>, replace both clones and the original <code>on_click</code> block.</p>
+      <pre data-title="Inside main"><code data-lang="rust">let reply = app.reply.clone();
+app.greet.on_click(move || {
+    if let Err(error) = reply.set_text("Hello!") {
+        eprintln!("{error}");
+    }
+})?;</code></pre>
+      <p>The <code>move</code> closure holds the label handle for later. Keep the window and controls on the main thread. Report errors inside the callback so failures are visible. See <a href="../ui/index.html#events">events and errors in KGN UI</a>.</p>
+      <h2 id="generated-app">Use the generated AppUi</h2>
+      <p><code>AppUi::new()?</code> creates the controls and arranges them for the first time. Register handlers, then call <code>app.run()</code> to show the window and start processing events. Keep your edits in <code>src/main.rs</code> because the next build replaces <code>native_ui.rs</code>.</p>
+      <p>Cloning a widget’s <code>Rc&lt;T&gt;</code> handle gives a callback access to the same widget. Dialogs use <code>Factory&lt;T&gt;</code>. Call <a href="#open-file">show</a> each time you need one.</p>
+      <p>Forge handles resizing automatically. Call <code>app.reflow(app.window.client_rect()?)?</code> to lay out the window again. If you register your own resize callback, call <code>reflow</code> with the new bounds inside it.</p>
+      <h2 id="commands">Connect a menu command</h2>
+      <pre data-title="Menu template"><code data-lang="html">&lt;native-menu-bar&gt;
+  &lt;menu label="File"&gt;
+    &lt;item id="save-note"&gt;Save&lt;/item&gt;
+  &lt;/menu&gt;
+&lt;/native-menu-bar&gt;</code></pre>
+      <p>Enable <code>menu-bar</code> in Cargo. A named menu item or toolbar button gets a <code>NativeAction</code> field. Use <code>on_click</code> just as you would for a button.</p>
+      <pre data-title="Inside main"><code data-lang="rust">app.save_note.on_click(|| println!("Save requested"))?;</code></pre>
+      <p>Call <code>app.save_note.invoke()</code> to run the same handler from Rust. Registering a new handler replaces the old one.</p>
+      <h2 id="open-file">Ask for a file</h2>
+      <p>Enable <code>open-file</code> in Cargo and put this tag inside your window. Forge creates a factory that can open a dialog when you call <code>show</code>.</p>
+      <pre data-title="Dialog template"><code data-lang="html">&lt;native-open-file id="open" /&gt;</code></pre>
+      <p>To ask once at startup, put this code after creating <code>app</code> and before <code>app.run()</code>. Closing the dialog without choosing a file returns <code>None</code>.</p>
+      <pre data-title="Inside main"><code data-lang="rust">if let Some(path) = app.open.show(&amp;app.window, "Open")? {
+    println!("Selected {}", path.display());
+}</code></pre>
+      <p>Read about <a href="../ui/index.html#dialogs">dialogs and cancellation</a> or check the <a href="../ui/index.html#components/open-file">OpenFile example</a> for a button-driven version.</p>
+    </article>
+
+    <article id="cli">
+      <h1>Command line</h1>
+      <p class="lead">Check a template and inspect the Rust it produces before building a desktop app. The converter runs independently of KGN UI.</p>
+      <h2 id="convert-file">Convert the contact example</h2>
+      <p>Save the <a href="#run-contact">contact form and stylesheet</a> in <code>contact/ui</code> beside the Forge project. Open a terminal in <code>kgn-forge-html</code>. Everything after <code>--</code> goes to the converter.</p>
+      <pre data-title="Terminal"><code data-lang="shell">cargo run -- ../contact/ui/index.html --target linux --strict --output target/view.rs</code></pre>
+      <p>Open <code>target/view.rs</code> and find <code>pub struct AppUi</code>. Its fields include <code>name</code>, <code>save</code> and <code>status</code>. The terminal also shows the required features.</p>
+      <pre data-title="Expected feature list"><code>native-ui features: button, label, text-box, window</code></pre>
+      <p><code>--target linux</code> chooses the converter’s platform rules. To build and run a Linux app, you still need the appropriate Rust target and <a href="../ui/index.html#platforms/platforms-linux">native dependencies</a>.</p>
+      <h2 id="cargo-features">Update Cargo features</h2>
+      <p>Copy the names after <code>native-ui features</code> into the existing <code>native-ui</code> dependency. Keep any features used by your own Rust code. Run <code>cargo check</code> from the app folder.</p>
+      <pre data-title="Contact app · Cargo.toml"><code data-lang="toml">[dependencies.native-ui]
+path = "../kgn-ui"
+default-features = false
+features = ["button", "label", "text-box", "window"]</code></pre>
+      <p>This path starts in <code>contact</code>. Cargo reads features before running <code>build.rs</code>. Update them whenever you add a control.</p>
+      <h2 id="flags">Options</h2>
+      <table>
+        <thead><tr><th>Argument</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>input.html</code></td><td>Reads one HTML file and resolves linked local assets.</td></tr>
+          <tr><td><code>--target</code></td><td>Accepts <code>windows</code>, <code>macos</code> or <code>linux</code>. Defaults to the system running the converter.</td></tr>
+          <tr><td><code>--strict</code></td><td>Turns warnings into errors. Structural errors always stop conversion.</td></tr>
+          <tr><td><code>--output path</code> or <code>-o path</code></td><td>Writes Rust to a file, replacing any previous contents. The parent folder must exist. Omit this flag to print Rust to standard output.</td></tr>
+          <tr><td><code>--help</code> or <code>-h</code></td><td>Prints usage.</td></tr>
+        </tbody>
+      </table>
+      <p>Diagnostics and the feature list go to standard error. Failed conversions exit with status 1. See <a href="#help">common fixes</a> for help interpreting a message.</p>
+    </article>
+
+    <article id="api">
+      <h1>Rust API</h1>
+      <p class="lead">Use <code>html_to_native</code> to generate a view during a build or to inspect a template from another Rust program.</p>
+      <h2 id="entry-points">Choose a function</h2>
+      <table>
+        <thead><tr><th>Function</th><th>When to use it</th></tr></thead>
+        <tbody>
+          <tr><td><code>compile(path)</code></td><td>In <code>build.rs</code>, read the target OS from Cargo, track input files and write <code>OUT_DIR/native_ui.rs</code>. Warnings are allowed.</td></tr>
+          <tr><td><code>compile_with_mode(path, mode)</code></td><td>Use the same build process with an explicit warning policy.</td></tr>
+          <tr><td><code>convert_file(path, target, mode)</code></td><td>Read local HTML, linked stylesheets and BMP paths outside a build script. The caller decides where to write Rust.</td></tr>
+          <tr><td><code>convert(html, css, target, mode)</code></td><td>Convert strings in memory. No files are loaded.</td></tr>
+          <tr><td><code>convert_with_stylesheets(html, css, external, target, mode)</code></td><td>Pass a <code>&amp;BTreeMap&lt;String, String&gt;</code> keyed by stylesheet href. Forge processes embedded and linked sheets in document order, then adds the separate CSS string.</td></tr>
+        </tbody>
+      </table>
+      <p>The three file-based functions are available on native targets. For a strict build, use this version of the <a href="#build-script">build script</a>.</p>
+      <pre data-title="build.rs"><code data-lang="rust">use html_to_native::{compile_with_mode, CompileError, Mode};
+
+fn main() -&gt; Result&lt;(), CompileError&gt; {
+    compile_with_mode("ui/index.html", Mode::Strict)?;
+    Ok(())
+}</code></pre>
+      <p><code>compile</code> writes the same filename each time. To build several templates in one crate, call <code>convert_file</code> for each, write each <code>rust</code> string to a different file in <code>OUT_DIR</code> and include each file in its own Rust module. Track inputs with <code>cargo:rerun-if-changed</code>.</p>
+      <h2 id="memory">Inspect a string</h2>
+      <p>For a separate command-line tool next to Forge, add <code>html-to-native = { path = "../kgn-forge-html" }</code> under <code>[dependencies]</code> in its manifest. This program prints the feature list and generated code.</p>
+      <pre data-title="src/main.rs"><code data-lang="rust">use html_to_native::{convert, CompileError, Mode, Target};
+
+fn main() -&gt; Result&lt;(), CompileError&gt; {
+    let html = r#"&lt;button id="save"&gt;Save&lt;/button&gt;"#;
+    let css = "button { width: 120px; }";
+    let view = convert(html, css, Target::Windows, Mode::Strict)?;
+    println!("{:?}", view.features);
+    println!("{}", view.rust);
+    Ok(())
+}</code></pre>
+      <p>Expect <code>["button", "window"]</code>. Choose <code>Target::Windows</code>, <code>Target::MacOs</code> or <code>Target::Linux</code>. With <code>Mode::Permissive</code>, unsupported declarations can produce warnings while conversion continues.</p>
+      <h2 id="linked-css">Supply stylesheets from memory</h2>
+      <p>Use <code>convert_with_stylesheets</code> when a template links to CSS that lives in memory. Match the map key to the trimmed <code>href</code>. This example checks the final width after applying a second rule.</p>
+      <pre data-title="src/main.rs"><code data-lang="rust">use html_to_native::{convert_with_stylesheets, CompileError, Length, Mode, Target};
+use std::collections::BTreeMap;
+
+fn main() -&gt; Result&lt;(), CompileError&gt; {
+    let html = r#"&lt;link rel="stylesheet" href="theme.css"&gt;
+        &lt;button id="save"&gt;Save&lt;/button&gt;"#;
+    let styles = BTreeMap::from([
+        ("theme.css".to_owned(), "button { width: 90px; }".to_owned()),
+    ]);
+    let view = convert_with_stylesheets(
+        html, "button { width: 120px; }", &amp;styles,
+        Target::Linux, Mode::Strict,
+    )?;
+    assert_eq!(view.root.children[0].style.width, Some(Length::Px(120)));
+    Ok(())
+}</code></pre>
+      <p>A missing map entry produces a warning in permissive mode. Use <a href="#entry-points">convert_file</a> when you want Forge to read CSS from disk.</p>
+
+      <h2 id="output">Read the result</h2>
+      <p>On success you get an <code>Output</code>. On failure, inspect the <code>diagnostics</code> on <code>CompileError</code>. Each <code>Diagnostic</code> tells you the <code>source</code>, <code>line</code>, <code>level</code> and <code>message</code>.</p>
+      <ul>
+        <li><code>root</code> is the window node. Follow <code>children</code> to see each control’s kind, ID, content and resolved style.</li>
+        <li><code>target</code> is the selected desktop platform.</li>
+        <li><code>features</code> lists the distinct Cargo features in sorted order.</li>
+        <li><code>rust</code> contains the generated source, including <code>AppUi</code>.</li>
+        <li><code>diagnostics</code> contains the warnings from a successful conversion. A successful strict conversion has an empty list.</li>
+      </ul>
+      <h2 id="tree">Inspect a control and its style</h2>
+      <p>Find the button in <code>view.root.children[0]</code>. Its <code>Node</code> holds the control type in <code>kind</code>, the Rust field name in <code>id</code> and the source line in <code>line</code>. Read <code>attrs</code> and <code>text</code> for the template values. Read <code>style</code> for the result after applying CSS.</p>
+      <p>Follow <code>children</code> to reach widgets. The <code>data</code> field holds <code>Element</code> values for options, rows and commands inside one widget.</p>
+      <p>A width of <code>120px</code> gives <code>Some(Length::Px(120))</code>. A width of <code>50%</code> gives <code>Some(Length::Percent(50.0))</code>. Automatic sizing gives <code>None</code>. To trace a CSS rule, check the source and line on each <code>Declaration</code> in <code>Element.styles</code>.</p>
+      <h2 id="kind">Look up a control by feature</h2>
+      <pre data-title="Inside main"><code data-lang="rust">use html_to_native::{Kind, Target};
+
+if let Some(kind) = Kind::from_feature("text-box") {
+    println!("{} uses {}", kind.name(), kind.feature());
+    println!("native_ui::{}::{}", kind.folder(), kind.module());
+    for (property, example) in kind.css_properties(Target::Windows) {
+        println!("{property} = {example}");
+    }
+}</code></pre>
+      <p>This prints <code>TextBox</code>, its Cargo feature <code>text-box</code>, the module path <code>native_ui::components::text_box</code> and sample property values. Use <code>Kind::ALL</code> to visit all 42 types.</p>
+      <h2 id="diagnostics">Show a warning in your tool</h2>
+      <p>In <a href="#memory">the string example</a>, replace the statements between the opening brace of <code>main</code> and <code>Ok(())</code>. This version prints any warnings.</p>
+      <pre data-title="Inside main"><code data-lang="rust">let view = convert(
+    "&lt;button&gt;Save&lt;/button&gt;", "button { color: red; }",
+    Target::Windows, Mode::Permissive,
+)?;
+for issue in &amp;view.diagnostics {
+    eprintln!("{}:{} {:?}: {}", issue.source, issue.line, issue.level, issue.message);
+}</code></pre>
+      <p>The first warning points to line 1 of <code>css</code>. Change to <code>Mode::Strict</code> to see the same issue in <code>CompileError.diagnostics</code>. See <a href="#warnings">how to fix it</a>.</p>
+      <p>On failure, <code>eprintln!("{error}")</code> prints all the diagnostics. For individual messages, use <code>issue.level</code> to distinguish <code>Severity::Warning</code> from <code>Severity::Error</code>.</p>
+      <h2 id="rustdoc">Open the full Rust reference</h2>
+      <p>Run this command from the Forge folder. It opens the local reference for <code>html_to_native</code>, with function signatures, struct fields and examples.</p>
+      <pre data-title="Terminal"><code data-lang="shell">cargo doc --no-deps --lib --open</code></pre>
+      <p>Start with <a href="#output">Output</a> to explore the Forge data types. The <a href="../ui/index.html#api">KGN UI Rust API</a> covers methods on the generated controls.</p>
+    </article>
+
+    <article id="wasm">
+      <h1>WebAssembly</h1>
+      <p class="lead">Use Forge in a JavaScript tool to check a template or generate Rust in memory. The result includes the control tree, feature names and diagnostics.</p>
+      <h2 id="wasm-build">Build the converter</h2>
+      <p>From the Forge folder, install the Rust target once and build the library. The generated file goes in <code>target/wasm32-unknown-unknown/release/</code>.</p>
+      <pre data-title="Terminal"><code data-lang="shell">rustup target add wasm32-unknown-unknown
+cargo build --locked --release --lib --target wasm32-unknown-unknown</code></pre>
+      <h2 id="wasm-example">Convert a button with Node.js</h2>
+      <p>Create <code>inspect.cjs</code> next to Forge’s <code>Cargo.toml</code>. This example uses Node’s built-in WebAssembly support and the local file you just built.</p>
+      <pre data-title="inspect.cjs"><code data-lang="javascript">const fs = require('node:fs');
+const file = 'target/wasm32-unknown-unknown/release/html_to_native.wasm';
+const wasm = new WebAssembly.Module(fs.readFileSync(file));
+const forge = new WebAssembly.Instance(wasm).exports;
+
+function read(length) {
+  const bytes = new Uint8Array(forge.memory.buffer, forge.output_ptr(), length);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+const input = {
+  html: '&lt;button id="save"&gt;Save&lt;/button&gt;',
+  css: 'button { width: 120px; }',
+  target: 'windows',
+  strict: true
+};
+const bytes = new TextEncoder().encode(JSON.stringify(input));
+const address = forge.reserve(bytes.length);
+new Uint8Array(forge.memory.buffer, address, bytes.length).set(bytes);
+const result = read(forge.process());
+if (result.rust === undefined) {
+  console.error(result.diagnostics);
+  process.exitCode = 1;
+} else {
+  console.log(result.features.join(', '));
+}</code></pre>
+      <pre data-title="Terminal"><code data-lang="shell">node inspect.cjs</code></pre>
+      <p>Expect <code>button, window</code>. To see a diagnostic, try <code>button { color: red; }</code>. Change <code>strict</code> to <code>false</code> to inspect a successful result with a warning in <code>result.diagnostics</code>.</p>
+      <h2 id="wasm-buffer">Read the shared buffer</h2>
+      <p>Each conversion reuses the same buffer. Its location can change as memory grows. Create a fresh view after each call.</p>
+      <ol>
+        <li>Encode the four input fields as UTF-8 JSON. Set <code>target</code> to <code>windows</code>, <code>macos</code> or <code>linux</code>. Supply styles in <code>css</code> or a <code>&lt;style&gt;</code> block.</li>
+        <li>Call <code>reserve</code> with the number of bytes, then copy the bytes into memory at the returned address.</li>
+        <li><code>process()</code> replaces the input with JSON and returns its byte length. Read those bytes at <code>output_ptr()</code> before calling the compiler again. The result is a serialized <a href="#output">Output or CompileError</a>.</li>
+      </ol>
+      <p>Use <code>read(forge.capabilities())</code> for the <a href="#support">CSS table</a>. Each control name maps to three lists of property names and sample values, ordered by Windows, macOS and Linux.</p>
+    </article>
+
+    <article id="help">
+      <h1>Troubleshooting</h1>
+      <p class="lead">Start with the first diagnostic. It points to the source and line number. Fix that line in the template or stylesheet and run the build again.</p>
+      <h2 id="warnings">Warning or error?</h2>
+      <p>In permissive mode, Forge can ignore an unsupported style and still generate Rust. Strict mode turns warnings into errors. A duplicate ID or an invalid layout stops both modes.</p>
+      <pre data-title="Command line warning on Windows"><code>style.css:1 Warning: Unsupported color: red for Button on Windows</code></pre>
+      <p>Here, remove <code>color: red</code> from the button rule. Check the <a href="#support">CSS support table</a> for styles you can apply to this control.</p>
+      <p>Use the <a href="#convert-file">command line</a> to check your template with <code>--strict</code>. Replace the example path and choose the OS for your app.</p>
+      <h2 id="limits-input">Check input limits</h2>
+      <p>Keep HTML within 4 MiB, 50,000 elements, 128 nesting levels and 256 attributes per element. Each stylesheet can hold 1 MiB of CSS. The combined limit is 10,000 CSS rules.</p>
+      <h2 id="common-fixes">Common fixes</h2>
+      <details><summary>Cargo cannot find native_ui.rs or OUT_DIR</summary>
+        <p>Put <a href="#build-script">build.rs</a> next to your app’s <code>Cargo.toml</code> and add Forge under <code>[build-dependencies]</code>. Check the first build error. A successful build writes <code>native_ui.rs</code> to Cargo’s output folder. Use the <a href="#handler">include! line</a> in the same crate.</p>
+      </details>
+      <details><summary>The compiler reports an invalid date, range or selection</summary>
+        <p>Check the calendar date, compare <code>value</code> with the two integer limits and count choices from zero. For a table, skip the header. See <a href="#ranges">starting values</a> and <a href="#selection">selection rules</a>.</p>
+      </details>
+      <details><summary>A widget overlaps its neighbors</summary>
+        <p>Check the matching rules for <code>left</code> and <code>top</code>. Remove both or set <code>position: static</code> for a child that should share the row. See <a href="#sizing">sizing on resize</a>.</p>
+      </details>
+      <details open><summary>Cargo cannot find a library</summary>
+        <p>Check the paths in the app’s <code>Cargo.toml</code>. Resolve each path from the folder containing that file. In the walkthrough, <code>hello-forge</code>, <code>kgn-ui</code> and <code>kgn-forge-html</code> are siblings.</p>
+      </details>
+      <details><summary>Rust cannot find a control or a field</summary>
+        <p>Compare the features printed by the <a href="#convert-file">command-line converter</a> with those in <code>Cargo.toml</code>. Add missing features to the existing dependency. Check spelling, case and the change from hyphens to underscores. Remove <code>hidden</code> or <code>display: none</code> if you need the field.</p>
+      </details>
+      <details><summary>Duplicate field or invalid Rust ID</summary>
+        <p>Use unique IDs after replacing hyphens with underscores. Give <code>save-now</code> and <code>save_now</code> different names. Avoid leading digits, double underscores, Rust keywords and names reserved by Forge. See <a href="#fields">ID rules</a>.</p>
+      </details>
+      <details><summary>A stylesheet or image is missing</summary>
+        <p>Keep the asset under the template’s folder. Check the filename and capitalization. Use a local BMP for images. Use <a href="#convert-file">file conversion</a> to load linked stylesheets.</p>
+      </details>
+      <details><summary>A split, tab or scroll view rejects its children</summary>
+        <p>Give a populated split two panes. Use individual widgets for tab pages and a single content widget for a scroll view. Check the <a href="#split">working split example</a>.</p>
+      </details>
+      <details><summary>The window opens but the button does nothing</summary>
+        <p>Remove any HTML <code>onclick</code>. Register the Rust handler before <code>app.run()</code>, then check the terminal for errors. See the <a href="#handler">working handler</a>.</p>
+      </details>
+      <details><summary>The control catalog is empty or a KGN UI link won’t open</summary>
+        <p>Enable JavaScript in your browser. When viewing the docs offline, keep <code>forge/index.html</code> with its <code>guide</code> folder and keep <code>ui</code> beside <code>forge</code>.</p>
+      </details>
+      <p>For build tools, native libraries or errors after the window opens, see <a href="../ui/index.html#platforms">platform setup</a> and <a href="../ui/index.html#troubleshooting">KGN UI troubleshooting</a>.</p>
+    </article>
+    <nav id="pager" aria-label="Adjacent chapters"></nav>
+  </main>
+</div>
+<dialog id="search" aria-label="Search the guide">
+  <div class="search-bar">
+    <svg aria-hidden="true"><use href="#i-search"/></svg>
+    <input type="search" id="query" placeholder="Search chapters, examples and controls" aria-label="Search documentation" autocomplete="off" autofocus>
+    <button id="close-search" aria-label="Close search">Esc</button>
+  </div>
+  <nav id="hits" aria-label="Search results"></nav>
+</dialog>
+</body>
+</html>

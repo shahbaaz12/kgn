@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><title>KGN Studio — Twin blades</title>
+<defs>
+<linearGradient id="blade3-0" gradientUnits="userSpaceOnUse" x1="12" y1="65" x2="95" y2="14"><stop offset="0%" stop-color="#DB94FE"/><stop offset="50%" stop-color="#CE7CFC"/><stop offset="100%" stop-color="#C86CFF"/></linearGradient>
+<linearGradient id="blade3-1" gradientUnits="userSpaceOnUse" x1="100" y1="65" x2="68" y2="107"><stop offset="0%" stop-color="#B156F5"/><stop offset="50%" stop-color="#BF68F9"/><stop offset="100%" stop-color="#D48DFF"/></linearGradient>
+<linearGradient id="blade3-2" gradientUnits="userSpaceOnUse" x1="18" y1="110" x2="57" y2="94"><stop offset="0%" stop-color="#741BCA"/><stop offset="50%" stop-color="#7A25CD"/><stop offset="100%" stop-color="#7422BC"/></linearGradient>
+<linearGradient id="blade3-3" gradientUnits="userSpaceOnUse" x1="10" y1="68" x2="70" y2="62"><stop offset="0%" stop-color="#B753F6"/><stop offset="50%" stop-color="#9237DD"/><stop offset="100%" stop-color="#6B0CC4"/></linearGradient>
+<linearGradient id="blade3-4" gradientUnits="userSpaceOnUse" x1="42" y1="79" x2="106" y2="52"><stop offset="0%" stop-color="#7C18D0"/><stop offset="25%" stop-color="#530E9B"/><stop offset="50%" stop-color="#4C0E94"/><stop offset="75%" stop-color="#6919BA"/><stop offset="100%" stop-color="#8924D8"/></linearGradient>
+<linearGradient id="blade3-5" gradientUnits="userSpaceOnUse" x1="76" y1="98" x2="58" y2="107"><stop offset="0%" stop-color="#D791FF" stop-opacity="0.015"/><stop offset="100%" stop-color="#F7CAFF" stop-opacity="0.85"/></linearGradient>
+</defs>
+<path fill="url(#blade3-0)" d="M8.4 76.7C21.4 36.8 49.3 26.2 103.65 15.75Q89.55 24.25 74.1 44.6L68 59L27 71Z"/>
+<path fill="url(#blade3-1)" d="M105.95 64.55C98.7 90.5 95.85 106.9 57.6 100L39 95L60 69L94 62Z"/>
+<path fill="url(#blade3-2)" d="M18.9 111.85Q31.9 104 42.3 83.0L62 73L66.0 96.5Q61.7 98.35 57.6 100Q36.1 108.65 18.9 111.85Z"/>
+<path fill="url(#blade3-3)" d="M8.4 76.7C22.5 58.6 50.4 46.55 74.1 44.6Q95 40.4 119.85 44.9Q109 53.4 105.95 64.55C96 79 81.5 88.9 66.0 96.5C58.1 93.1 49.2 86.9 42.3 83.0Q21 76.3 8.4 76.7Z"/>
+<path fill="url(#blade3-4)" d="M42.3 83.0C51.5 65.4 60.21 60.11 74.1 44.6Q95 40.4 119.85 44.9Q109 53.4 105.95 64.55C96 79 81.5 88.9 66.0 96.5C58.1 93.1 49.2 86.9 42.3 83.0Z"/>
+<path fill="#fff" d="M49.68 54.67Q49.45 53.64 50.65 54.03L79.61 70.81Q80.85 71.5 79.37 71.96L69.7 74.95L76.11 85.08L70.01 88.25L63.43 77.72L56.19 85.02Q55.05 86.19 54.88 84.65Z"/></svg>

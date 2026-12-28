@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'">
+  <title>KGN Studio · Designer</title>
+  <link rel="icon" type="image/svg+xml" href="guide/kgn-studio.svg">
+  <link rel="stylesheet" href="guide/style.css">
+  <link rel="stylesheet" href="guide/preview.css">
+  <script defer src="guide/compiler.js"></script>
+  <script defer src="guide/components.js"></script>
+  <script defer src="guide/preview.js"></script>
+  <link rel="stylesheet" href="guide/library.css">
+  <link rel="stylesheet" href="guide/resize.css">
+  <script defer src="guide/history.js"></script>
+  <script defer src="guide/insert.js"></script>
+  <script defer src="guide/editor.js"></script>
+  <script defer src="guide/library.js"></script>
+  <script defer src="guide/drop.js"></script>
+  <script defer src="guide/window-source.js"></script>
+  <script defer src="guide/split-source.js"></script>
+  <script defer src="guide/structure.js"></script>
+  <script defer src="guide/style-source.js"></script>
+  <script defer src="guide/layer-source.js"></script>
+  <script defer src="guide/patterns.js"></script>
+  <script defer src="guide/viewport.js"></script>
+  <script defer src="guide/split.js"></script>
+  <script defer src="guide/resize.js"></script>
+  <script defer src="guide/inspector.js"></script>
+  <script defer src="guide/layouts.js"></script>
+  <script defer src="guide/designer.js"></script>
+  <script defer src="guide/app.js"></script>
+  <link rel="stylesheet" href="../assets/products.css">
+  <script defer src="../assets/products.js"></script>
+</head>
+<body class="design">
+<header>
+  <details class="kgn-menu">
+      <summary aria-label="KGN Studio · Switch products"><h1><img class="logo" src="guide/kgn-studio.svg" alt="" width="38" height="38">KGN Studio</h1><span aria-hidden="true" class="kgn-chevron"></span></summary>
+      <div>
+        <a href="../index.html"><img src="../assets/kgn.svg" alt="" width="30" height="30">KGN home</a>
+        <a href="../ui/index.html"><img src="../ui/guide/kgn-ui.svg" alt="" width="30" height="30">KGN UI</a>
+        <a href="../forge/index.html"><img src="../forge/guide/kgn-forge.svg" alt="" width="30" height="30">KGN Forge HTML</a>
+        <a href="../studio/index.html" aria-current="page"><img src="../studio/guide/kgn-studio.svg" alt="" width="30" height="30">KGN Studio</a>
+        <a href="../licenses/index.html">Licenses</a>
+      </div>
+    </details>
+  <div class="project"><h2>My App</h2><span id="save-state"></span></div>
+  <div class="history">
+    <button id="undo" data-icon="undo" aria-label="Undo" title="Undo (Ctrl+Z)" disabled></button>
+    <button id="redo" data-icon="redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" disabled></button>
+  </div>
+  <div class="modes" role="group" aria-label="Canvas mode">
+    <button data-mode="design" aria-pressed="true" data-icon="design">Design</button>
+    <button data-mode="preview" aria-pressed="false" data-icon="preview">Preview</button>
+  </div>
+  <div class="actions">
+    <button id="new-app" data-icon="plus" aria-label="New blank app" title="New blank app"><span>New blank app</span></button>
+    <button id="help" data-icon="book" aria-label="Quick start" title="Quick start"><span>Quick start</span></button>
+    <button id="save-project" class="primary" data-icon="download" aria-keyshortcuts="Control+S Meta+S" title="Download project (Ctrl/Cmd+S)">Save project</button>
+    <input id="project-file" type="file" accept=".json,application/json" hidden aria-label="Open project file">
+    <div class="export">
+      <button id="export" aria-controls="downloads" aria-expanded="false">File <span aria-hidden="true">▾</span></button>
+      <div id="downloads" aria-label="Project actions" hidden>
+        <button id="open-project">Open project…</button>
+        <button id="recover-draft" hidden>Recover previous draft…</button>
+        <p class="menu-label">Export source</p>
+        <button data-file="html">HTML<span>index.html</span></button>
+        <button data-file="css">CSS<span>style.css</span></button>
+        <button data-file="rust">Rust<span>native_ui.rs</span></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main data-open="library">
+  <div class="panes" role="group" aria-label="Workspace panels">
+    <button data-pane="library" aria-pressed="true" aria-controls="components">Components</button>
+    <button data-pane="layers" aria-pressed="false" aria-controls="layers">Layers</button>
+    <button data-pane="properties" aria-pressed="false" aria-controls="inspector">Properties</button>
+  </div>
+  <aside id="components" aria-label="Component library">
+    <div class="categories" role="group" aria-label="Library">
+      <button data-library="layouts" aria-pressed="false">Layouts</button>
+      <button data-library="components" aria-pressed="true">Components</button>
+    </div>
+    <section id="patterns" hidden>
+      <div id="pattern-list"></div>
+      <p id="destination"></p>
+      <button id="add-pattern" class="primary" data-icon="plus" disabled>Insert layout</button>
+    </section>
+    <section id="library">
+      <label class="search" data-icon="search"><input type="search" id="search" placeholder="Find a component" autocomplete="off" aria-label="Find a component"><span id="total">42</span><kbd>/</kbd></label>
+      <nav aria-label="Components" id="catalog"></nav>
+    </section>
+    <section id="example" hidden aria-label="Component details">
+      <div class="example-nav">
+        <button id="library-back" data-icon="back">Components</button>
+        <button id="previous" aria-label="Previous component" data-icon="left"></button>
+        <button id="next" aria-label="Next component" data-icon="right"></button>
+      </div>
+      <div class="example-body">
+        <h2 id="name"></h2>
+        <p id="note"></p>
+        <div id="example-preview" aria-label="Component preview"></div>
+        <div class="example-file"><h3>HTML</h3><button data-copy="example-html">Copy HTML</button></div>
+        <pre id="example-html" tabindex="0"></pre>
+        <section id="sample-styles">
+          <div class="example-file"><h3>CSS</h3><button data-copy="example-css">Copy CSS</button></div>
+          <pre id="example-css" tabindex="0"></pre>
+        </section>
+        <button id="support" disabled data-icon="table">Supported CSS</button>
+        <h3>Using it in Rust</h3><pre id="snippet" tabindex="0"></pre>
+      </div>
+      <div class="add-component">
+        <button id="insert" class="primary" data-icon="plus" draggable="true" disabled>Insert into app</button>
+        <small id="insert-hint">Drag to the preview or insert at the HTML cursor.</small>
+      </div>
+    </section>
+  </aside>
+  <section id="layers" aria-label="Layers">
+    <h2 data-icon="layers">Layers</h2>
+    <div id="tree"></div>
+  </section>
+  <section class="result" aria-label="My App workspace">
+    <div class="preview-bar">
+      <button id="select-window" data-icon="monitor" aria-label="Select window"><span>Window</span><strong id="dimensions"></strong></button>
+      <div class="view-tools" role="group" aria-label="Canvas view">
+        <button id="pan" aria-pressed="false" data-icon="pan" title="Pan canvas (hold Space and drag)" aria-label="Pan canvas"></button>
+        <button id="zoom-out" data-icon="minus" title="Zoom out" aria-label="Zoom out"></button>
+        <select id="zoom" aria-label="Canvas zoom">
+          <option value="fit" disabled>Fit</option>
+          <option value="25">25%</option><option value="50">50%</option><option value="75">75%</option><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option><option value="175">175%</option><option value="200">200%</option>
+        </select>
+        <button id="zoom-in" data-icon="plus" title="Zoom in" aria-label="Zoom in"></button>
+        <button id="actual" title="Actual size">100%</button>
+        <button id="fit" data-icon="fit" aria-pressed="true" title="Fit window to canvas">Fit</button>
+      </div>
+    </div>
+    <div class="canvas">
+      <div id="stage" tabindex="0" role="region" aria-label="App preview" aria-describedby="drop-hint"></div>
+      <button id="stale" hidden>Preview out of date · See diagnostics</button>
+    </div>
+    <div class="preview-footer">
+      <div class="systems" role="group" aria-label="Target platform">
+        <button data-os="windows" aria-pressed="true"><svg viewBox="0 0 18 18"><path d="M1 2.8 7.6 2v6.3H1zm8-.9L17 1v7.3H9zM1 9.7h6.6V16L1 15.2zm8 0h8V17l-8-.9z"/></svg>Windows</button>
+        <button data-os="macos" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M15.9 10.4c0-1.7 1-2.9 2-3.5-1.1-1.6-2.5-2-3.6-2-1.8 0-2.7.9-3.8.9-.9 0-2.2-.9-3.7-.8-2.7 0-4.9 2.5-4.9 6 0 2.9 2.9 8.3 5.2 8.3 1.1 0 1.7-.8 3.4-.8s2.4.8 3.6.8c1.8 0 3.5-3 4.3-5.1-1.5-.7-2.5-2.1-2.5-3.8zM14.4.5c.1 2.2-1.8 4.4-4.1 4.3-.2-2 1.7-4.2 4.1-4.3z"/></svg>macOS</button>
+        <button data-os="linux" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M10 1C5 1 7 6 5 9c-2 3-3 5-2 7l-1 1c-1 2 3 2 6 1h4c3 1 7 1 6-1l-1-1c1-2 0-4-2-7-2-3 0-8-5-8zm0 6c3 0 4 6 4 7s-2 3-4 3-4-2-4-3 1-7 4-7z"/><circle fill="white" cx="8.5" cy="5.4" r=".8"/><circle fill="white" cx="11.5" cy="5.4" r=".8"/></svg>Linux</button>
+      </div>
+      <p id="drop-hint">Drag a component onto the canvas</p>
+    </div>
+  </section>
+  <section id="inspector" aria-label="Properties">
+    <h2 data-icon="sliders">Properties</h2>
+    <div class="selection"><h3 id="kind" tabindex="-1">Window</h3><code id="identifier"></code></div>
+    <button id="parent-layer" data-icon="back" hidden></button>
+    <p id="property-error" role="alert" hidden></p>
+    <fieldset id="window-fields" disabled>
+      <label>Title<input type="text" id="window-title" autocomplete="off"></label>
+      <label>Window size<select id="window-preset">
+        <option value="custom">Custom</option>
+        <option value="800x600">800 × 600</option>
+        <option value="1280x720">1280 × 720</option>
+        <option value="1440x900">1440 × 900</option>
+      </select></label>
+      <div class="pair">
+        <label>Width<span class="unit"><input type="number" id="window-width" min="1" max="32767" step="1" inputmode="numeric" required aria-describedby="default-width"><span>px</span></span><small id="default-width"></small></label>
+        <label>Height<span class="unit"><input type="number" id="window-height" min="1" max="32767" step="1" inputmode="numeric" required aria-describedby="default-height"><span>px</span></span><small id="default-height"></small></label>
+      </div>
+    </fieldset>
+    <fieldset id="properties-fields"></fieldset>
+    <details id="layer-tools" hidden>
+      <summary>Layer actions</summary>
+      <div class="pair">
+        <button id="move-up">Move up</button>
+        <button id="move-down">Move down</button>
+        <button id="duplicate">Duplicate</button>
+        <button id="remove">Delete</button>
+      </div>
+      <label>Move to<select id="move-target"></select></label>
+      <button id="reparent">Move into parent</button>
+      <label>Wrap through<select id="wrap-through"></select></label>
+      <div class="pair">
+        <button id="wrap-row">Wrap in row</button>
+        <button id="wrap-column">Wrap in column</button>
+      </div>
+      <button id="wrap-split" title="Create two resizable panes from this layer and the next">Split with next layer</button>
+    </details>
+    <div class="source-links">
+      <button id="go-html" data-icon="code">View HTML</button>
+      <button id="go-css">View CSS</button>
+    </div>
+  </section>
+  <section class="source" aria-label="Source and compiler output">
+    <div class="tabs">
+      <div class="files" role="group" aria-label="Source and output">
+        <button data-tab="html" aria-controls="html-pane" aria-pressed="true"><b class="html-icon">&lt;/&gt;</b>HTML</button>
+        <button data-tab="css" aria-controls="css-pane" aria-pressed="false"><b class="css-icon">{ }</b>CSS</button>
+        <button data-tab="rust" aria-controls="rust" aria-pressed="false"><span>Generated </span>Rust</button>
+        <button data-tab="issues" aria-controls="issues" aria-pressed="false">Diagnostics <span id="count">0</span></button>
+      </div>
+      <div class="options">
+        <label title="Treat every compiler warning as an error"><input type="checkbox" id="strict">Strict mode</label>
+        <button id="status" aria-live="polite">Loading compiler…</button>
+      </div>
+      <div class="file-tools">
+        <button data-copy="html">Copy</button><button data-copy="css" hidden>Copy</button><button data-copy="rust" hidden>Copy</button>
+        <button id="expand" data-icon="expand" title="Expand editor" aria-label="Expand editor"></button>
+        <button id="fold" data-icon="down" aria-label="Collapse editors" title="Collapse editors" aria-expanded="true" aria-controls="output"></button>
+      </div>
+    </div>
+    <div id="output">
+    <div class="editor" id="html-pane"><pre class="numbers" aria-hidden="true"></pre><pre class="paint" aria-hidden="true"></pre><textarea id="html" aria-label="HTML source" autocomplete="off" autocapitalize="off" spellcheck="false" wrap="off" placeholder="Paste HTML or add a component"></textarea></div>
+    <div class="editor" id="css-pane" hidden><pre class="numbers" aria-hidden="true"></pre><pre class="paint" aria-hidden="true"></pre><textarea id="css" aria-label="CSS source" autocomplete="off" autocapitalize="off" spellcheck="false" wrap="off" placeholder="Add CSS here"></textarea></div>
+      <pre id="rust" tabindex="0" hidden></pre>
+      <div id="issues" tabindex="0" hidden></div>
+    </div>
+  </section>
+</main>
+<div id="drop-mark" hidden></div>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<dialog id="confirm-action" aria-labelledby="question-title">
+  <form method="dialog">
+    <h2 id="question-title"></h2>
+    <p id="question-body"></p>
+    <div class="confirm"><button value="cancel" autofocus>Cancel</button><button class="primary" id="accept-action" value="accept">Continue</button></div>
+  </form>
+</dialog>
+<dialog id="blank" aria-labelledby="blank-title">
+  <form method="dialog">
+    <h2 id="blank-title">Start a blank app?</h2>
+    <p>This clears your HTML and CSS. You can undo this change until you close or reload Studio.</p>
+    <div class="confirm"><button value="cancel" autofocus>Cancel</button><button class="primary" id="confirm-new" value="blank">New blank app</button></div>
+  </form>
+</dialog>
+<dialog id="properties" aria-labelledby="support-title">
+  <form method="dialog"><h2 id="support-title">CSS support</h2><button data-icon="close" aria-label="Close"></button></form>
+  <p id="css-note"></p>
+  <table><thead><tr><th>Property</th><th>Windows</th><th>macOS</th><th>Linux</th></tr></thead><tbody id="matrix"></tbody></table>
+  <p>These properties apply directly to the component. Fonts on containers can also pass through to child controls. For unavailable properties, the compiler reports a warning or a strict mode error.</p>
+</dialog>
+<dialog id="quick" aria-label="Quick start">
+  <form method="dialog"><h2>Build a native window</h2><button data-icon="close" aria-label="Close"></button></form>
+  <p>Choose <strong>Layouts → Column → Insert Column</strong>. Select the column in <strong>Layers</strong>, then open <strong>Components</strong>, search for a control and choose the insert button. Select the control in <strong>Design</strong> to edit its properties. Switch to <strong>Preview</strong> to try it.</p>
+  <p>Studio autosaves one draft when browser storage is available. <strong>Save project</strong> (Ctrl/Cmd+S) downloads your HTML and CSS together as JSON. Use <strong>File → Open project</strong> to reopen the file. Use <strong>File → Recover previous draft</strong> when Studio finds an older draft.</p>
+  <h3>Export for Cargo</h3>
+  <p>Under <strong>File → Export source</strong>, save <code>ui/index.html</code> and <code>ui/style.css</code>. If the CSS editor contains styles, add this line before the window in the exported HTML. Studio reads the CSS editor directly.</p>
+  <pre>&lt;link rel="stylesheet" href="style.css"&gt;</pre>
+  <h3>Cargo.toml</h3>
+  <p>Run <code>cargo new --bin my-app</code> beside <code>kgn-ui</code> and <code>kgn-forge-html</code>. Merge these entries into <code>my-app/Cargo.toml</code>. Studio updates the features as you edit.</p>
+  <pre id="cargo"></pre>
+  <h3>build.rs</h3><pre>fn main() {
+    html_to_native::compile("ui/index.html").unwrap();
+}</pre>
+  <h3>src/main.rs</h3><pre>include!(concat!(env!("OUT_DIR"), "/native_ui.rs"));
+
+fn main() -> native_ui::Result&lt;()&gt; {
+    let app = AppUi::new()?;
+    app.run()
+}</pre>
+  <p>Register event handlers on the generated fields before calling <code>run</code>. <strong>Strict mode</strong> turns warnings into errors in the editor.</p>
+  <p>Studio compiles HTML and CSS locally into Rust. Run the native app on your target OS to check control sizes, appearance and callbacks.</p>
+  <footer>
+    <a target="_blank" rel="noopener noreferrer" href="help.html">Studio guide</a> ·
+    <a target="_blank" rel="noopener noreferrer" href="help.html#components">All components</a> ·
+    <a target="_blank" rel="noopener noreferrer" href="help.html#build">Native build</a> ·
+    <a target="_blank" rel="noopener noreferrer" href="help.html#syntax">Syntax and limits</a> ·
+    <a target="_blank" rel="noopener noreferrer" href="../licenses/index.html">Licenses</a>
+  </footer>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,32 @@
+/* Product switcher in the shared site header. */
+.kgn-menu {position:relative;flex:none;z-index:25;color:inherit;line-height:1.35}
+.kgn-menu summary {cursor:pointer;list-style:none;display:flex;align-items:center}
+.kgn-menu summary::-webkit-details-marker {display:none}
+.kgn-menu .kgn-chevron {width:8px;height:8px;display:inline-block;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:translateY(-2px) rotate(45deg);margin:0 3px 0 1px;opacity:.8}
+.kgn-menu[open] .kgn-chevron {transform:translateY(2px) rotate(225deg)}
+.kgn-menu summary:hover {color:var(--blue,var(--ink))}
+.kgn-menu>div {position:absolute;top:calc(100% + 7px);left:4px;width:min(241px,calc(100vw - 64px));border:1px solid #cedbd5;background:white;color:#17332c;padding:6px;border-radius:12px;box-shadow:0 14px 32px #142e2824;font:600 15px/1.35 "Segoe UI",system-ui,sans-serif}
+.kgn-menu>div a {display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;padding:9px 12px;border-radius:6px;min-height:44px}
+.kgn-menu>div a:first-child {margin-bottom:4px;border-bottom:1px solid #dee8e3;border-radius:0}
+.kgn-menu>div a:hover,.kgn-menu>div a:focus-visible {background:#e9f5ef;color:#006644}
+.kgn-menu>div a[aria-current] {background:#eff3f6}
+.kgn-menu>div img {width:30px;height:30px;flex:none}
+.kgn-menu>div a:last-child {padding-left:54px;font-size:14px}
+[data-theme=dark] .kgn-menu>div {background:#192538;color:#ecf3fa;border-color:#374d61}
+[data-theme=dark] .kgn-menu>div a:is(:hover,:focus-visible,[aria-current]) {background:#294365;color:white}
+.design .kgn-menu h1 {padding:0;gap:8px}
+.design .kgn-menu summary {padding:0 16px;gap:10px}
+@media(max-width:960px) {
+  .design .kgn-menu summary {padding:0;gap:6px}
+  .design .kgn-menu h1 {gap:4px}
+}
+@media(max-width:490px) {
+  .top .kgn-menu summary.brand {font-size:16px;gap:5px}
+  .top .kgn-menu summary.brand img {width:28px;height:28px}
+  .book .kgn-menu summary.brand {font-size:16px;gap:5px}
+}
+@media(max-width:349px) {
+  .top .kgn-menu summary.brand {font-size:14px;gap:4px}
+  .top .kgn-menu summary.brand img {width:23px;height:23px}
+  .top .tools button,#open-menu {padding:7px}
+}

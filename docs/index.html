@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Design a native desktop app in KGN Studio, turn HTML and CSS into Rust with KGN Forge HTML, and run it using KGN UI on Windows, macOS and Linux.">
+  <title>KGN · Keep GUIs Native</title>
+  <link rel="icon" href="assets/kgn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/home.css">
+  <script src="assets/home.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></symbol>
+</svg>
+<header class="wrap">
+  <a class="brand" href="index.html" aria-label="KGN home"><img src="assets/kgn.svg" width="46" height="46" alt="">KGN</a>
+  <nav aria-label="Products">
+    <a href="ui/index.html">UI</a>
+    <a href="forge/index.html">Forge HTML</a>
+    <a href="studio/index.html">Studio</a>
+  </nav>
+  <a class="start" href="#build">Get started <svg aria-hidden="true"><use href="#down"/></svg></a>
+</header>
+<main id="main">
+  <section class="hero wrap">
+    <div class="intro">
+      <h1>Keep GUIs<br><em>Native.</em></h1>
+      <p>Build desktop apps in Rust with the controls people know on Windows, macOS and Linux.</p>
+      <div class="actions">
+        <a class="primary" href="studio/index.html">Open Studio <svg aria-hidden="true"><use href="#right"/></svg></a>
+        <a class="plain" href="#build">Build this example <svg aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+    </div>
+    <figure>
+      <div class="landscape" id="landscape" data-platform="windows">
+        <div class="systems" role="group" aria-label="Preview platform">
+          <button type="button" data-os="windows" aria-pressed="true">Windows</button>
+          <button type="button" data-os="macos" aria-pressed="false">macOS</button>
+          <button type="button" data-os="linux" aria-pressed="false">Linux</button>
+        </div>
+        <div class="window">
+          <div class="titlebar">
+            <svg class="peak" viewBox="0 0 24 24" aria-hidden="true"><path d="m1 21 9-17 5 10 3-5 5 12Z" fill="currentColor" stroke="none"/><path d="m7 11 3 2 2-2" stroke="white"/></svg>
+            <span>Trail pack</span>
+            <i aria-hidden="true"><b></b><b></b><b></b></i>
+          </div>
+          <div class="inside">
+            <h2>Day hike</h2>
+            <label><input type="checkbox" checked> Trail map</label>
+            <label><input type="checkbox" checked> Water bottle</label>
+            <label><input type="checkbox"> First aid kit</label>
+            <progress max="3" value="2" aria-label="Items packed"></progress>
+            <div class="counter">
+              <output aria-live="polite">2 of 3 packed</output>
+              <button type="button" id="reset">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption>Interactive browser preview. Change the platform or tick an item.</figcaption>
+    </figure>
+  </section>
+  <section class="wrap products" aria-label="KGN products">
+    <a href="ui/index.html">
+      <img src="ui/guide/kgn-ui.svg" width="48" height="48" alt="">
+      <div><h2>KGN UI <svg aria-hidden="true"><use href="#right"/></svg></h2><p>Explore 42 native controls, layouts and dialogs with Rust examples.</p></div>
+    </a>
+    <a href="forge/index.html">
+      <img src="forge/guide/kgn-forge.svg" width="48" height="48" alt="">
+      <div><h2>KGN Forge HTML <svg aria-hidden="true"><use href="#right"/></svg></h2><p>Turn a window described in HTML and CSS into typed Rust code.</p></div>
+    </a>
+    <a href="studio/index.html">
+      <img src="studio/guide/kgn-studio.svg" width="48" height="48" alt="">
+      <div><h2>KGN Studio <svg aria-hidden="true"><use href="#right"/></svg></h2><p>Arrange controls visually, preview a window and export your project.</p></div>
+    </a>
+  </section>
+  <section class="walkthrough" id="build">
+    <div class="wrap build">
+      <div>
+        <h2>Build Trail pack</h2>
+        <p>Try the layout in Studio or build the complete app on your desktop. The Rust handler updates the progress bar when you check an item.</p>
+        <button class="primary" id="download" type="button"><svg aria-hidden="true"><use href="#upload"/></svg> Save Studio project</button>
+        <p class="hint">In <a href="studio/index.html">Studio</a>, choose <strong>File → Open project</strong> and select the downloaded JSON. It contains the layout and styles. The event handlers live in Rust.</p>
+        <h3>Run the native app</h3>
+        <ol>
+          <li>Install Rust and the <a href="ui/index.html#platforms">tools for your desktop</a>.</li>
+          <li>Place the <code>kgn-ui</code> and <code>kgn-forge-html</code> folders side by side. Create a <code>trail-pack</code> folder next to them.</li>
+          <li>Copy the five files shown here into <code>trail-pack</code>, keeping the <code>ui/</code> and <code>src/</code> subfolders. Run <code>cargo run</code> from <code>trail-pack</code>.</li>
+        </ol>
+      </div>
+      <div class="source">
+        <div class="source-bar">
+          <label for="file">File</label>
+          <select id="file">
+            <option>ui/index.html</option>
+            <option>ui/style.css</option>
+            <option>src/main.rs</option>
+            <option>Cargo.toml</option>
+            <option>build.rs</option>
+          </select>
+          <button id="copy-file" type="button"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
+        </div>
+        <pre tabindex="0" aria-label="Source code"><code id="source-text"></code></pre>
+        <noscript>Enable JavaScript for the interactive example, source viewer and project download.</noscript>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><a class="brand" href="index.html"><img src="assets/kgn.svg" alt="" width="34" height="34">KGN</a>
+  <span>Keep GUIs Native</span><a href="studio/help.html">Studio guide</a><a href="licenses/index.html">Licenses</a>
+</footer>
+</body>
+</html>

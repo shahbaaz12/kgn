@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Design a native desktop app in KGN Studio, turn HTML and CSS into Rust with KGN Forge HTML, and run it using KGN UI on Windows, macOS and Linux.">
-  <title>KGN · Keep GUIs Native</title>
+  <meta name="description" content="Write one HTML and CSS layout, then compile it into native Rust apps for Windows, macOS and Linux. Standard KGN controls run without an embedded browser.">
+  <title>KGN · Keep GUIs Native · Cross-platform Rust apps</title>
   <link rel="icon" href="assets/kgn.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/home.css">
   <script src="assets/home.js" defer></script>
@@ -14,7 +14,6 @@
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
-  <symbol id="upload" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
   <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></symbol>
 </svg>
 <header class="wrap">
@@ -24,16 +23,17 @@
     <a href="forge/index.html">Forge HTML</a>
     <a href="studio/index.html">Studio</a>
   </nav>
-  <a class="start" href="#build">Get started <svg aria-hidden="true"><use href="#down"/></svg></a>
+  <a class="start" href="#tools">Get started <svg aria-hidden="true"><use href="#down"/></svg></a>
 </header>
 <main id="main">
   <section class="hero wrap">
     <div class="intro">
-      <h1>Keep GUIs<br><em>Native.</em></h1>
-      <p>Build desktop apps in Rust with the controls people know on Windows, macOS and Linux.</p>
+      <h1>Write once.<br><em>Run natively.</em></h1>
+      <p class="lead">Design in HTML and CSS. Run in Rust.</p>
+      <p>Share one layout across Windows, macOS and Linux. Build for each desktop to get native controls without an embedded browser.</p>
       <div class="actions">
         <a class="primary" href="studio/index.html">Open Studio <svg aria-hidden="true"><use href="#right"/></svg></a>
-        <a class="plain" href="#build">Build this example <svg aria-hidden="true"><use href="#down"/></svg></a>
+        <a class="plain" href="#build">Try the library <svg aria-hidden="true"><use href="#down"/></svg></a>
       </div>
     </div>
     <figure>
@@ -62,57 +62,152 @@
           </div>
         </div>
       </div>
-      <figcaption>Interactive browser preview. Change the platform or tick an item.</figcaption>
+      <figcaption>Interactive browser preview. <span id="backend" aria-live="polite">The Windows app uses Win32.</span></figcaption>
     </figure>
   </section>
-  <section class="wrap products" aria-label="KGN products">
-    <a href="ui/index.html">
-      <img src="ui/guide/kgn-ui.svg" width="48" height="48" alt="">
-      <div><h2>KGN UI <svg aria-hidden="true"><use href="#right"/></svg></h2><p>Explore 42 native controls, layouts and dialogs with Rust examples.</p></div>
-    </a>
-    <a href="forge/index.html">
-      <img src="forge/guide/kgn-forge.svg" width="48" height="48" alt="">
-      <div><h2>KGN Forge HTML <svg aria-hidden="true"><use href="#right"/></svg></h2><p>Turn a window described in HTML and CSS into typed Rust code.</p></div>
-    </a>
-    <a href="studio/index.html">
-      <img src="studio/guide/kgn-studio.svg" width="48" height="48" alt="">
-      <div><h2>KGN Studio <svg aria-hidden="true"><use href="#right"/></svg></h2><p>Arrange controls visually, preview a window and export your project.</p></div>
-    </a>
-  </section>
-  <section class="walkthrough" id="build">
-    <div class="wrap build">
-      <div>
-        <h2>Build Trail pack</h2>
-        <p>Try the layout in Studio or build the complete app on your desktop. The Rust handler updates the progress bar when you check an item.</p>
-        <button class="primary" id="download" type="button"><svg aria-hidden="true"><use href="#upload"/></svg> Save Studio project</button>
-        <p class="hint">In <a href="studio/index.html">Studio</a>, choose <strong>File → Open project</strong> and select the downloaded JSON. It contains the layout and styles. The event handlers live in Rust.</p>
-        <h3>Run the native app</h3>
-        <ol>
-          <li>Install Rust and the <a href="ui/index.html#platforms">tools for your desktop</a>.</li>
-          <li>Run <code>cargo new trail-pack</code>, then <code>cd trail-pack</code>.</li>
-          <li>Replace <code>Cargo.toml</code> and <code>src/main.rs</code> with the versions shown here. Add <code>build.rs</code>, <code>ui/index.html</code> and <code>ui/style.css</code>. Once both KGN packages are available on crates.io, run <code>cargo run</code> to start the app.</li>
-        </ol>
+  <section class="runtime" aria-labelledby="runtime-heading">
+    <div class="wrap split">
+      <div class="native">
+        <h2 id="runtime-heading">Truly native.</h2>
+        <p>KGN Forge compiles a subset of HTML and CSS into Rust at build time. The Reset button becomes a Win32, AppKit or GTK 3 control. Rust handles the click.</p>
+        <p><a href="https://www.electronjs.org/docs/latest/tutorial/process-model">Electron</a> starts Chromium and Node.js. KGN only needs a WebView if you embed web content. In our Windows test, the native checklist opened faster and used less private memory.</p>
       </div>
-      <div class="source">
-        <div class="source-bar">
-          <label for="file">File</label>
-          <select id="file">
-            <option>ui/index.html</option>
-            <option>ui/style.css</option>
-            <option>src/main.rs</option>
-            <option>Cargo.toml</option>
-            <option>build.rs</option>
-          </select>
-          <button id="copy-file" type="button"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
+      <div id="performance">
+        <table class="results" aria-describedby="test-note">
+          <caption>Trail pack on Windows 11</caption>
+          <thead>
+            <tr><th scope="col">Toolkit</th><th scope="col">Window startup</th><th scope="col">Private memory</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">KGN</th>
+              <td>51 ms<span aria-hidden="true" style="--fraction:7.67%"></span></td>
+              <td>2.84 MiB<span aria-hidden="true" style="--fraction:1.89%"></span></td>
+            </tr>
+            <tr>
+              <th scope="row">Electron</th>
+              <td>664 ms<span aria-hidden="true"></span></td>
+              <td>149.83 MiB<span aria-hidden="true"></span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p id="test-note">Median of eight warm launches per app on one PC. Results vary by app and hardware.</p>
+        <details>
+          <summary>How we measured</summary>
+          <p>We built the same 340 × 292 checklist with KGN 0.1.0 in Rust release mode and Electron 39.2.7 using local HTML. Both ran on Windows 11 with a Ryzen 7 5800H and 32 GiB of RAM.</p>
+          <p>After one warm-up each, we alternated launches. We timed process start to the first visible window. Electron showed its window on <code>ready-to-show</code>. We did not time the first interaction.</p>
+          <p>Two seconds later, we summed private committed memory across each app’s process tree. This excludes shared memory and differs from the total RAM in use.</p>
+          <p><a href="assets/trail-pack-benchmark.zip" download>Download the source, test scripts and raw results (ZIP)</a></p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section class="wrap tools" id="tools" aria-labelledby="tools-heading">
+    <h2 id="tools-heading">Get started with KGN</h2>
+    <p>Install <a href="https://rustup.rs/">Rust</a> and the <a href="ui/index.html#platforms">tools for your desktop</a>, then run these commands in your Rust project. Build and test for each OS because some features vary.</p>
+    <article class="tool">
+      <div class="product">
+        <img src="ui/guide/kgn-ui.svg" width="54" height="54" alt="">
+        <div>
+          <h3><a href="ui/index.html">KGN UI <svg aria-hidden="true"><use href="#right"/></svg></a></h3>
+          <p>Create native windows, controls and dialogs in Rust. Enable just the features you need.</p>
         </div>
-        <pre tabindex="0" aria-label="Source code"><code id="source-text"></code></pre>
-        <noscript>Enable JavaScript for the interactive example, source viewer and project download.</noscript>
+      </div>
+      <div class="install">
+        <div class="command"><code>cargo add kgn-ui --features label,button</code><button type="button" aria-label="Copy KGN UI command"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button></div>
+        <p><a href="ui/index.html#start">Build your first window</a> with a label and a button. <a href="https://crates.io/crates/kgn-ui">View on crates.io</a></p>
+      </div>
+    </article>
+    <article class="tool">
+      <div class="product">
+        <img src="forge/guide/kgn-forge.svg" width="54" height="54" alt="">
+        <div>
+          <h3><a href="forge/index.html">KGN Forge HTML <svg aria-hidden="true"><use href="#right"/></svg></a></h3>
+          <p>Add Forge alongside KGN UI to turn HTML layouts and CSS styles into Rust when Cargo builds your app.</p>
+        </div>
+      </div>
+      <div class="install">
+        <div class="command"><code>cargo add --build kgn-forge-html</code><button type="button" aria-label="Copy Forge build dependency command"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button></div>
+        <p>Connect your template in <a href="forge/index.html#build-script">build.rs</a>. <a href="https://crates.io/crates/kgn-forge-html">View on crates.io</a></p>
+        <details>
+          <summary>Install the optional command-line tool</summary>
+          <div class="command"><code>cargo install kgn-forge-html --bin kgn-forge</code><button type="button" aria-label="Copy Forge CLI installation command"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button></div>
+        </details>
+      </div>
+    </article>
+    <article class="tool">
+      <div class="product">
+        <img src="studio/guide/kgn-studio.svg" width="54" height="54" alt="">
+        <div>
+          <h3><a href="studio/index.html">KGN Studio <svg aria-hidden="true"><use href="#right"/></svg></a></h3>
+          <p>Arrange controls visually and export HTML, CSS or Rust. Studio runs in your browser with nothing to install.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="primary" href="studio/index.html">Open Studio <svg aria-hidden="true"><use href="#right"/></svg></a>
+        <a class="plain" href="studio/help.html">Studio guide <svg aria-hidden="true"><use href="#right"/></svg></a>
+      </div>
+    </article>
+  </section>
+  <section class="showcase" id="build" aria-label="Try KGN">
+    <div class="wrap">
+      <div class="showcase-pair">
+        <article aria-labelledby="library-title">
+          <h2 id="library-title"><a href="ui/index.html"><img src="ui/guide/kgn-ui.svg" alt="" width="51" height="51">KGN UI</a></h2>
+          <p>Explore the native Rust library. Move the slider or toggle the checkbox in this browser preview to see the Rust code change.</p>
+          <div class="playground" hidden>
+            <div class="demo-options" role="group" aria-label="Choose a control">
+              <button type="button" data-demo="slider" aria-pressed="true" aria-controls="demo-slider">Slider</button>
+              <button type="button" data-demo="checkbox" aria-pressed="false" aria-controls="demo-checkbox">Checkbox</button>
+              <button type="button" data-demo="button" aria-pressed="false" aria-controls="demo-button">Button</button>
+            </div>
+            <div class="demo-input" id="demo-slider">
+              <input type="range" id="level" min="0" max="100" value="65" aria-label="Slider value">
+              <output for="level" id="position">65</output>
+            </div>
+            <div class="demo-input" id="demo-checkbox" hidden>
+              <label><input type="checkbox" id="autosave" checked>Autosave</label>
+            </div>
+            <div class="demo-input" id="demo-button" hidden>
+              <button type="button" id="save">Save</button>
+              <span role="status" id="saved"></span>
+            </div>
+            <div class="snippet">
+              <div class="snippet-bar">
+                <span>Rust</span>
+                <button type="button" id="copy-snippet"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy snippet</span></button>
+              </div>
+              <pre aria-label="Rust snippet" tabindex="0"><code id="rust"></code></pre>
+            </div>
+          </div>
+          <noscript>Enable JavaScript for interactive controls, or open the Rust examples below.</noscript>
+          <div class="actions">
+            <a class="primary" href="ui/index.html#components">Browse all 42 components <svg aria-hidden="true"><use href="#right"/></svg></a>
+            <a class="plain" id="example" href="ui/index.html#components/slider/usage-title">Full Rust example</a>
+          </div>
+        </article>
+        <article class="studio" aria-labelledby="studio-title">
+          <h2 id="studio-title"><a href="studio/index.html"><img src="studio/guide/kgn-studio.svg" alt="" width="51" height="51">KGN Studio</a></h2>
+          <p>Drag controls onto a canvas, preview three desktops and export Rust. Try the checklist below with no installation.</p>
+          <a class="studio-preview" href="studio/index.html#trail-pack" aria-label="Open the checklist example in KGN Studio">
+            <img src="assets/studio-trail-pack.png" alt="Trail pack in Studio with the component palette, window canvas, properties and HTML editor" width="1310" height="730" loading="lazy">
+          </a>
+          <div class="actions">
+            <a class="primary" href="studio/index.html#trail-pack">Open example in Studio <svg aria-hidden="true"><use href="#right"/></svg></a>
+            <a class="plain" href="studio/index.html">Open Studio</a>
+          </div>
+        </article>
+      </div>
+      <div class="forge-link">
+        <h2><a href="forge/index.html"><img src="forge/guide/kgn-forge.svg" alt="" width="40" height="40">KGN Forge HTML</a></h2>
+        <p>Compile HTML and CSS into native Rust controls at build time.</p>
+        <a class="plain" href="forge/index.html#build">See how it works <svg aria-hidden="true"><use href="#right"/></svg></a>
       </div>
     </div>
   </section>
 </main>
 <footer class="wrap"><a class="brand" href="index.html"><img src="assets/kgn.svg" alt="" width="34" height="34">KGN</a>
-  <span>Keep GUIs Native</span><a href="studio/help.html">Studio guide</a><a href="licenses/index.html">Licenses</a>
+  <span>Keep GUIs Native</span><a href="https://github.com/shahbaaz12/kgn">GitHub</a><a href="studio/help.html">Studio guide</a><a href="licenses/index.html">Licenses</a>
 </footer>
 </body>
 </html>

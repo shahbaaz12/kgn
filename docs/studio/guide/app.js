@@ -344,6 +344,19 @@ WebAssembly.instantiate(Uint8Array.from(atob(compilerBytes),c => c.charCodeAt(0)
   if (selected) refreshExample();
   else locationExample();
   window.addEventListener('hashchange',locationExample);
+
+  // Open the bundled example once. Protect a saved project with the usual
+  // confirmation and undo path, even when the visitor follows a shared link.
+  if (location.hash === '#trail-pack') {
+    history.replaceState(null, '', location.href.split('#')[0]);
+    const {html, css} = workspace.current;
+    if (!html && !css) {
+      workspace.update(trailPack);
+      loadSource();
+    } else if (html !== trailPack.html || css !== trailPack.css) {
+      replaceProject(trailPack, 'This replaces your current HTML and CSS with Trail pack.', 'Open Trail pack');
+    }
+  }
 }).catch(error => {
   $('status').textContent = 'Compiler unavailable';
   $('status').dataset.tone = 'error';
